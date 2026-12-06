@@ -21,7 +21,3 @@ El modo administrador solo se activa en el navegador con `?admin=1`; el secreto 
 Si `MAPA_KV` aún no tiene la clave `LUGARES_JSON`, el mapa carga las muestras de `data/lugares.json`. Al guardar la primera edición desde administración, la lista completa se escribe en KV. Si se importa explícitamente un arreglo vacío, queda vacío y no se vuelven a mostrar las muestras. Las fichas de ejemplo incluyen enlaces a sus fuentes; las tarifas antiguas están fechadas y marcadas para confirmar.
 
 El mapa usa la capa neutra gris de Esri con nombres de rutas y calles, más una capa satelital opcional. Las atribuciones aparecen en el control del mapa; ambas capas están sujetas a las condiciones y disponibilidad de Esri. Leaflet se carga desde un CDN.
-<<<<<<< HEAD
-=======
-
->>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718

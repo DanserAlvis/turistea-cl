@@ -6,38 +6,22 @@ const json = (data, status = 200, headers = {}) =>
     headers: { "Content-Type": "application/json; charset=utf-8", ...headers },
   });
 
-<<<<<<< HEAD
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
   if (!env.MAPA_KV) return json({ error: "El binding MAPA_KV no está configurado." }, 500);
   const value = await env.MAPA_KV.get("LUGARES_JSON");
-  if (value === null) return json(demoPlaces, 200, { "Cache-Control": "public, max-age=60, s-maxage=300", "X-Turistea-Demo": "1" });
+  let places;
+  try { places = value === null ? demoPlaces : JSON.parse(value); } catch { return json({ error: "El catálogo no se pudo leer." }, 500); }
+  const admin = !!env.ADMIN_PASS && request.headers.get("Authorization") === `Bearer ${env.ADMIN_PASS}`;
+  const publicPlaces = admin ? places : places.map(({ ownerEmail, ...place }) => ({ ...place, ownerEmailExists: Boolean(ownerEmail) }));
+  if (admin) return json(publicPlaces, 200, { "Cache-Control": "no-store" });
+  if (value === null) return json(publicPlaces, 200, { "Cache-Control": "public, max-age=60, s-maxage=300", "X-Turistea-Demo": "1" });
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "public, max-age=60, s-maxage=300",
   };
   if (value === null) headers["X-Turistea-Demo"] = "1";
-  return new Response(value ?? "[]", {
-    headers,
-  });
-=======
-export async function onRequestGet({ request, env }) {
-  if (!env.MAPA_KV) return json({ error: "El binding MAPA_KV no está configurado." }, 500);
-  const value = await env.MAPA_KV.get("LUGARES_JSON");
-  let places;
-  try { places = value === null ? demoPlaces : JSON.parse(value); } catch {
-    return json({ error: "El catálogo no contiene JSON válido." }, 500);
-  }
-  const admin = !!env.ADMIN_PASS && request.headers.get("Authorization") === `Bearer ${env.ADMIN_PASS}`;
-  const publicPlaces = admin ? places : places.map(({ ownerEmail, ...place }) => place);
-  const headers = {
-    "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store",
-  };
-  if (value === null) headers["X-Turistea-Demo"] = "1";
   return new Response(JSON.stringify(publicPlaces), { headers });
->>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
 }
-
 export async function onRequestPost({ request, env }) {
   if (!env.ADMIN_PASS || request.headers.get("Authorization") !== `Bearer ${env.ADMIN_PASS}`) {
     return json({ error: "No autorizado." }, 401, { "Cache-Control": "no-store" });
@@ -60,8 +44,3 @@ export async function onRequestPost({ request, env }) {
   await env.MAPA_KV.put("LUGARES_JSON", JSON.stringify(body));
   return json({ ok: true, count: body.length }, 200, { "Cache-Control": "no-store" });
 }
-<<<<<<< HEAD
-
-=======
-
->>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
