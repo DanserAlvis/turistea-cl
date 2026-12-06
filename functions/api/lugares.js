@@ -34,8 +34,10 @@ export async function onRequestPost({ request, env }) {
   const valid = body.every((place) => place && typeof place === "object" && !Array.isArray(place)
     && typeof place.id === "string" && place.id.length <= 120
     && typeof place.name === "string" && place.name.trim().length > 0 && place.name.length <= 200
-    && Number.isFinite(Number(place.lat)) && Number(place.lat) >= -90 && Number(place.lat) <= 90
-    && Number.isFinite(Number(place.lng)) && Number(place.lng) >= -180 && Number(place.lng) <= 180);
+    && ((place.lat === null && place.lng === null)
+      || (place.lat !== null && place.lng !== null
+        && Number.isFinite(Number(place.lat)) && Number(place.lat) >= -90 && Number(place.lat) <= 90
+        && Number.isFinite(Number(place.lng)) && Number(place.lng) >= -180 && Number(place.lng) <= 180)));
   if (!valid) return json({ error: "Uno o más lugares tienen datos inválidos." }, 400, { "Cache-Control": "no-store" });
   await env.MAPA_KV.put("LUGARES_JSON", JSON.stringify(body));
   return json({ ok: true, count: body.length }, 200, { "Cache-Control": "no-store" });
