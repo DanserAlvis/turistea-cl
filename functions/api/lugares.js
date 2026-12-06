@@ -1,4 +1,5 @@
-// API de lugares respaldada por una única clave de Cloudflare KV.
+// API de lugares respaldada por KV, con catálogo de demostración versionado.
+import demoPlaces from "../../data/lugares.json";
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
     status,
@@ -8,11 +9,11 @@ const json = (data, status = 200, headers = {}) =>
 export async function onRequestGet({ env }) {
   if (!env.MAPA_KV) return json({ error: "El binding MAPA_KV no está configurado." }, 500);
   const value = await env.MAPA_KV.get("LUGARES_JSON");
+  if (value === null) return json(demoPlaces, 200, { "Cache-Control": "public, max-age=60, s-maxage=300", "X-Turistea-Demo": "1" });
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "public, max-age=60, s-maxage=300",
   };
-  // Distingue KV sin inicializar de una lista que el administrador dejó vacía.
   if (value === null) headers["X-Turistea-Demo"] = "1";
   return new Response(value ?? "[]", {
     headers,
