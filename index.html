@@ -305,6 +305,24 @@
       transition: filter .16s, box-shadow .16s;
     }
     .card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-placeholder {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; padding: 18px; text-align: center; color: #37332e;
+      background: radial-gradient(circle at 50% 20%, #fff 0, #fff9 22%, transparent 44%), linear-gradient(145deg, #f4eee4, #e9e4d9 58%, #d9e5dc);
+    }
+    .photo-placeholder[hidden] { display: none; }
+    .photo-placeholder .photo-monogram {
+      width: 62px; height: 62px; border: 1px solid #ffffffb8; border-radius: 20px 20px 20px 7px;
+      display: grid; place-items: center; background: var(--photo-accent, #236b4e); color: #fff;
+      font: 800 23px Manrope, sans-serif; box-shadow: 0 6px 18px #2222; transform: rotate(-3deg);
+    }
+    .photo-placeholder strong { max-width: 100%; font: 700 14px Manrope, sans-serif; }
+    .photo-placeholder small { font-size: 10px; color: #716b62; }
+    .drawer-photo-stage { height: 205px; position: relative; margin: 10px 0 6px; }
+    .drawer-photo-stage .drawer-hero { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; margin: 0; background: #f0ece5; display: block; }
+    .drawer-photo-stage .photo-placeholder { border-radius: 14px; }
+    .photo-attribution { font-size: 10px !important; margin: 0 0 7px !important; color: #777 !important; }
+    .photo-attribution a { text-decoration: underline; text-underline-offset: 2px; }
     .photo-note {
       position: absolute;
       left: 8px;
@@ -1234,18 +1252,6 @@
         senderos: ["Trekking", "Sendero", "Caminata"]
       };
 
-      const pics = {
-        alojamiento: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=80",
-        cabana: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=80",
-        comida: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
-        cafe: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80",
-        pizza: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80",
-        sushi: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80",
-        actividad: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80",
-        sendero: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80",
-        gratis: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
-      };
-
       const pinColors = {
         alojamiento: "#e64d5b",
         comida: "#d97706",
@@ -1336,19 +1342,17 @@
       }
 
       function photo(p) {
-        if (p.image) return p.image;
-        const sec = getSection(p), sub = subcat(p).toLowerCase();
-        if (p.category === "gratuito") return pics.gratis;
-        if (sec === "senderos") return pics.sendero;
-        if (sec === "actividades") return pics.actividad;
-        if (sec === "comida") {
-          if (sub.includes("café") || sub.includes("cafeter")) return pics.cafe;
-          if (sub.includes("pizza")) return pics.pizza;
-          if (sub.includes("sushi")) return pics.sushi;
-          return pics.comida;
-        }
-        if (sub.includes("cabaña") && !sub.includes("camping")) return pics.cabana;
-        return pics.alojamiento;
+        return p.image || p.logo || "";
+      }
+      function photoMarkup(p, drawer = false) {
+        const words = String(p.name || "Turistea").trim().split(/\s+/).filter(Boolean);
+        const initials = words.slice(0, 2).map(x => [...x][0]).join("").toLocaleUpperCase("es");
+        const accent = getSection(p) === "comida" ? "#a45134" : getSection(p) === "actividades" ? "#28746d" : getSection(p) === "senderos" ? "#5750a3" : "#426c59";
+        const img = photo(p)
+          ? '<img' + (drawer ? ' class="drawer-hero"' : ' loading="lazy"') + ' src="' + esc(photo(p)) + '" alt="' + (p.imageKind === "logo" ? "Logo de " : "Foto de ") + esc(p.name) + '" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false' + (drawer ? '' : ';this.parentElement.querySelector(\'.photo-note\').hidden=true') + '">'
+          : "";
+        const label = photo(p) ? "Imagen no disponible" : "Sin foto pública verificada";
+        return img + '<div class="photo-placeholder" style="--photo-accent:' + accent + '"' + (p.image ? " hidden" : "") + '><span class="photo-monogram">' + esc(initials || "T") + '</span><strong>' + esc(p.name) + '</strong><small>' + label + '</small></div>';
       }
 
       function groupName(k) {
@@ -1576,9 +1580,9 @@
 
             return '<article class="card ' + (p.id === activeId ? "is-selected" : "") + '" data-card="' + esc(p.id) + '">'
               + '<div class="card-photo">'
-              + '<img loading="lazy" src="' + esc(photo(p)) + '" alt="Foto referencial de ' + esc(p.name) + '" onerror="this.style.display=\'none\'">'
+              + photoMarkup(p)
               + topPill
-              + '<span class="photo-note">' + (p.image ? "Foto del lugar" : "Imagen ilustrativa") + "</span>"
+              + '<span class="photo-note"' + (photo(p) ? "" : " hidden") + '>' + (p.imageKind === "logo" ? "Logo del local" : "Foto del lugar") + "</span>"
               + '<button class="card-save ' + (favs.includes(p.id) ? "saved" : "") + '" data-save="' + esc(p.id) + '" aria-label="Guardar lugar">'
               + (favs.includes(p.id) ? "♥" : "♡")
               + "</button></div>"
@@ -1668,7 +1672,8 @@
           + '</div><button class="drawer-close" id="drawerClose" aria-label="Cerrar">×</button></div>';
 
         html += "<h2>" + esc(p.name) + "</h2>";
-        html += '<img class="drawer-hero" src="' + esc(photo(p)) + '" alt="Foto referencial de ' + esc(p.name) + '" onerror="this.style.display=\'none\'">';
+        html += '<div class="drawer-photo-stage">' + photoMarkup(p, true) + '</div>';
+        if (photo(p) && p.imageSource) html += '<p class="photo-attribution">Imagen: <a href="' + esc(p.imageSource) + '" target="_blank" rel="noopener noreferrer">' + esc(p.imageCredit || "ver fuente") + '</a></p>';
         if (p.description) html += "<p>" + esc(p.description) + "</p>";
 
         if (p.locationStatus === "pending" || !hasCoords(p)) {

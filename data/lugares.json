@@ -98,7 +98,10 @@
         "billing": "por confirmar",
         "price": null
       }
-    ]
+    ],
+    "image": "https://campingenchile.cl/imagenes/imagenesAnuncios/medio/15182115838_2882.jpg",
+    "imageSource": "https://campingenchile.cl/categoria/camping/camping-comunitario-esteban-yevilao/2882",
+    "imageCredit": "Camping en Chile"
   },
   {
     "id": "lleulleu-playa-huillinco",
@@ -211,7 +214,10 @@
         "billing": "por confirmar",
         "price": null
       }
-    ]
+    ],
+    "image": "https://2.bp.blogspot.com/-oZ_mTkDhOOM/WFwpgdWbnlI/AAAAAAAAQQs/Hjm7weOuSocqTSgKYzuilfQASIKSev71wCLcB/s1600/1451523_557231927694507_2054500651_n.jpg",
+    "imageSource": "https://playahuillinco.blogspot.com/p/servicios.html",
+    "imageCredit": "Playa Huillinco"
   },
   {
     "id": "lleulleu-luig-kullum",
@@ -253,7 +259,10 @@
       "cabinExtraAllowed": null,
       "cabinExtraPrice": null
     },
-    "serviceItems": []
+    "serviceItems": [],
+    "image": "https://serviciosturisticos.sernatur.cl/folder/empresas/emp_8506059/inscripcion_13341/phpeXcI8D2019012912154.jpeg",
+    "imageSource": "https://serviciosturisticos.sernatur.cl/7428-camping-luig-kullum",
+    "imageCredit": "SERNATUR"
   },
   {
     "id": "lleulleu-rallen-antu",
@@ -307,7 +316,10 @@
         "billing": "incluido",
         "price": null
       }
-    ]
+    ],
+    "image": "https://serviciosturisticos.sernatur.cl/folder/empresas/emp_6128422/inscripcion_13370/phpeqUUWJ2019020804207.jpeg",
+    "imageSource": "https://serviciosturisticos.sernatur.cl/7441-camping-rallen-antu",
+    "imageCredit": "SERNATUR"
   },
   {
     "id": "lleulleu-inaltu-leubu",
@@ -483,7 +495,10 @@
         "billing": "incluido",
         "price": null
       }
-    ]
+    ],
+    "image": "https://2a73251d74.cbaul-cdnwnd.com/a652c2f37245693430e7b73c3e981db1/200000000-2b48b2ba1d/cmpig.jpg?ph=2a73251d74",
+    "imageSource": "https://terrazaslleulleu.webnode.es/nosotros/photogallerycbm_991686/10/",
+    "imageCredit": "Camping Las Terrazas"
   },
   {
     "id": "lleulleu-milla-rayen",
@@ -602,7 +617,10 @@
       "cabinExtraAllowed": null,
       "cabinExtraPrice": null
     },
-    "serviceItems": []
+    "serviceItems": [],
+    "image": "https://www.xn--caeteturistico-rnb.cl/wp-content/uploads/2018/10/ayinko.jpg",
+    "imageSource": "https://www.xn--caeteturistico-rnb.cl/alojamiento/",
+    "imageCredit": "Turismo Cañete"
   },
   {
     "id": "lleulleu-los-coihues",
@@ -761,7 +779,10 @@
       "cabinExtraAllowed": null,
       "cabinExtraPrice": null
     },
-    "serviceItems": []
+    "serviceItems": [],
+    "image": "https://campingenchile.cl/imagenes/imagenesAnuncios/medio/15705586688_3572.jpg",
+    "imageSource": "https://campingenchile.cl/categoria/camping/camping-playa-blanca/3572",
+    "imageCredit": "Camping en Chile"
   },
   {
     "id": "lanalhue-piedra-lisa",
@@ -807,7 +828,10 @@
       "cabinExtraAllowed": null,
       "cabinExtraPrice": null
     },
-    "serviceItems": []
+    "serviceItems": [],
+    "image": "https://campingenchile.cl/imagenes/imagenesAnuncios/medio/15705585302_3570.jpg",
+    "imageSource": "https://campingenchile.cl/categoria/camping/camping-piedra-lisa/3570",
+    "imageCredit": "Camping en Chile"
   },
   {
     "id": "lanalhue-san-ignacio",
@@ -853,7 +877,10 @@
       "cabinExtraAllowed": null,
       "cabinExtraPrice": null
     },
-    "serviceItems": []
+    "serviceItems": [],
+    "image": "https://campingenchile.cl/imagenes/imagenesAnuncios/medio/157055841711_3568.jpg",
+    "imageSource": "https://campingenchile.cl/categoria/camping/camping-san-ignacio-%28turismo-aukinko-leubu%29/3568",
+    "imageCredit": "Camping en Chile"
   },
   {
     "id": "lanalhue-murre",
@@ -895,7 +922,10 @@
       "cabinExtraAllowed": null,
       "cabinExtraPrice": null
     },
-    "serviceItems": []
+    "serviceItems": [],
+    "image": "https://campingenchile.cl/imagenes/imagenesAnuncios/medio/15705584861_3569.jpg",
+    "imageSource": "https://campingenchile.cl/categoria/camping/camping-playa-murre/3569",
+    "imageCredit": "Camping en Chile"
   },
   {
     "id": "lanalhue-los-castores",
@@ -941,7 +971,10 @@
       "cabinExtraAllowed": null,
       "cabinExtraPrice": null
     },
-    "serviceItems": []
+    "serviceItems": [],
+    "image": "https://campingenchile.cl/imagenes/imagenesAnuncios/medio/15705585778_3571.jpg",
+    "imageSource": "https://campingenchile.cl/categoria/camping/camping-los-castores/3571",
+    "imageCredit": "Camping en Chile"
   },
   {
     "id": "lanalhue-puerto-cisne",
@@ -987,7 +1020,10 @@
       "cabinExtraAllowed": null,
       "cabinExtraPrice": null
     },
-    "serviceItems": []
+    "serviceItems": [],
+    "image": "https://www.campingchile.cl/wp-content/uploads/2022/11/CAMPING-PUERTO-EL-CISNE.jpg",
+    "imageSource": "https://www.campingchile.cl/bio-bio/contulmo/camping-puerto-cisne/",
+    "imageCredit": "Camping Chile"
   },
   {
     "id": "lanalhue-lawen-mapu",
@@ -1059,7 +1095,10 @@
         "billing": "incluido",
         "price": null
       }
-    ]
+    ],
+    "image": "https://campingenchile.cl/imagenes/imagenesAnuncios/medio/163270182013_4108.jpg",
+    "imageSource": "https://campingenchile.cl/camping/camping-lawen-mapu-reserva-el-natre-lanalhue-4108",
+    "imageCredit": "Camping en Chile"
   },
   {
     "id": "lanalhue-los-tuneles",
@@ -1120,7 +1159,10 @@
         "billing": "por confirmar",
         "price": null
       }
-    ]
+    ],
+    "image": "https://www.xn--caeteturistico-rnb.cl/wp-content/uploads/2018/10/tuneles.jpg",
+    "imageSource": "https://www.xn--caeteturistico-rnb.cl/alojamiento/",
+    "imageCredit": "Turismo Cañete"
   },
   {
     "id": "lanalhue-ruca-dawul",
@@ -1822,7 +1864,10 @@
     ],
     "locationStatus": "verified_google_maps",
     "section": "comida",
-    "subcategory": "Cafetería"
+    "subcategory": "Cafetería",
+    "image": "https://www.xn--caeteturistico-rnb.cl/wp-content/uploads/2026/01/Diseno-sin-titulo-scaled.png",
+    "imageSource": "https://www.xn--caeteturistico-rnb.cl/comida/",
+    "imageCredit": "Turismo Cañete"
   },
   {
     "id": "comida-mirta-cafe",
@@ -2048,7 +2093,11 @@
     ],
     "locationStatus": "verified_google_maps",
     "section": "comida",
-    "subcategory": "Restobar"
+    "subcategory": "Restobar",
+    "image": "https://static.influye.app/storage/logos/6666fa1c1be712e26dcd70401f07c313.jpe",
+    "imageSource": "https://fusionnewen.cl/",
+    "imageCredit": "Fusión Newen",
+    "imageKind": "logo"
   },
   {
     "id": "comida-nuez-cafe",
@@ -2360,7 +2409,10 @@
     ],
     "locationStatus": "verified_google_maps",
     "section": "comida",
-    "subcategory": "Restaurante"
+    "subcategory": "Restaurante",
+    "image": "https://www.xn--caeteturistico-rnb.cl/wp-content/uploads/2021/12/restaurant-sol-y-sombra.jpg",
+    "imageSource": "https://www.xn--caeteturistico-rnb.cl/comida/",
+    "imageCredit": "Turismo Cañete"
   },
   {
     "id": "comercio-club-social",
