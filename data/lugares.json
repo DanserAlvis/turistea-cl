@@ -1,0 +1,92 @@
+[
+  {
+    "id": "lleulleu-esteban-yevilao",
+    "name": "Camping Comunitario Esteban Yevilao",
+    "category": "camping",
+    "access": "pagado",
+    "lat": -38.20358,
+    "lng": -73.36536,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": 20000,
+    "rateNote": "Valores publicados para verano de 2026: sitio para acampar $20.000 por auto; quincho $24.000 por auto; mochila $7.500 por auto. Vigencia actual no confirmada: consultar antes de ir.",
+    "services": ["Electricidad", "Acceso lago/río", "Baños", "Quinchos / Fogón"],
+    "extraServices": ["Piscina", "Tinajas", "Kayak", "Ruka y actividades culturales"],
+    "products": [
+      { "name": "Sitio para acampar · por auto · verano 2026", "price": 20000 },
+      { "name": "Quincho · por auto · verano 2026", "price": 24000 },
+      { "name": "Tinaja · por auto · verano 2026", "price": 35000 }
+    ],
+    "contact": "+56955394818",
+    "description": "Camping comunitario en Puerto Choque, junto al lago. Las fuentes consultadas mencionan acceso al lago, electricidad, quinchos, piscina, tinajas y kayak. El pin es referencial al centro turístico en Puerto Choque; confirma ubicación de acceso y tarifas directamente.",
+    "sources": [
+      { "name": "Universidad del Bío-Bío · humedal artificial del camping (2026)", "url": "https://noticias.ubiobio.cl/2026/03/02/humedal-artificial-pionero-en-tirua-para-proteger-el-lago-lleulleu/" },
+      { "name": "En Cancha · servicios y tarifas publicadas para verano 2026", "url": "https://www.encancha.cl/enlahora/panoramas/2026/01/17/a-menos-de-3-horas-de-concepcion-este-camping-con-piscina-es-un-imperdible-para-visitar-los-dias-mas-calurosos-del-ano/?outputType=amp" },
+      { "name": "Mapcarta / OpenStreetMap · ubicación referencial", "url": "https://mapcarta.com/N5993627485" }
+    ]
+  },
+  {
+    "id": "lleulleu-playa-huillinco",
+    "name": "Playa Huillinco · área de camping",
+    "category": "camping",
+    "access": "pagado",
+    "lat": -38.12213,
+    "lng": -73.27803,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "No encontramos una tarifa pública vigente.",
+    "services": ["Electricidad", "Acceso lago/río", "Baños"],
+    "extraServices": ["Duchas frías", "Mesones", "Lavaderos", "Cancha de fútbol", "Senderos", "Kayak", "Kiosco"],
+    "products": [],
+    "contact": "",
+    "description": "Área de camping en la ribera del lago Lleu Lleu. La ficha de servicios describe baños y duchas frías, electricidad para recargar equipos, mesones, lavaderos, cancha, senderos y kiosco. Atención: la Armada declaró esta playa no apta para el baño durante la temporada 2026–2027; solo para uso como playa solanera.",
+    "sources": [
+      { "name": "Servicios de Playa Huillinco", "url": "https://playahuillinco.blogspot.com/p/servicios.html" },
+      { "name": "Directemar · playas temporada 2026–2027", "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf" },
+      { "name": "Mapcarta / OpenStreetMap · coordenadas del área de camping", "url": "https://mapcarta.com/es/N5421209721" }
+    ]
+  },
+  {
+    "id": "lleulleu-luig-kullum",
+    "name": "Camping Luig Kullum",
+    "category": "camping",
+    "access": "pagado",
+    "lat": -38.18625,
+    "lng": -73.30868,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "SERNATUR no publica tarifas. La ficha consultada indica que el registro no está vigente; confirmar operación antes de desplazarse.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56981282264",
+    "description": "Camping ubicado en el sector El Malo, a orillas del lago Lleu Lleu. El buscador de SERNATUR mantiene la ficha, pero señala que su registro no está vigente; disponibilidad y servicios por confirmar.",
+    "sources": [
+      { "name": "SERNATUR · ficha y estado del registro", "url": "https://serviciosturisticos.sernatur.cl/7428-camping-luig-kullum" }
+    ]
+  },
+  {
+    "id": "lleulleu-rallen-antu",
+    "name": "Camping Rallen Antu",
+    "category": "camping",
+    "access": "pagado",
+    "lat": -38.12564,
+    "lng": -73.34524,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "SERNATUR no publica tarifas. La ficha consultada indica que el registro no está vigente; confirmar operación antes de desplazarse.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56993473208",
+    "description": "Camping y cabañas en Hijuela 9, sector El Malo, lago Lleu Lleu. El buscador de SERNATUR mantiene la ficha, pero señala que su registro no está vigente; disponibilidad y servicios por confirmar.",
+    "sources": [
+      { "name": "SERNATUR · ficha y estado del registro", "url": "https://serviciosturisticos.sernatur.cl/7441-camping-rallen-antu" },
+      { "name": "SERNATUR · mapa referencial de la ficha", "url": "https://serviciosturisticos.sernatur.cl/7441-camping-rallen-antu" }
+    ]
+  }
+]
+
