@@ -1,108 +1,2306 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff"><meta name="description" content="Guía local de alojamientos, comida, actividades y senderos en la Provincia de Arauco.">
-<title>Turistea · Guía local</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<style>
-:root{--ink:#22211f;--muted:#74716c;--line:#e9e7e3;--red:#e64d5b;--sand:#faf9f7;--green:#2c6d55;--shadow:0 7px 25px #25211c12}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background:#fff}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:900;background:#fff;border-bottom:1px solid var(--line)}.top-inner{max-width:1800px;margin:auto;padding:0 32px}.topline{height:75px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.brand{display:flex;align-items:center;gap:9px;width:max-content;color:var(--red);font:800 25px Manrope,sans-serif;letter-spacing:-1.3px;text-decoration:none}.brand-mark{width:33px;height:33px;border-radius:12px 12px 12px 4px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:18px;transform:rotate(-5deg)}.brand span:last-child{color:#23211f}.modes{display:flex;align-items:center;gap:18px;height:100%}.mode{height:100%;border:0;background:transparent;color:#77736e;padding:10px 12px;display:flex;align-items:center;gap:9px;position:relative;font-weight:600}.mode .mi{font-size:23px;filter:grayscale(.25)}.mode.active{color:var(--ink)}.mode.active:after{content:"";height:3px;border-radius:5px;background:var(--ink);position:absolute;left:10px;right:10px;bottom:0}.top-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px}.quiet{border:0;background:transparent;padding:10px 12px;border-radius:999px;font-size:13px;font-weight:600}.quiet:hover{background:#f6f5f3}.circle{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:18px}.search-wrap{display:flex;justify-content:center;padding:0 0 15px}.searchbar{width:min(670px,100%);height:58px;border:1px solid #dedbd6;border-radius:999px;display:grid;grid-template-columns:1.05fr 1.3fr auto;align-items:center;box-shadow:0 3px 12px #15120d12;background:#fff}.searchpart{min-width:0;padding:0 20px;border-right:1px solid var(--line)}.searchpart label{font-size:11px;display:block;font-weight:700;margin-bottom:2px}.searchpart input{width:100%;border:0;outline:0;color:#555;font-size:13px;background:transparent}.searchpart input::placeholder{color:#888}.search-go{width:43px;height:43px;margin:0 7px;border:0;border-radius:50%;color:#fff;background:var(--red);font-size:18px}.filters{display:flex;align-items:center;gap:9px;overflow:auto;padding:0 0 14px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filter-trigger,.chip{flex:none;border:1px solid #dedbd6;border-radius:999px;background:#fff;padding:9px 14px;color:#3c3935;font-size:12px;font-weight:600;white-space:nowrap}.filter-trigger{display:flex;align-items:center;gap:7px}.filter-trigger:hover,.chip:hover{border-color:#8f8a83}.chip.active{background:#25231f;color:#fff;border-color:#25231f}.filter-divider{height:27px;border-left:1px solid var(--line);margin:0 2px}
-.shell{max-width:1800px;margin:auto;display:grid;grid-template-columns:minmax(560px,1.05fr) minmax(430px,.95fr);height:calc(100vh - 164px);min-height:540px}.results{overflow:auto;padding:21px 25px 30px 32px;scrollbar-width:thin}.results-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:15px;gap:10px}.results-top h1{font:700 20px Manrope,sans-serif;letter-spacing:-.45px;margin:0}.results-top p{margin:4px 0 0;color:var(--muted);font-size:12px}.count{font-size:12px;color:var(--muted);white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}.card{min-width:0;text-align:left;border:0;background:#fff;padding:0;color:inherit;border-radius:13px;position:relative}.card:hover .card-photo{filter:brightness(.97)}.card-photo{width:100%;aspect-ratio:1.3/1;border-radius:12px;overflow:hidden;position:relative;background:#eee8df;transition:filter .16s}.card-photo img{width:100%;height:100%;object-fit:cover;display:block}.photo-note{position:absolute;left:8px;bottom:8px;font-size:9px;color:#fff;background:#2229;padding:4px 7px;border-radius:999px;backdrop-filter:blur(6px)}.card-save{position:absolute;right:8px;top:8px;border:0;background:#ffffffdf;border-radius:50%;width:31px;height:31px;color:#46413b;font-size:16px;box-shadow:0 1px 5px #0002}.card-save.saved{color:var(--red)}.card-line{display:flex;align-items:center;gap:6px;margin:9px 1px 0}.card-title{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}.card-rating{font-size:11px;white-space:nowrap;color:#45413c}.card-sub{font-size:11px;color:#73706b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 1px 0}.card-meta{font-size:11px;color:#55514c;margin:5px 1px 0}.card-price{font-weight:700;color:#292724}.badge{font-size:9px;background:#f2f0ed;color:#655f58;border-radius:999px;padding:4px 7px;white-space:nowrap}.badge.free{background:#e8f3eb;color:#317451}.map-wrap{position:sticky;top:164px;height:100%;min-height:0;padding:12px 18px 14px 5px}.map-frame{height:100%;width:100%;border-radius:17px;overflow:hidden;border:1px solid #e1ded9;box-shadow:var(--shadow);position:relative}#map{height:100%;width:100%;background:#eee}.map-floating{position:absolute;z-index:500;right:14px;top:14px;display:flex;flex-direction:column;gap:8px}.map-floating button{background:#fff;border:1px solid #e1ded9;border-radius:999px;padding:9px 13px;box-shadow:0 2px 9px #0001;font-size:12px;font-weight:600}.empty{border:1px dashed #d8d4ce;border-radius:14px;padding:30px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}.map-pending{border-radius:10px;background:#f6f4f0;color:#716b64;padding:10px 12px;font-size:12px}
-.drawer{position:fixed;z-index:1200;right:18px;top:100px;bottom:20px;width:min(440px,calc(100vw - 28px));overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 15px 60px #201b1533;padding:20px;display:none}.drawer.open{display:block}.drawer-close{float:right;border:0;background:#f4f2ef;border-radius:50%;width:34px;height:34px;font-size:20px}.drawer h2{font:700 24px Manrope,sans-serif;letter-spacing:-.7px;margin:18px 36px 5px 0}.drawer p{color:#67625c;font-size:13px;line-height:1.55}.drawer-hero{width:100%;height:210px;object-fit:cover;border-radius:13px;margin:12px 0}.section{padding:15px 0;border-top:1px solid var(--line)}.section h3{font-size:14px;margin:0 0 10px}.tags{display:flex;flex-wrap:wrap;gap:7px}.tag{border:1px solid #e7e4df;border-radius:999px;padding:6px 9px;font-size:11px}.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.rate{border:1px solid #ebe8e3;border-radius:11px;padding:9px 7px;text-align:center}.rate span{display:block;color:var(--muted);font-size:10px}.rate strong{font-size:13px}.products{width:100%;border-collapse:collapse;font-size:12px}.products td{padding:9px 3px;border-bottom:1px solid #f0eeeb}.products td:last-child{text-align:right;font-weight:600;white-space:nowrap}.product-row{display:grid;grid-template-columns:1fr 105px 34px;gap:7px;margin:7px 0}.product-row input{min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.btn{border:1px solid #dedbd6;border-radius:10px;background:#fff;padding:10px 13px;color:#333;font-size:12px;font-weight:600}.btn.primary{background:#25231f;border-color:#25231f;color:#fff}.btn:hover{filter:brightness(.96)}
-.modal{position:fixed;inset:0;z-index:1600;background:#14110eb0;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-box{width:min(750px,100%);max-height:min(92vh,940px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 20px 70px #0003}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 23px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}.modal-head h2{font:700 20px Manrope;margin:0}.modal-head button{border:0;border-radius:50%;background:#f5f3f0;width:34px;height:34px;font-size:20px}.formgrid{padding:20px 23px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{min-width:0}.field.wide{grid-column:1/-1}.field label{display:block;font-size:11px;font-weight:700;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dedbd6;border-radius:9px;padding:10px 11px;outline:0;font-size:13px;background:#fff}.field textarea{min-height:80px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#65605a;box-shadow:0 0 0 3px #2221}.hint{font-size:10px;color:var(--muted);margin:5px 0 0}.formfoot{display:flex;justify-content:flex-end;gap:8px;padding:14px 23px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#fff}.status{position:fixed;z-index:2000;left:50%;bottom:22px;transform:translateX(-50%);padding:11px 16px;border-radius:999px;color:#fff;background:#25231f;box-shadow:var(--shadow);font-size:12px;display:none}.status.show{display:block}.admin-note{font-size:11px;color:#8e473e;background:#fff0ed;border-radius:9px;padding:9px 11px}.leaflet-popup-content-wrapper{border-radius:10px}
-@media(max-width:1150px){.shell{grid-template-columns:minmax(470px,1.15fr) minmax(360px,.85fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.top-inner{padding:0 20px}}
-@media(max-width:760px){.topline{height:65px;grid-template-columns:auto 1fr auto}.modes{justify-content:center;gap:0}.mode{padding:8px}.mode .mi{font-size:19px}.mode span:last-child{font-size:11px}.brand{font-size:21px}.brand-mark{width:29px;height:29px}.host{display:none}.search-wrap{padding-bottom:10px}.searchbar{height:51px;grid-template-columns:1fr 1.2fr auto}.searchpart{padding:0 13px}.searchpart label{font-size:10px}.searchpart input{font-size:11px}.search-go{width:37px;height:37px}.filters{padding-bottom:11px}.filter-trigger,.chip{padding:8px 12px;font-size:11px}.top-inner{padding:0 12px}.shell{display:flex;flex-direction:column;height:auto;min-height:calc(100vh - 140px)}.map-wrap{order:0;position:relative;top:auto;height:37vh;min-height:240px;padding:10px 12px}.results{order:1;overflow:visible;padding:14px 14px 30px}.results-top h1{font-size:18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 11px}.card-photo{aspect-ratio:1.17/1}.drawer{top:auto;bottom:0;right:0;width:100%;max-height:83vh;border-radius:18px 18px 0 0}.formgrid{grid-template-columns:1fr;padding:16px}.field.wide{grid-column:auto}.modal-box{max-height:94vh}.modal-head{padding:16px}.formfoot{padding:12px 16px}}
-@media(max-width:390px){.mode span:last-child{display:none}.mode{width:42px;justify-content:center}.cards{grid-template-columns:1fr 1fr}.card-photo{aspect-ratio:1.04/1}}
-</style></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Guía local de alojamientos, comida, actividades y senderos en la Provincia de Arauco.">
+  <title>Turistea · Guía local de Arauco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root {
+      --ink: #22211f;
+      --muted: #6e6a64;
+      --line: #e8e5e0;
+      --red: #e64d5b;
+      --red-dark: #cf3d4b;
+      --sand: #faf9f7;
+      --green: #236b4e;
+      --green-bg: #e7f5ee;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --shadow: 0 8px 28px rgba(34, 33, 31, .08);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    /* Header */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      flex: none;
+    }
+    .top-inner { max-width: 1800px; margin: auto; padding: 0 28px; }
+    .topline {
+      height: 70px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: max-content;
+      color: var(--red);
+      font: 800 24px Manrope, sans-serif;
+      letter-spacing: -1px;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px 11px 11px 4px;
+      background: var(--red);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transform: rotate(-4deg);
+    }
+    .brand-text { color: var(--ink); }
+    .admin-pill {
+      display: none;
+      font: 700 10px DM Sans, sans-serif;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      background: #fef2f2;
+      color: var(--red-dark);
+      border: 1px solid #fecaca;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .admin-pill.show { display: inline-flex; align-items: center; }
+
+    .modes { display: flex; align-items: center; gap: 6px; height: 100%; }
+    .mode {
+      height: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      font-weight: 600;
+      font-size: 14px;
+      transition: color .15s;
+    }
+    .mode:hover { color: var(--ink); }
+    .mode svg { width: 18px; height: 18px; stroke-width: 1.9; flex: none; }
+    .mode.active { color: var(--ink); }
+    .mode.active::after {
+      content: "";
+      height: 3px;
+      border-radius: 5px;
+      background: var(--ink);
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+    }
+
+    .top-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+    .quiet {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .quiet:hover { background: #f5f3f0; }
+    .circle {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      transition: border-color .15s, background .15s;
+    }
+    .circle:hover { border-color: #b7b2aa; background: var(--sand); }
+
+    /* Search */
+    .search-wrap { display: flex; justify-content: center; padding: 2px 0 13px; }
+    .searchbar {
+      width: min(700px, 100%);
+      height: 56px;
+      border: 1px solid #dedbd6;
+      border-radius: 999px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr auto;
+      align-items: center;
+      box-shadow: 0 3px 14px rgba(21, 18, 13, .07);
+      background: #fff;
+    }
+    .searchpart { min-width: 0; padding: 0 18px; border-right: 1px solid var(--line); }
+    .searchpart:nth-child(2) { border-right: 0; }
+    .searchpart label { font-size: 11px; display: block; font-weight: 700; margin-bottom: 1px; color: var(--ink); }
+    .searchpart input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      color: #46433e;
+      font-size: 13px;
+      background: transparent;
+      text-overflow: ellipsis;
+    }
+    .searchpart input::placeholder { color: #8c877f; }
+    .search-go {
+      width: 42px;
+      height: 42px;
+      margin: 0 7px;
+      border: 0;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--red);
+      display: grid;
+      place-items: center;
+      transition: background .15s, transform .1s;
+    }
+    .search-go:hover { background: var(--red-dark); }
+    .search-go:active { transform: scale(.96); }
+
+    /* Filters bar */
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 0 13px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-trigger, .chip {
+      flex: none;
+      border: 1px solid #dedbd6;
+      border-radius: 999px;
+      background: #fff;
+      padding: 8px 14px;
+      color: #3c3935;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .filter-trigger:hover, .chip:hover { border-color: #8f8a83; }
+    .chip.active, .filter-trigger.has-filters {
+      background: #25231f;
+      color: #fff;
+      border-color: #25231f;
+    }
+    .chip.free-active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .chip.fav-active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .filter-badge {
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+    .filter-divider { height: 24px; border-left: 1px solid var(--line); margin: 0 2px; flex: none; }
+    .quick-filters { display: flex; gap: 8px; align-items: center; }
+
+    /* Main Split Shell */
+    .shell {
+      width: 100%;
+      max-width: 1800px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: minmax(520px, 1.08fr) minmax(420px, .92fr);
+      flex: 1;
+      min-height: 0;
+    }
+    .results {
+      overflow-y: auto;
+      padding: 20px 24px 36px 28px;
+      scrollbar-width: thin;
+    }
+    .results-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .results-top h1 {
+      font: 700 21px Manrope, sans-serif;
+      letter-spacing: -.45px;
+      margin: 0;
+    }
+    .results-top p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .count { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+    /* Cards Grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px 16px;
+    }
+    .card {
+      min-width: 0;
+      text-align: left;
+      border: 1px solid transparent;
+      background: #fff;
+      padding: 0 0 6px;
+      color: inherit;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: transform .15s;
+    }
+    .card:hover .card-photo { filter: brightness(.96); }
+    .card.is-selected .card-photo { box-shadow: 0 0 0 2.5px var(--ink); }
+    .card-photo {
+      width: 100%;
+      aspect-ratio: 1.32 / 1;
+      border-radius: 13px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #f3efe9 0%, #e5dfd5 100%);
+      transition: filter .16s, box-shadow .16s;
+    }
+    .card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-note {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(24, 22, 19, .68);
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .card-pill-top {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .92);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0,0,0,.12);
+    }
+    .card-pill-top.free { background: var(--green-bg); color: var(--green); }
+    .card-save {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      border: 0;
+      background: rgba(255, 255, 255, .92);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      color: #46413b;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 1px 6px rgba(0,0,0,.16);
+      transition: transform .12s, color .12s;
+    }
+    .card-save:hover { transform: scale(1.08); }
+    .card-save.saved { color: var(--red); }
+
+    .card-line { display: flex; align-items: center; gap: 6px; margin: 10px 2px 0; }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 3px 2px 0;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: #55514c;
+      margin: 5px 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-svcs {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .card-price { font-weight: 700; color: var(--ink); white-space: nowrap; font-size: 12px; }
+    .card-price.menu-link { color: var(--red-dark); }
+    .card-price.free-txt { color: var(--green); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #f2f0ed;
+      color: #555049;
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+    .badge.free { background: var(--green-bg); color: var(--green); }
+    .badge.warn { background: var(--amber-bg); color: var(--amber); }
+
+    /* Map */
+    .map-wrap {
+      height: 100%;
+      min-height: 0;
+      padding: 12px 18px 14px 4px;
+    }
+    .map-frame {
+      height: 100%;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #e1ded9;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    #map { height: 100%; width: 100%; background: #eae7e1; }
+    .map-floating {
+      position: absolute;
+      z-index: 500;
+      right: 12px;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .map-floating button {
+      background: #fff;
+      border: 1px solid #dedbd6;
+      border-radius: 999px;
+      padding: 8px 13px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.1);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-floating button:hover { background: var(--sand); }
+    .map-floating .mobile-only { display: none; }
+
+    .pin-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--pin-color, #25231f);
+      color: var(--pin-color, #25231f);
+      box-shadow: 0 3px 10px rgba(0,0,0,.22);
+      transition: transform .15s, background .15s, color .15s;
+    }
+    .pin-marker.active {
+      background: var(--pin-color, #25231f);
+      color: #fff;
+      transform: scale(1.18);
+    }
+
+    .empty {
+      border: 1px dashed #d8d4ce;
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      grid-column: 1 / -1;
+      background: var(--sand);
+    }
+    .empty strong { display: block; color: var(--ink); margin-bottom: 6px; font-size: 15px; }
+    .empty .btn { margin-top: 14px; }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1250;
+      background: rgba(20, 17, 14, .28);
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      z-index: 1300;
+      right: 16px;
+      top: 16px;
+      bottom: 16px;
+      width: min(460px, calc(100vw - 32px));
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 18px 60px rgba(32, 27, 21, .24);
+      padding: 20px 22px 24px;
+      display: none;
+    }
+    .drawer.open { display: block; }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .drawer-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .drawer-close {
+      border: 0;
+      background: #f4f2ef;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 20px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: var(--ink);
+    }
+    .drawer-close:hover { background: #e8e4de; }
+    .drawer h2 {
+      font: 700 23px Manrope, sans-serif;
+      letter-spacing: -.6px;
+      margin: 12px 0 8px;
+      line-height: 1.2;
+    }
+    .drawer p { color: #5b5650; font-size: 13px; line-height: 1.58; margin: 8px 0; }
+    .drawer-hero {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin: 10px 0 6px;
+      background: #f0ece5;
+      display: block;
+    }
+    .map-pending {
+      border-radius: 11px;
+      background: #fef8eb;
+      border: 1px solid #f7e3b5;
+      color: #7c5210;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 10px 0;
+    }
+    .section { padding: 15px 0; border-top: 1px solid var(--line); margin-top: 8px; }
+    .section h3 {
+      font: 700 14px Manrope, sans-serif;
+      margin: 0 0 10px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-sub { font-size: 11px; font-weight: 500; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      border: 1px solid #e4e0da;
+      background: var(--sand);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      color: #3c3935;
+      text-decoration: none;
+    }
+    .tag.extra { background: #fff; border-style: dashed; }
+    a.tag:hover { border-color: #9e988f; background: #fff; }
+
+    .rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; }
+    .rate {
+      border: 1px solid #ebe8e3;
+      background: var(--sand);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .rate span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 3px; }
+    .rate strong { font-size: 14px; color: var(--ink); }
+
+    /* Menu / Carta table */
+    .menu-group { margin-bottom: 12px; }
+    .menu-group:last-child { margin-bottom: 0; }
+    .menu-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      color: var(--muted);
+      margin: 0 0 4px;
+    }
+    .products { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .products td { padding: 8px 2px; border-bottom: 1px solid #f0eeeb; vertical-align: top; }
+    .products tr:last-child td { border-bottom: 0; }
+    .products td:last-child { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 12px; }
+    .price-consult {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f3f1ed;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .menu-empty {
+      background: var(--sand);
+      border: 1px dashed #dad6cf;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 0; }
+    .btn {
+      border: 1px solid #dedbd6;
+      border-radius: 10px;
+      background: #fff;
+      padding: 10px 14px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn.primary { background: #25231f; border-color: #25231f; color: #fff; }
+    .btn.accent { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn:hover { filter: brightness(.95); }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1600;
+      background: rgba(20, 17, 14, .65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: min(760px, 100%);
+      max-height: min(92vh, 940px);
+      overflow: auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 20px 70px rgba(0,0,0,.24);
+    }
+    .modal-box.narrow { width: min(480px, 100%); }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+    }
+    .modal-head h2 { font: 700 19px Manrope, sans-serif; margin: 0; }
+    .modal-head button {
+      border: 0;
+      border-radius: 50%;
+      background: #f5f3f0;
+      width: 34px;
+      height: 34px;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+    }
+    .formgrid { padding: 20px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { min-width: 0; }
+    .field.wide { grid-column: 1 / -1; }
+    .field label { display: block; font-size: 11px; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid #dedbd6;
+      border-radius: 9px;
+      padding: 10px 11px;
+      outline: 0;
+      font-size: 13px;
+      background: #fff;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: #65605a;
+      box-shadow: 0 0 0 3px rgba(34, 33, 31, .08);
+    }
+    .hint { font-size: 11px; color: var(--muted); margin: 5px 0 0; line-height: 1.4; }
+    .product-row {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr 110px 36px;
+      gap: 7px;
+      margin: 7px 0;
+      align-items: center;
+    }
+    .product-row input { min-width: 0; }
+    .subbox {
+      border: 1px solid var(--line);
+      background: var(--sand);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .subbox[hidden] { display: none; }
+    .subbox-title {
+      grid-column: 1 / -1;
+      font: 700 12px Manrope, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .inline-pair { display: grid; grid-template-columns: 1fr 135px; gap: 7px; }
+    .svc-picks { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 10px; }
+    .svc-pick {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #dedbd6;
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .svc-pick input { width: 14px; height: 14px; accent-color: var(--ink); margin: 0; }
+    .svc-pick.checked { background: #25231f; color: #fff; border-color: #25231f; }
+    .svc-add { display: flex; gap: 7px; margin-bottom: 10px; }
+    .svc-add input { flex: 1; }
+    .svc-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 110px 36px;
+      gap: 7px;
+      margin: 6px 0;
+      align-items: center;
+    }
+    .svc-row input:disabled { background: #f3f1ed; color: var(--muted); }
+    .svc-name-tag {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 11px;
+      background: var(--sand);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rates-rows { display: flex; flex-direction: column; gap: 7px; }
+    .rate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid #ebe8e3;
+      background: var(--sand);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    .rate-row-label { color: #555049; font-weight: 500; }
+    .rate-row-val { font-weight: 700; color: var(--ink); text-align: right; }
+    .rate-row-unit { font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+    @media (max-width: 760px) {
+      .subbox { grid-template-columns: 1fr; }
+      .inline-pair { grid-template-columns: 1fr; }
+      .svc-row { grid-template-columns: 1fr 1fr; }
+    }
+    .check-list { display: flex; flex-direction: column; gap: 10px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .check-item span { font-size: 13px; font-weight: 600; }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--ink); }
+    .formfoot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 22px;
+      border-top: 1px solid var(--line);
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+    }
+    .admin-note {
+      font-size: 12px;
+      color: #8e473e;
+      background: #fff0ed;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+    }
+
+    .status {
+      position: fixed;
+      z-index: 2000;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      padding: 11px 18px;
+      border-radius: 999px;
+      color: #fff;
+      background: #25231f;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+    }
+    .status.show { display: block; }
+    .leaflet-popup-content-wrapper { border-radius: 10px; }
+
+    @media (max-width: 1180px) {
+      .shell { grid-template-columns: minmax(440px, 1.12fr) minmax(350px, .88fr); }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .top-inner { padding: 0 20px; }
+    }
+    @media (max-width: 940px) {
+      .top-inner { padding: 0 14px; }
+      .topline { grid-template-columns: auto 1fr auto; gap: 6px; }
+      .modes { justify-content: center; gap: 2px; }
+      .mode { padding: 10px 8px; font-size: 13px; gap: 5px; }
+      .quiet { padding: 8px 10px; font-size: 12px; }
+    }
+    @media (max-width: 760px) {
+      html, body { height: auto; overflow: auto; }
+      .topline { height: 62px; grid-template-columns: auto 1fr auto; gap: 6px; }
+      .modes { justify-content: center; gap: 0; }
+      .mode { padding: 8px 7px; font-size: 12px; }
+      .mode span:last-child { font-size: 11px; }
+      .brand { font-size: 19px; gap: 6px; }
+      .brand-mark { width: 28px; height: 28px; }
+      .top-actions { gap: 6px; }
+      .host { padding: 0; width: 36px; height: 36px; justify-content: center; border: 1px solid var(--line); }
+      .circle { width: 36px; height: 36px; }
+      .host-label { display: none; }
+      .search-wrap { padding-bottom: 10px; }
+      .searchbar { height: 50px; grid-template-columns: 1fr 1.2fr auto; }
+      .searchpart { padding: 0 12px; }
+      .searchpart label { font-size: 10px; }
+      .searchpart input { font-size: 12px; }
+      .search-go { width: 36px; height: 36px; }
+      .filters { padding-bottom: 11px; }
+      .filter-trigger, .chip { padding: 7px 12px; font-size: 12px; }
+      .top-inner { padding: 0 12px; }
+      .shell { display: flex; flex-direction: column; flex: none; }
+      .map-wrap { order: 0; height: 38vh; min-height: 240px; padding: 10px 12px; }
+      .map-floating .mobile-only { display: inline-flex; }
+      .results { order: 1; overflow: visible; padding: 14px 14px 36px; }
+      .results-top h1 { font-size: 18px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 11px; }
+      .card-photo { aspect-ratio: 1.18 / 1; }
+      .drawer { top: auto; bottom: 0; right: 0; left: 0; width: 100%; max-height: 85vh; border-radius: 20px 20px 0 0; }
+      .formgrid { grid-template-columns: 1fr; padding: 16px; }
+      .field.wide { grid-column: auto; }
+      .product-row { grid-template-columns: 1fr 1fr; }
+      .product-row .prod-price { grid-column: 1; }
+      .modal-box { max-height: 94vh; }
+      .modal-head { padding: 15px 16px; }
+      .formfoot { padding: 12px 16px; }
+    }
+    @media (max-width: 440px) {
+      .brand-text { display: none; }
+      .mode span:last-child { display: none; }
+      .mode { width: 38px; justify-content: center; padding: 8px 4px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .card-photo { aspect-ratio: 1.05 / 1; }
+    }
+  </style>
+</head>
 <body>
-<header class="top"><div class="top-inner">
- <div class="topline">
-  <a class="brand" href="#" aria-label="Turistea inicio"><span class="brand-mark">✦</span><span>turistea</span></a>
-  <nav class="modes" id="modes" aria-label="Explora por categoría">
-   <button class="mode active" data-section="alojamiento"><span class="mi">⌂</span><span>Alojamiento</span></button>
-   <button class="mode" data-section="comida"><span class="mi">♨</span><span>Comida</span></button>
-   <button class="mode" data-section="actividades"><span class="mi">◉</span><span>Actividades</span></button>
-   <button class="mode" data-section="senderos"><span class="mi">⌁</span><span>Senderos</span></button>
-  </nav>
-  <div class="top-actions"><button class="quiet host" id="newPlace">＋ Agregar lugar</button><button class="circle" id="locate" title="Mi ubicación" aria-label="Mi ubicación">◎</button></div>
- </div>
- <div class="search-wrap"><form class="searchbar" id="searchForm"><div class="searchpart"><label for="where">Dónde</label><input id="where" value="Provincia de Arauco" aria-label="Buscar comuna o sector"></div><div class="searchpart"><label for="search">Explora</label><input id="search" placeholder="¿Qué te gustaría encontrar?"></div><button class="search-go" aria-label="Buscar">⌕</button></form></div>
- <div class="filters"><button class="filter-trigger" id="allFilters">☷ Filtros</button><span class="filter-divider"></span><div id="quickFilters" style="display:flex;gap:8px;overflow:visible"></div><button class="chip" id="freeToggle">♧ Gratis</button></div>
-</div></header>
-<main class="shell"><section class="results"><div class="results-top"><div><h1 id="heading">Alojamientos para explorar</h1><p id="subheading">Descubre lugares locales y revisa sus servicios.</p></div><span class="count" id="count"></span></div><div class="cards" id="cards"></div></section><aside class="map-wrap"><div class="map-frame"><div id="map" role="application" aria-label="Mapa de lugares"></div><div class="map-floating"><button id="mapStyle">Vista satélite</button><button id="drawTrail">＋ Marcar sendero</button><button id="showList">☷ Ver lista</button></div></div></aside></main>
-<aside class="drawer" id="drawer" aria-live="polite"></aside>
-<div class="modal" id="modal"><section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="formTitle"><div class="modal-head"><h2 id="formTitle">Agregar lugar</h2><button id="closeForm" aria-label="Cerrar">×</button></div>
-<form id="placeForm"><div class="formgrid">
- <div class="field"><label for="name">Nombre del lugar *</label><input id="name" required maxlength="200"></div>
- <div class="field"><label for="section">Explorar en</label><select id="section"><option value="alojamiento">Alojamiento</option><option value="comida">Comida</option><option value="actividades">Actividades</option><option value="senderos">Senderos</option></select></div>
- <div class="field"><label for="subcategory">Tipo de lugar</label><select id="subcategory"></select></div>
- <div class="field"><label for="access">Acceso</label><select id="access"><option value="pagado">Pagado</option><option value="gratuito">Gratuito</option><option value="por confirmar">Por confirmar</option></select></div>
- <div class="field"><label for="contact">WhatsApp / teléfono / contacto</label><input id="contact" placeholder="+56 9…"></div>
- <div class="field"><label for="image">Foto del lugar · URL</label><input id="image" type="url" placeholder="https://…"><p class="hint">Usa una foto propia o autorizada; si queda vacío se muestra una imagen ilustrativa.</p></div>
- <div class="field wide" id="mapFields"><label for="mapUrl">Enlace de Google Maps (pin exacto)</label><div style="display:flex;gap:7px"><input id="mapUrl" type="url" placeholder="https://maps.app.goo.gl/…"><button class="btn" id="extract" type="button">Leer pin</button></div><p class="hint" id="coordsNote">Coordenadas sin verificar. Pega un enlace de Google Maps o marca el punto.</p></div>
- <div class="field"><label for="lat">Latitud</label><input id="lat" type="number" step="any"></div><div class="field"><label for="lng">Longitud</label><input id="lng" type="number" step="any"></div>
- <div class="field wide"><label for="services">Servicios / filtros (separados por coma)</label><input id="services" placeholder="Wifi, baño, kayak, delivery"></div>
- <div class="field wide" id="trailField" hidden><label for="routeFile">Subir ruta de sendero</label><input id="routeFile" type="file" accept=".gpx,.kml,.geojson,.json,application/gpx+xml,application/geo+json"><p class="hint" id="routeHint">Admite GPX, KML y GeoJSON. También puedes dibujarla: cierra este formulario, activa «Marcar sendero» y haz clic en el mapa.</p></div>
- <div class="field wide"><label for="description">Descripción</label><textarea id="description" maxlength="2000" placeholder="Qué ofrece, recomendaciones, temporada…"></textarea></div>
- <div class="field"><label for="perPerson">Precio por persona (CLP)</label><input id="perPerson" type="number" min="0"></div><div class="field"><label for="picnic">Picnic / entrada (CLP)</label><input id="picnic" type="number" min="0"></div><div class="field"><label for="vehicle">Auto / vehículo (CLP)</label><input id="vehicle" type="number" min="0"></div>
- <div class="field wide"><label for="rateNote">Detalle de tarifas</label><input id="rateNote" placeholder="Temporada, condiciones, reserva…"></div>
- <div class="field wide" id="menuField" hidden><label>Carta o productos del local</label><div id="products"></div><button class="btn" id="addProduct" type="button">＋ Agregar plato o producto</button><p class="hint">Cada producto puede incluir su precio. Para cambiar la carta después, edita este lugar.</p></div>
-</div><footer class="formfoot"><button type="button" class="btn" id="cancelForm">Cancelar</button><button class="btn primary" type="submit">Guardar cambios</button></footer></form></section></div>
-<div class="status" id="status" role="status"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script>
-(()=>{'use strict';
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const groups={alojamiento:{title:"Alojamientos para explorar",chips:["Camping","Hotel","Cabaña","Domo","Hostal","Tinaja","Pet friendly","Wifi","Cocina","Estacionamiento","Acceso lago/río","Electricidad","Baños"]},comida:{title:"Sabores locales",chips:["Sushi","Cocinería","Restaurante","Cafetería","Carrito","Pizzería","Cevichería","Delivery","Terraza","Vegetariano"]},actividades:{title:"Actividades para disfrutar",chips:["Kayak","Canopy","Airsoft","Cabalgata","Paseo en bote","Pesca","Pet friendly","Gratis"]},senderos:{title:"Senderos para recorrer",chips:["Trekking","Fácil","Media","Avanzada","Circuito","Gratis"]}};
-const options={alojamiento:["Camping","Hotel","Cabaña","Domo","Hostal","Hostería","Refugio"],comida:["Sushi","Cocinería","Restaurante","Cafetería","Carrito de comida","Pizzería","Cevichería"],actividades:["Kayak","Canopy","Airsoft","Cabalgata","Paseo en bote","Pesca","Otro"],senderos:["Trekking","Sendero","Caminata"]};
-const pics={alojamiento:"https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=82",cabana:"https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=82",comida:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=82",cafe:"https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=82",actividad:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=82",sendero:"https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=82",gratis:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=82"};
-let places=[],visible=[],section="alojamiento",activeFilter="",onlyFree=false,activeId=null,editId=null,isDemo=false,layer=L.layerGroup(),routeLayer=L.layerGroup(),map,satelliteOn=false,draftRoute=[],drawing=false,editMarker=null;
-const base=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",{attribution:"Tiles © Esri, HERE, Garmin, OpenStreetMap contributors",maxZoom:19,maxNativeZoom:16}),labels=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{attribution:"Map labels © Esri",maxZoom:19,maxNativeZoom:16}),sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{attribution:"Tiles © Esri",maxZoom:19});
-map=L.map("map",{center:[-38.13,-73.33],zoom:10,layers:[base,labels]});layer.addTo(map);routeLayer.addTo(map);
-function msg(s){const e=$("#status");e.textContent=s;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),3300)}
-function getSection(p){if(p.section)return p.section;if(p.category==="camping")return"alojamiento";if(p.category==="comida"||p.category==="comercio")return"comida";if(p.category==="senderos"||p.category==="sendero")return"senderos";return"actividades"}
-function subcat(p){if(p.subcategory)return p.subcategory;const n=(p.name||"").toLowerCase();if(p.category==="camping")return n.includes("cabaña")?"Cabaña":"Camping";if(p.category==="gratuito"||p.access==="gratuito")return"Gratis";if(n.includes("sushi")||n.includes("kume gulam"))return"Sushi";if(n.includes("cevich"))return"Cevichería";if(n.includes("café")||n.includes("cafe"))return"Cafetería";if(n.includes("pizza"))return"Pizzería";if(n.includes("cevich"))return"Cevichería";return"Restaurante"}
-function hasCoords(p){return p.lat!==null&&p.lat!==undefined&&p.lng!==null&&p.lng!==undefined&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lng))}
-function routePoints(p){return Array.isArray(p.routeGeometry)?p.routeGeometry:Array.isArray(p.route)?p.route:[]}
-function photo(p){if(p.image)return p.image;const sec=getSection(p),sub=subcat(p).toLowerCase();if(p.category==="gratuito"||p.access==="gratuito")return pics.gratis;if(sec==="senderos")return pics.sendero;if(sec==="actividades")return pics.actividad;if(sec==="comida")return sub.includes("café")||sub.includes("cafeter")?pics.cafe:pics.comida;if(sub.includes("cabaña")||sub.includes("domo"))return pics.cabana;return pics.alojamiento}
-function groupName(k){return({alojamiento:"Alojamiento",comida:"Comida",actividades:"Actividades",senderos:"Senderos"})[k]||"Lugar"}
-function money(n){return n===null||n===undefined||n===""?"Consultar":Number(n)===0?"Gratis":"$"+Number(n).toLocaleString("es-CL")}
-function gsUrl(p){const g=(p.sources||[]).find(x=>/Google Maps/.test(x.name||""));return g?.url||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name||"")}
-function renderModes(){$$("#modes .mode").forEach(b=>b.classList.toggle("active",b.dataset.section===section));$("#heading").textContent=groups[section].title;$("#subheading").textContent=section==="comida"?"Encuentra cocina local y revisa la carta de cada lugar.":section==="senderos"?"Explora rutas cargadas y recorridos dibujados en el mapa.":"Explora datos locales, servicios y cómo llegar."}
-function $$(s){return [...document.querySelectorAll(s)]}
-function renderFilters(){const chips=groups[section].chips;$("#quickFilters").innerHTML=chips.map(x=>'<button class="chip '+(activeFilter===x?"active":"")+'" data-filter="'+esc(x)+'">'+esc(x)+'</button>').join("");$("#quickFilters").querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{activeFilter=activeFilter===b.dataset.filter?"":b.dataset.filter;renderFilters();render()});$("#freeToggle").classList.toggle("active",onlyFree)}
-function markerIcon(p){const icon=getSection(p)==="alojamiento"?"⌂":getSection(p)==="comida"?"♨":getSection(p)==="senderos"?"⌁":"◉";return L.divIcon({className:"",html:'<div style="background:#fff;color:#26231f;border:1px solid #ddd;border-radius:22px;padding:7px 10px;box-shadow:0 2px 8px #0003;font-size:16px">'+icon+"</div>",iconSize:[39,39],iconAnchor:[19,19]})}
-function render(){const term=$("#search").value.trim().toLocaleLowerCase("es");visible=places.filter(p=>{const sec=getSection(p);const tags=[subcat(p),...(p.services||[]),...(p.extraServices||[])].map(x=>String(x).toLocaleLowerCase("es"));const hay=[p.name,p.description,subcat(p),...(p.services||[]),...(p.extraServices||[]),...(p.products||[]).map(x=>x.name)].join(" ").toLocaleLowerCase("es");return sec===section&&(!onlyFree||(p.access==="gratuito"||p.category==="gratuito"))&&(!activeFilter||tags.some(x=>x.includes(activeFilter.toLocaleLowerCase("es"))))&&(!term||hay.includes(term))});
-layer.clearLayers();routeLayer.clearLayers();
-visible.forEach(p=>{const pts=routePoints(p);if(pts.length>1){L.polyline(pts.map(x=>Array.isArray(x)?x:[x.lat,x.lng]),{color:"#df5b62",weight:5,opacity:.9}).addTo(routeLayer).on("click",()=>open(p.id))}if(hasCoords(p))L.marker([+p.lat,+p.lng],{icon:markerIcon(p)}).addTo(layer).on("click",()=>open(p.id))});
-$("#count").textContent=visible.length+" "+(visible.length===1?"lugar":"lugares");$("#cards").innerHTML=visible.length?visible.map(p=>{const services=(p.services||[]).slice(0,2);const price=[p.perPerson,p.picnic,p.vehicle].find(x=>x!==null&&x!==undefined);return '<article class="card" data-card="'+esc(p.id)+'"><div class="card-photo"><img loading="lazy" src="'+esc(photo(p))+'" alt="Foto referencial de '+esc(p.name)+'" onerror="this.style.display=\'none\'"><span class="photo-note">'+(p.image?"Foto del lugar":"Imagen ilustrativa")+'</span><button class="card-save" data-save="'+esc(p.id)+'" aria-label="Guardar lugar">♡</button></div><div class="card-line"><span class="card-title">'+esc(p.name)+'</span><span class="card-rating">★ '+esc(p.rating||"Nuevo")+'</span></div><div class="card-sub">'+esc(subcat(p))+(p.locationStatus==="pending"?" · pin pendiente":"")+'</div><div class="card-meta">'+(services.length?esc(services.join(" · ")):"Información y contacto")+' · <span class="card-price">'+(price!==undefined?money(price):"Ver detalles")+'</span></div></article>'}).join(""):'<div class="empty">No hay resultados con esos filtros.<br>Prueba otro tipo de lugar.</div>';
-$("#cards").querySelectorAll("[data-card]").forEach(e=>e.onclick=ev=>{if(ev.target.closest("[data-save]"))return;open(e.dataset.card)});$("#cards").querySelectorAll("[data-save]").forEach(b=>b.onclick=e=>{e.stopPropagation();const favs=JSON.parse(localStorage.getItem("turistea-favs")||"[]"),id=b.dataset.save;const next=favs.includes(id)?favs.filter(x=>x!==id):favs.concat(id);localStorage.setItem("turistea-favs",JSON.stringify(next));b.classList.toggle("saved",next.includes(id));b.textContent=next.includes(id)?"♥":"♡"});const favs=JSON.parse(localStorage.getItem("turistea-favs")||"[]");$("#cards").querySelectorAll("[data-save]").forEach(b=>{if(favs.includes(b.dataset.save)){b.classList.add("saved");b.textContent="♥"}});if(activeId&&!visible.some(p=>p.id===activeId))closeDrawer()}
-function open(id){const p=places.find(x=>x.id===id);if(!p)return;activeId=id;if(hasCoords(p))map.flyTo([+p.lat,+p.lng],Math.max(map.getZoom(),14),{duration:.6});const pts=routePoints(p);if(pts.length>1)map.fitBounds(L.latLngBounds(pts.map(x=>Array.isArray(x)?x:[x.lat,x.lng])).pad(.1));const rows=(p.products||[]).map(x=>"<tr><td>"+esc(x.name)+"</td><td>"+money(x.price)+"</td></tr>").join("");$("#drawer").innerHTML='<button class="drawer-close" id="drawerClose" aria-label="Cerrar">×</button><span class="badge">'+esc(groupName(getSection(p))+" · "+subcat(p))+'</span><h2>'+esc(p.name)+'</h2><img class="drawer-hero" src="'+esc(photo(p))+'" alt="Foto ilustrativa" onerror="this.style.display=\'none\'"><p>'+esc(p.description||"")+'</p>'+(p.locationStatus==="pending"||!hasCoords(p)?'<div class="map-pending">La ubicación exacta no está verificada. Abre Google Maps para confirmar el punto.</div>':"")+'<div class="section"><h3>Servicios</h3><div class="tags">'+[...(p.services||[]),...(p.extraServices||[])].map(x=>'<span class="tag">'+esc(x)+"</span>").join("")+'</div></div>'+(rows?'<div class="section"><h3>Carta local</h3><table class="products">'+rows+"</table></div>":"")+(routePoints(p).length>1?'<div class="section"><h3>Sendero marcado</h3><p>'+routePoints(p).length+" puntos cargados en el mapa.</p></div>":"")+'<div class="section"><h3>Tarifas</h3><div class="rates"><div class="rate"><span>Persona</span><strong>'+money(p.perPerson)+'</strong></div><div class="rate"><span>Picnic</span><strong>'+money(p.picnic)+'</strong></div><div class="rate"><span>Vehículo</span><strong>'+money(p.vehicle)+'</strong></div></div>'+(p.rateNote?'<p>'+esc(p.rateNote)+"</p>":"")+'</div>'+(p.contact?'<div class="section"><h3>Contacto</h3><a href="https://wa.me/'+String(p.contact).replace(/\D/g,"")+'" target="_blank" rel="noopener">'+esc(p.contact)+"</a></div>":"")+'<div class="section"><h3>Fuentes</h3><div class="tags">'+(p.sources||[]).map(s=>'<a class="tag" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+"</a>").join("")+"</div></div>"+(isAdmin()?'<button class="btn" id="editCurrent">Editar ficha / carta</button>':"")+'<div class="actions"><a class="btn primary" href="'+esc(hasCoords(p)?"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(p.lat+","+p.lng):gsUrl(p))+'" target="_blank" rel="noopener">Abrir en Google Maps</a></div>';
-$("#drawer").classList.add("open");$("#drawerClose").onclick=closeDrawer;if(isAdmin())$("#editCurrent").onclick=()=>formOpen(p)}
-function closeDrawer(){activeId=null;$("#drawer").classList.remove("open")}
-function isAdmin(){return new URLSearchParams(location.search).get("admin")==="1"}
-function renderSubcats(value){$("#subcategory").innerHTML=(options[value]||[]).map(x=>'<option>'+esc(x)+"</option>").join("");if(!options[value])$("#subcategory").innerHTML='<option>Otro</option>';$("#menuField").hidden=value!=="comida";$("#trailField").hidden=value!=="senderos"}
-function productRow(item){const e=document.createElement("div");e.className="product-row";e.innerHTML='<input class="prod-name" placeholder="Nombre del plato o producto" value="'+esc(item?.name||"")+'"><input class="prod-price" type="number" min="0" placeholder="Precio CLP" value="'+(item?.price??"")+'"><button type="button" class="btn" aria-label="Eliminar producto">×</button>';e.querySelector("button").onclick=()=>e.remove();$("#products").append(e)}
-function formOpen(p=null){editId=p?.id||null;draftRoute=routePoints(p||{}).map(x=>Array.isArray(x)?x:[x.lat,x.lng]);$("#formTitle").textContent=p?"Editar lugar y carta":"Agregar lugar";$("#placeForm").reset();$("#section").value=getSection(p||{category:"camping"});renderSubcats($("#section").value);$("#name").value=p?.name||"";$("#subcategory").value=subcat(p||{category:"camping"});$("#access").value=p?.access||"por confirmar";$("#contact").value=p?.contact||"";$("#image").value=p?.image||"";$("#lat").value=hasCoords(p||{})?p.lat:"";$("#lng").value=hasCoords(p||{})?p.lng:"";$("#mapUrl").value=p?.mapUrl||"";$("#description").value=p?.description||"";$("#services").value=[...(p?.services||[]),...(p?.extraServices||[])].join(", ");$("#perPerson").value=p?.perPerson??"";$("#picnic").value=p?.picnic??"";$("#vehicle").value=p?.vehicle??"";$("#rateNote").value=p?.rateNote||"";$("#products").innerHTML="";(p?.products?.length?p.products:[{}]).forEach(productRow);$("#coordsNote").textContent=hasCoords(p||{})?"Pin guardado: "+p.lat+", "+p.lng:"Pin sin verificar. Pega un enlace de Google Maps o marca el lugar en el mapa.";$("#routeHint").textContent=draftRoute.length>1?draftRoute.length+" puntos cargados; al guardar se dibujan en el mapa.":"Admite GPX, KML y GeoJSON. O dibuja puntos directamente en el mapa.";$("#modal").classList.add("open")}
-function formClose(){$("#modal").classList.remove("open")}
-$("#section").onchange=()=>renderSubcats($("#section").value);
-$("#routeFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const txt=await file.text(),ext=file.name.split(".").pop().toLowerCase();let pts=[];if(ext==="gpx"){const xml=new DOMParser().parseFromString(txt,"text/xml");pts=[...xml.querySelectorAll("trkpt,rtept")].map(n=>[Number(n.getAttribute("lat")),Number(n.getAttribute("lon"))])}else if(ext==="kml"){const xml=new DOMParser().parseFromString(txt,"text/xml");const coords=xml.querySelector("coordinates")?.textContent||"";pts=coords.trim().split(/\s+/).map(v=>{const a=v.split(",");return[Number(a[1]),Number(a[0])]}).filter(v=>Number.isFinite(v[0])&&Number.isFinite(v[1]))}else{const geo=JSON.parse(txt);const geom=geo.type==="FeatureCollection"?geo.features.find(f=>f.geometry?.type==="LineString"||f.geometry?.type==="MultiLineString")?.geometry:geo.type==="Feature"?geo.geometry:geo;const line=geom?.type==="MultiLineString"?geom.coordinates.flat():geom?.coordinates;pts=(line||[]).map(c=>[Number(c[1]),Number(c[0])])}pts=pts.filter(x=>Number.isFinite(x[0])&&Number.isFinite(x[1]));if(pts.length<2)throw Error("El archivo no contiene una ruta de línea con al menos dos puntos.");draftRoute=pts;$("#section").value="senderos";renderSubcats("senderos");$("#subcategory").value="Trekking";$("#routeHint").textContent=file.name+" · "+pts.length+" puntos listos para marcar.";const line=L.polyline(pts,{color:"#df5b62",weight:5}).addTo(routeLayer);map.fitBounds(line.getBounds().pad(.1));if(!$("#lat").value){$("#lat").value=pts[0][0];$("#lng").value=pts[0][1]}msg("Ruta cargada; guarda el sendero para publicarlo.")}catch(err){msg(err.message)}};
-$("#extract").onclick=async()=>{const raw=$("#mapUrl").value.trim();if(!raw){msg("Pega un enlace de Google Maps.");return}try{const r=await fetch("/api/gmaps?url="+encodeURIComponent(raw)),b=await r.json();if(!r.ok)throw Error(b.error||"No se pudo leer el pin.");$("#lat").value=b.coords[0];$("#lng").value=b.coords[1];$("#coordsNote").textContent="Pin extraído: "+b.coords.join(", ")}catch(err){msg(err.message)}};
-$("#placeForm").onsubmit=async e=>{e.preventDefault();const lat=$("#lat").value===""?null:Number($("#lat").value),lng=$("#lng").value===""?null:Number($("#lng").value);if(!((lat===null&&lng===null)||(Number.isFinite(lat)&&Math.abs(lat)<=90&&Number.isFinite(lng)&&Math.abs(lng)<=180))){msg("Completa ambas coordenadas o déjalas vacías.");return}let sec=$("#section").value,sub=$("#subcategory").value;const category=sec==="alojamiento"?"camping":sec==="comida"?"comida":sec==="senderos"?"senderos":sub==="Gratis"?"gratuito":"actividad";const services=$("#services").value.split(",").map(x=>x.trim()).filter(Boolean);const productData=$$(".prod-name").map((n,i)=>({name:n.value.trim(),price:$$(".prod-price")[i].value===""?null:Number($$(".prod-price")[i].value)})).filter(x=>x.name);const mapUrl=$("#mapUrl").value.trim();const mapSource=mapUrl?{name:"Google Maps · enlace agregado",url:mapUrl}:null;const old=places.find(x=>x.id===editId);const item={...(old||{}),id:editId||crypto.randomUUID(),name:$("#name").value.trim(),section:sec,subcategory:sub,category,access:$("#access").value,lat,lng,locationStatus:lat===null?"pending":"verified_google_maps",perPerson:$("#perPerson").value===""?null:Number($("#perPerson").value),picnic:$("#picnic").value===""?null:Number($("#picnic").value),vehicle:$("#vehicle").value===""?null:Number($("#vehicle").value),rateNote:$("#rateNote").value.trim(),services,extraServices:[],products:productData,contact:$("#contact").value.trim(),image:$("#image").value.trim()||null,description:$("#description").value.trim(),mapUrl:mapUrl||null,routeGeometry:sec==="senderos"&&draftRoute.length>1?draftRoute:old?.routeGeometry||[],sources:[...(old?.sources||[]).filter(x=>!String(x.name).includes("Google Maps")),...(mapSource?[mapSource]:[])]};const next=places.filter(x=>x.id!==item.id).concat(item),pass=sessionStorage.getItem("turistea_admin_pass")||prompt("Contraseña de administración (ADMIN_PASS)");if(!pass)return;sessionStorage.setItem("turistea_admin_pass",pass);try{const r=await fetch("/api/lugares",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+pass},body:JSON.stringify(next)}),b=await r.json();if(!r.ok){if(r.status===401)sessionStorage.removeItem("turistea_admin_pass");throw Error(b.error||"No se pudo guardar")}places=next;render();formClose();if(item.routeGeometry.length)drawSavedRoutes();msg("Lugar guardado")}catch(err){msg(err.message)}};
-function drawSavedRoutes(){routeLayer.clearLayers();places.forEach(p=>{const pts=routePoints(p);if(pts.length>1)L.polyline(pts,{color:"#df5b62",weight:4,opacity:.85}).addTo(routeLayer).on("click",()=>open(p.id))})}
-function addDraftPoint(e){if(!drawing)return;draftRoute.push([e.latlng.lat,e.latlng.lng]);routeLayer.clearLayers();if(draftRoute.length>1)L.polyline(draftRoute,{color:"#df5b62",weight:5}).addTo(routeLayer);L.circleMarker(e.latlng,{radius:4,color:"#fff",weight:2,fillColor:"#df5b62",fillOpacity:1}).addTo(routeLayer);$("#routeHint").textContent=draftRoute.length+" puntos marcados. Pulsa «Terminar dibujo» y luego guarda."}
-map.on("click",addDraftPoint);
-$("#drawTrail").onclick=()=>{if(!isAdmin()){msg("Activa el modo de administración con ?admin=1 para marcar senderos.");return}if(!drawing){drawing=true;draftRoute=[];routeLayer.clearLayers();$("#drawTrail").textContent="Terminar y guardar ruta";msg("Haz clic en el mapa para agregar puntos al sendero.");return}drawing=false;$("#drawTrail").textContent="＋ Marcar sendero";if(draftRoute.length<2){msg("Marca al menos dos puntos para crear la ruta.");return}const points=draftRoute.slice();formOpen();$("#section").value="senderos";renderSubcats("senderos");$("#subcategory").value="Trekking";draftRoute=points;$("#routeHint").textContent=points.length+" puntos dibujados. Completa nombre y detalles y guarda.";$("#name").focus()};
-$("#newPlace").onclick=()=>formOpen();$("#closeForm").onclick=$("#cancelForm").onclick=formClose;$("#modal").onclick=e=>{if(e.target===$("#modal"))formClose()};$("#addProduct").onclick=()=>productRow({});$("#showList").onclick=()=>document.querySelector(".results").scrollIntoView({behavior:"smooth"});$("#locate").onclick=()=>navigator.geolocation?.getCurrentPosition(p=>map.flyTo([p.coords.latitude,p.coords.longitude],14),()=>msg("No se pudo obtener tu ubicación."));$("#mapStyle").onclick=()=>{satelliteOn=!satelliteOn;if(satelliteOn){map.removeLayer(base);map.removeLayer(labels);sat.addTo(map);$("#mapStyle").textContent="Mapa de calles"}else{map.removeLayer(sat);base.addTo(map);labels.addTo(map);$("#mapStyle").textContent="Vista satélite"}};
-$("#freeToggle").onclick=()=>{onlyFree=!onlyFree;renderFilters();render()};$("#searchForm").onsubmit=e=>{e.preventDefault();render()};
-$("#modes").querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>{section=b.dataset.section;activeFilter="";onlyFree=false;renderModes();renderFilters();render()});
-$("#allFilters").onclick=()=>{activeFilter="";onlyFree=!onlyFree;renderFilters();render()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){formClose();closeDrawer()}});
-map.on("moveend",()=>{});
-async function load(){try{const r=await fetch("/api/lugares");if(!r.ok)throw Error("API "+r.status);places=await r.json();isDemo=r.headers.get("X-Turistea-Demo")==="1";if(isDemo){const d=await fetch("/data/lugares.json");if(d.ok)places=await d.json()}places=places.map(p=>({...p,section:getSection(p),subcategory:subcat(p)}));renderModes();renderFilters();render();drawSavedRoutes();const located=places.filter(hasCoords);if(located.length)map.fitBounds(L.latLngBounds(located.map(p=>[+p.lat,+p.lng])).pad(.16),{padding:[20,20],maxZoom:12})}catch(e){msg("No se pudieron cargar los lugares. Revisa la API.");places=[];render()}}
-renderModes();renderFilters();load();
-})();
-</script></body></html>
+  <header class="top">
+    <div class="top-inner">
+      <div class="topline">
+        <a class="brand" href="#" aria-label="Turistea inicio">
+          <span class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+          </span>
+          <span class="brand-text">turistea</span>
+          <span class="admin-pill" id="adminPill">Admin</span>
+        </a>
+        <nav class="modes" id="modes" aria-label="Explora por categoría">
+          <button class="mode active" data-section="alojamiento" aria-label="Alojamiento">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+            <span>Alojamiento</span>
+          </button>
+          <button class="mode" data-section="comida" aria-label="Comida">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <span>Comida</span>
+          </button>
+          <button class="mode" data-section="actividades" aria-label="Actividades">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>Actividades</span>
+          </button>
+          <button class="mode" data-section="senderos" aria-label="Senderos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            <span>Senderos</span>
+          </button>
+        </nav>
+        <div class="top-actions">
+          <button class="quiet host" id="newPlace" aria-label="Agregar lugar" title="Agregar lugar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span class="host-label">Agregar lugar</span>
+          </button>
+          <button class="circle" id="locate" title="Mi ubicación" aria-label="Mi ubicación">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="8"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <form class="searchbar" id="searchForm">
+          <div class="searchpart">
+            <label for="where">Dónde</label>
+            <input id="where" list="whereList" placeholder="Provincia de Arauco (todas)" aria-label="Buscar comuna o sector">
+            <datalist id="whereList">
+              <option value="Cañete">
+              <option value="Contulmo">
+              <option value="Tirúa">
+              <option value="Lago Lanalhue">
+              <option value="Lago Lleu Lleu">
+              <option value="Elicura">
+              <option value="Puerto Choque">
+            </datalist>
+          </div>
+          <div class="searchpart">
+            <label for="search">Explora</label>
+            <input id="search" placeholder="Nombre, plato, servicio o sector…">
+          </div>
+          <button class="search-go" aria-label="Buscar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="filters">
+        <button class="filter-trigger" id="allFilters">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          <span>Filtros</span>
+          <span class="filter-badge" id="filterCount" hidden>0</span>
+        </button>
+        <span class="filter-divider"></span>
+        <div id="quickFilters" class="quick-filters"></div>
+        <button class="chip" id="freeToggle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <span>Gratis</span>
+        </button>
+        <button class="chip" id="favToggle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span>Guardados</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="results">
+      <div class="results-top">
+        <div>
+          <h1 id="heading">Alojamientos para explorar</h1>
+          <p id="subheading">Descubre lugares locales y revisa sus servicios.</p>
+        </div>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <aside class="map-wrap">
+      <div class="map-frame">
+        <div id="map" role="application" aria-label="Mapa de lugares"></div>
+        <div class="map-floating">
+          <button id="mapStyle">Vista satélite</button>
+          <button id="drawTrail" hidden>＋ Marcar sendero</button>
+          <button id="showList" class="mobile-only">Ver lista</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-live="polite"></aside>
+
+  <!-- Modal Filtros -->
+  <div class="modal" id="filterModal">
+    <section class="modal-box narrow" role="dialog" aria-modal="true" aria-labelledby="filterModalTitle">
+      <div class="modal-head">
+        <h2 id="filterModalTitle">Filtros de búsqueda</h2>
+        <button id="closeFilterModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="formgrid">
+        <div class="field wide">
+          <label for="filterZone">Comuna o sector</label>
+          <select id="filterZone">
+            <option value="">Toda la Provincia de Arauco</option>
+            <option value="Cañete">Cañete</option>
+            <option value="Contulmo">Contulmo</option>
+            <option value="Tirúa">Tirúa</option>
+            <option value="Lanalhue">Lago Lanalhue</option>
+            <option value="Lleu Lleu">Lago Lleu Lleu</option>
+          </select>
+        </div>
+        <div class="field wide">
+          <div class="check-list">
+            <label class="check-item"><span>Solo acceso gratuito</span><input type="checkbox" id="filterFree"></label>
+            <label class="check-item"><span>Solo lugares guardados (favoritos)</span><input type="checkbox" id="filterFav"></label>
+            <label class="check-item"><span>Solo con pin verificado en el mapa</span><input type="checkbox" id="filterLocated"></label>
+          </div>
+        </div>
+      </div>
+      <footer class="formfoot">
+        <button type="button" class="btn" id="resetFilters">Limpiar todo</button>
+        <button type="button" class="btn primary" id="applyFilters">Ver resultados</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Modal Agregar / Editar Lugar -->
+  <div class="modal" id="modal">
+    <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+      <div class="modal-head">
+        <h2 id="formTitle">Agregar lugar</h2>
+        <button id="closeForm" aria-label="Cerrar">×</button>
+      </div>
+      <form id="placeForm">
+        <div class="formgrid">
+          <div class="field wide admin-note" id="formAdminNote" hidden>
+            Para guardar cambios en la base en línea se solicitará la clave de administración (<code>?admin=1</code>).
+          </div>
+          <div class="field"><label for="name">Nombre del lugar *</label><input id="name" required maxlength="200"></div>
+          <div class="field">
+            <label for="section">Categoría principal</label>
+            <select id="section">
+              <option value="alojamiento">Alojamiento</option>
+              <option value="comida">Comida</option>
+              <option value="actividades">Actividades</option>
+              <option value="senderos">Senderos</option>
+            </select>
+          </div>
+          <div class="field"><label for="subcategory">Tipo de lugar</label><select id="subcategory"></select></div>
+          <div class="field">
+            <label for="access">Condición de acceso / precios</label>
+            <select id="access">
+              <option value="pagado">Pagado</option>
+              <option value="gratuito">Gratuito</option>
+              <option value="por confirmar">Por confirmar</option>
+            </select>
+          </div>
+          <div class="field"><label for="contact">WhatsApp / teléfono / contacto</label><input id="contact" placeholder="+56 9…"></div>
+          <div class="field">
+            <label for="image">Foto del lugar · URL</label>
+            <input id="image" type="url" placeholder="https://…">
+            <p class="hint">Usa una foto propia o autorizada; si queda vacío se muestra una imagen ilustrativa.</p>
+          </div>
+          <div class="field wide" id="mapFields">
+            <label for="mapUrl">Enlace de Google Maps (pin exacto)</label>
+            <div style="display:flex;gap:7px">
+              <input id="mapUrl" type="url" placeholder="https://maps.app.goo.gl/…">
+              <button class="btn" id="extract" type="button">Leer pin</button>
+            </div>
+            <p class="hint" id="coordsNote">Coordenadas sin verificar. Pega un enlace de Google Maps o marca el punto.</p>
+          </div>
+          <div class="field"><label for="lat">Latitud</label><input id="lat" type="number" step="any"></div>
+          <div class="field"><label for="lng">Longitud</label><input id="lng" type="number" step="any"></div>
+          <div class="field wide" id="servicesField">
+            <label for="services" id="servicesLabel">Servicios incluidos (separados por coma)</label>
+            <input id="services" placeholder="Electricidad, Baños, Duchas frías, Acceso lago/río">
+          </div>
+          <div class="field wide" id="extraServicesField">
+            <label for="extraServices">Extras o actividades opcionales (separados por coma)</label>
+            <input id="extraServices" placeholder="Tinajas, Kayak, Piscina, Tours">
+          </div>
+          <div class="field wide" id="serviceBuilderField" hidden>
+            <label>Servicios disponibles y modalidad de cobro</label>
+            <p class="hint" style="margin-top:0">Marca los servicios que tiene el recinto y define abajo si están incluidos o cómo se cobran (por persona, sitio, auto, hora, etc.).</p>
+            <div class="svc-picks" id="servicePicks"></div>
+            <div class="svc-add">
+              <input id="customServiceInput" placeholder="Otro servicio (ej. Leña, Arriendo carpas, Ruka…)">
+              <button type="button" class="btn" id="addCustomService">＋ Agregar</button>
+            </div>
+            <div id="serviceRows"></div>
+          </div>
+          <div class="field wide" id="trailField" hidden>
+            <label for="routeFile">Subir ruta de sendero</label>
+            <input id="routeFile" type="file" accept=".gpx,.kml,.geojson,.json,application/gpx+xml,application/geo+json">
+            <p class="hint" id="routeHint">Admite GPX, KML y GeoJSON. También puedes dibujarla: cierra este formulario, activa «Marcar sendero» y haz clic en el mapa.</p>
+          </div>
+          <div class="field wide">
+            <label for="description">Descripción</label>
+            <textarea id="description" maxlength="2000" placeholder="Qué ofrece, ubicación referencial, recomendaciones…"></textarea>
+          </div>
+
+          <div class="field wide subbox" id="campingRatesBox" hidden>
+            <p class="subbox-title">Tarifas de Camping y Picnic</p>
+            <div class="field">
+              <label for="campingPrice">Camping · precio por noche (CLP) y cobro</label>
+              <div class="inline-pair">
+                <input id="campingPrice" type="number" min="0" placeholder="Ej. 20000">
+                <select id="campingUnit">
+                  <option value="por confirmar">Por confirmar</option>
+                  <option value="por persona">Por persona</option>
+                  <option value="por sitio">Por sitio</option>
+                  <option value="por auto">Por auto</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="picnicPerPerson">Picnic · por persona (CLP)</label>
+              <input id="picnicPerPerson" type="number" min="0" placeholder="Ej. 5000">
+            </div>
+            <div class="field wide">
+              <label for="picnicSiteDay">Picnic / uso por el día · auto o sitio por día (CLP)</label>
+              <div class="inline-pair">
+                <input id="picnicSiteDay" type="number" min="0" placeholder="Ej. 15000">
+                <select id="picnicSiteUnit">
+                  <option value="por auto">Por auto / día</option>
+                  <option value="por sitio">Por sitio / día</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field wide subbox" id="cabinRatesBox" hidden>
+            <p class="subbox-title">Tarifas de Cabaña / Alojamiento</p>
+            <div class="field">
+              <label for="cabinPrice">Precio por cabaña · por noche (CLP)</label>
+              <input id="cabinPrice" type="number" min="0" placeholder="Ej. 60000">
+            </div>
+            <div class="field">
+              <label for="cabinCapacity">Capacidad incluida (hasta cuántas personas)</label>
+              <input id="cabinCapacity" type="number" min="1" max="30" placeholder="Ej. 4">
+            </div>
+            <div class="field">
+              <label for="cabinExtraAllowed">¿Se permiten personas adicionales?</label>
+              <select id="cabinExtraAllowed">
+                <option value="">Por confirmar</option>
+                <option value="si">Sí, se permiten</option>
+                <option value="no">No se permiten</option>
+              </select>
+            </div>
+            <div class="field" id="cabinExtraPriceField">
+              <label for="cabinExtraPrice">Cobro por persona extra / noche (CLP)</label>
+              <input id="cabinExtraPrice" type="number" min="0" placeholder="0 = sin cobro adicional">
+            </div>
+          </div>
+
+          <div class="field" id="perPersonField"><label for="perPerson">Precio por persona / entrada (CLP)</label><input id="perPerson" type="number" min="0"></div>
+          <div class="field" id="picnicField"><label for="picnic">Picnic / uso diurno (CLP)</label><input id="picnic" type="number" min="0"></div>
+          <div class="field" id="vehicleField"><label for="vehicle">Auto / sitio por vehículo (CLP)</label><input id="vehicle" type="number" min="0"></div>
+          <div class="field wide">
+            <label for="rateNote" id="rateNoteLabel">Detalle de tarifas u horarios</label>
+            <input id="rateNote" placeholder="Temporada, horarios, reserva…">
+          </div>
+
+          <div class="field wide" id="menuField" hidden>
+            <label id="menuFieldLabel">Carta o menú del local</label>
+            <div id="products"></div>
+            <button class="btn" id="addProduct" type="button">＋ Agregar plato o opción</button>
+            <p class="hint" id="menuFieldHint">Deja el precio vacío si varía según tamaño o temporada (se mostrará como «Consultar»).</p>
+          </div>
+        </div>
+        <footer class="formfoot">
+          <button type="button" class="btn" id="cancelForm">Cancelar</button>
+          <button type="submit" class="btn primary">Guardar cambios</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <div class="status" id="status" role="status"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    (() => {
+      "use strict";
+      const $ = s => document.querySelector(s);
+      const $$ = s => [...document.querySelectorAll(s)];
+      const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      const groups = {
+        alojamiento: {
+          title: "Alojamientos para explorar",
+          sub: "Campings, cabañas y sitios con sus servicios disponibles.",
+          chips: ["Camping", "Cabañas", "Acceso lago/río", "Electricidad", "Baños", "Duchas", "Quinchos", "Tinajas", "Piscina", "Kayak"]
+        },
+        comida: {
+          title: "Sabores locales",
+          sub: "Explora restaurantes, cafeterías, picadas y revisa la carta de cada lugar.",
+          chips: ["Restaurante", "Cafetería", "Restobar", "Sushi", "Pizzería", "Cevichería", "Comida china", "Pollería", "Delivery", "Terraza"]
+        },
+        actividades: {
+          title: "Actividades y balnearios",
+          sub: "Balnearios públicos, deportes acuáticos y panoramas en la zona.",
+          chips: ["Balneario / Playa", "Acceso lago/río", "Kayak", "Pesca", "Paseo en bote", "Cabalgata"]
+        },
+        senderos: {
+          title: "Senderos para recorrer",
+          sub: "Explora rutas cargadas y recorridos dibujados en el mapa.",
+          chips: ["Trekking", "Fácil", "Media", "Avanzada", "Circuito"]
+        }
+      };
+
+      const options = {
+        alojamiento: ["Camping", "Camping y cabañas", "Cabaña", "Hotel", "Domo", "Hostal", "Refugio"],
+        comida: ["Restaurante", "Cafetería", "Restobar", "Sushi", "Pizzería", "Cevichería", "Comida china", "Pollería", "Cocinería", "Carrito de comida"],
+        actividades: ["Balneario / Playa", "Kayak", "Canopy", "Cabalgata", "Paseo en bote", "Pesca", "Tours", "Otro"],
+        senderos: ["Trekking", "Sendero", "Caminata"]
+      };
+
+      const pics = {
+        alojamiento: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=80",
+        cabana: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=80",
+        comida: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+        cafe: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80",
+        pizza: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80",
+        sushi: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80",
+        actividad: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80",
+        sendero: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80",
+        gratis: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+      };
+
+      const pinColors = {
+        alojamiento: "#e64d5b",
+        comida: "#d97706",
+        actividades: "#0f766e",
+        senderos: "#4338ca"
+      };
+
+      const pinSvgs = {
+        alojamiento: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>',
+        comida: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+        actividades: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+        senderos: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>'
+      };
+
+      let places = [], visible = [], section = "alojamiento", activeFilter = "", onlyFree = false, onlyFavs = false, onlyLocated = false;
+      let activeId = null, editId = null, layer = L.layerGroup(), routeLayer = L.layerGroup(), map, satelliteOn = false, draftRoute = [], drawing = false;
+      const markersById = new Map();
+
+      const base = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles © Esri, HERE, Garmin, OpenStreetMap contributors", maxZoom: 19, maxNativeZoom: 16
+      });
+      const labels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Map labels © Esri", maxZoom: 19, maxNativeZoom: 16
+      });
+      const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles © Esri", maxZoom: 19
+      });
+
+      map = L.map("map", { center: [-37.98, -73.34], zoom: 10, layers: [base, labels] });
+      layer.addTo(map);
+      routeLayer.addTo(map);
+
+      function isAdmin() { return new URLSearchParams(location.search).get("admin") === "1"; }
+      function getFavs() { try { return JSON.parse(localStorage.getItem("turistea-favs") || "[]"); } catch { return []; } }
+      function msg(s) { const e = $("#status"); e.textContent = s; e.classList.add("show"); clearTimeout(msg._t); msg._t = setTimeout(() => e.classList.remove("show"), 3400); }
+
+      function getSection(p) {
+        if (p.section && groups[p.section]) return p.section;
+        if (p.category === "camping" || p.category === "alojamiento") return "alojamiento";
+        if (p.category === "comida" || p.category === "comercio") return "comida";
+        if (p.category === "senderos" || p.category === "sendero") return "senderos";
+        return "actividades";
+      }
+
+      function subcat(p) {
+        if (p.subcategory) return p.subcategory;
+        const n = (p.name || "").toLowerCase();
+        const svcs = (p.services || []).join(" ").toLowerCase();
+        if (p.category === "camping") {
+          if (n.includes("cabaña") || svcs.includes("cabaña")) return "Camping y cabañas";
+          return "Camping";
+        }
+        if (p.category === "gratuito") return "Balneario / Playa";
+        if (getSection(p) === "comida") {
+          if (n.includes("sushi")) return "Sushi";
+          if (n.includes("cevich")) return "Cevichería";
+          if (n.includes("café") || n.includes("cafe") || svcs.includes("cafetería")) return "Cafetería";
+          if (n.includes("pizza")) return "Pizzería";
+          if (svcs.includes("comida china") || n.includes("china")) return "Comida china";
+          if (svcs.includes("pollo") || n.includes("pollo")) return "Pollería";
+          if (svcs.includes("coctelería") && !svcs.includes("colaciones")) return "Restobar";
+          return "Restaurante";
+        }
+        return "Otro";
+      }
+
+      function hasCoords(p) {
+        return p.lat !== null && p.lat !== undefined && p.lng !== null && p.lng !== undefined
+          && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng));
+      }
+
+      function routePoints(p) {
+        return Array.isArray(p.routeGeometry) ? p.routeGeometry : Array.isArray(p.route) ? p.route : [];
+      }
+
+      function routeKm(pts) {
+        if (!Array.isArray(pts) || pts.length < 2) return 0;
+        const rad = Math.PI / 180;
+        let km = 0;
+        for (let i = 1; i < pts.length; i++) {
+          const [lat1, lon1] = Array.isArray(pts[i - 1]) ? pts[i - 1] : [pts[i - 1].lat, pts[i - 1].lng];
+          const [lat2, lon2] = Array.isArray(pts[i]) ? pts[i] : [pts[i].lat, pts[i].lng];
+          const dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+          const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+          km += 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+        return km;
+      }
+
+      function photo(p) {
+        if (p.image) return p.image;
+        const sec = getSection(p), sub = subcat(p).toLowerCase();
+        if (p.category === "gratuito") return pics.gratis;
+        if (sec === "senderos") return pics.sendero;
+        if (sec === "actividades") return pics.actividad;
+        if (sec === "comida") {
+          if (sub.includes("café") || sub.includes("cafeter")) return pics.cafe;
+          if (sub.includes("pizza")) return pics.pizza;
+          if (sub.includes("sushi")) return pics.sushi;
+          return pics.comida;
+        }
+        if (sub.includes("cabaña") && !sub.includes("camping")) return pics.cabana;
+        return pics.alojamiento;
+      }
+
+      function groupName(k) {
+        return ({ alojamiento: "Alojamiento", comida: "Comida", actividades: "Actividades", senderos: "Senderos" })[k] || "Lugar";
+      }
+
+      function money(n) {
+        return n === null || n === undefined || n === "" ? "Consultar" : Number(n) === 0 ? "Gratis" : "$" + Number(n).toLocaleString("es-CL");
+      }
+
+      function validUrl(u) {
+        try { const x = new URL(String(u)); return x.protocol === "https:" || x.protocol === "http:"; } catch { return false; }
+      }
+
+      function gsUrl(p) {
+        const g = (p.sources || []).find(x => /Google Maps/.test(x.name || "") && validUrl(x.url));
+        return g?.url || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name || "");
+      }
+
+      function inferSector(p) {
+        const txt = ((p.name || "") + " " + (p.description || "")).toLowerCase();
+        if (txt.includes("lleu lleu") || txt.includes("puerto choque") || txt.includes("tirúa") || txt.includes("tirua")) return "Lago Lleu Lleu";
+        if (txt.includes("elicura")) return "Elicura · Lanalhue";
+        if (txt.includes("lanalhue") || txt.includes("contulmo")) return "Lago Lanalhue · Contulmo";
+        if (txt.includes("cañete") || txt.includes("canete")) return "Cañete";
+        return "Provincia de Arauco";
+      }
+
+      const commonServices = [
+        "Electricidad", "Agua potable", "Baños", "Duchas frías", "Duchas calientes",
+        "Mesones", "Lavaderos", "Quinchos / Fogón", "Acceso lago/río", "Estacionamiento",
+        "Wifi", "Minimarket / Kiosco", "Juegos infantiles", "Senderos", "Pet friendly",
+        "Piscina", "Tinajas", "Kayak", "Cancha de fútbol", "Cabañas"
+      ];
+
+      const billingLabels = [
+        { value: "incluido", label: "Incluido" },
+        { value: "por persona", label: "Por persona" },
+        { value: "por sitio", label: "Por sitio" },
+        { value: "por auto", label: "Por auto" },
+        { value: "por día", label: "Por día" },
+        { value: "por noche", label: "Por noche" },
+        { value: "por hora", label: "Por hora" },
+        { value: "por uso", label: "Por uso" },
+        { value: "por cabaña", label: "Por cabaña" },
+        { value: "por confirmar", label: "Cobro por confirmar" }
+      ];
+
+      function normalizeServices(p) {
+        if (Array.isArray(p?.serviceItems) && p.serviceItems.length) {
+          return p.serviceItems.filter(x => x && x.name).map(x => ({
+            name: String(x.name).trim(),
+            billing: x.billing || "incluido",
+            price: x.price === "" || x.price === undefined ? null : (x.price === null ? null : Number(x.price))
+          }));
+        }
+        const inc = (p?.services || []).filter(Boolean).map(name => ({ name: String(name).trim(), billing: "incluido", price: null }));
+        const ext = (p?.extraServices || []).filter(Boolean).map(name => ({ name: String(name).trim(), billing: "por confirmar", price: null }));
+        return [...inc, ...ext];
+      }
+
+      function normalizeRates(p) {
+        const r = p?.rates || {};
+        return {
+          picnicPerPerson: r.picnicPerPerson ?? p?.picnic ?? null,
+          picnicSiteDay: r.picnicSiteDay ?? null,
+          picnicSiteUnit: r.picnicSiteUnit || "por auto",
+          campingPrice: r.campingPrice ?? p?.perPerson ?? p?.vehicle ?? null,
+          campingUnit: r.campingUnit || (p?.perPerson != null ? "por persona" : p?.vehicle != null ? "por auto" : "por confirmar"),
+          cabinPrice: r.cabinPrice ?? null,
+          cabinCapacity: r.cabinCapacity ?? null,
+          cabinExtraAllowed: r.cabinExtraAllowed !== undefined ? r.cabinExtraAllowed : null,
+          cabinExtraPrice: r.cabinExtraPrice ?? null
+        };
+      }
+
+      function matchesChip(p, chip) {
+        const c = chip.toLocaleLowerCase("es");
+        const svcNames = normalizeServices(p).map(x => x.name);
+        const tags = [subcat(p), ...svcNames].map(x => String(x).toLocaleLowerCase("es"));
+        if (c === "cabañas") return tags.some(t => t.includes("cabañ"));
+        if (c === "duchas") return tags.some(t => t.includes("ducha"));
+        if (c === "quinchos") return tags.some(t => t.includes("quincho"));
+        if (c === "pizzería") return tags.some(t => t.includes("pizza"));
+        if (c === "restaurante") return tags.some(t => t.includes("restaurante"));
+        return tags.some(t => t.includes(c));
+      }
+
+      function renderModes() {
+        $$("#modes .mode").forEach(b => b.classList.toggle("active", b.dataset.section === section));
+        $("#heading").textContent = groups[section].title;
+        $("#subheading").textContent = groups[section].sub;
+      }
+
+      function renderFilters() {
+        const chips = groups[section].chips;
+        $("#quickFilters").innerHTML = chips.map(x =>
+          '<button class="chip ' + (activeFilter === x ? "active" : "") + '" data-filter="' + esc(x) + '">' + esc(x) + '</button>'
+        ).join("");
+        $("#quickFilters").querySelectorAll("[data-filter]").forEach(b => b.onclick = () => {
+          activeFilter = activeFilter === b.dataset.filter ? "" : b.dataset.filter;
+          renderFilters();
+          render();
+        });
+        $("#freeToggle").classList.toggle("free-active", onlyFree);
+        $("#favToggle").classList.toggle("fav-active", onlyFavs);
+        const zone = $("#where").value.trim();
+        const extraFilters = (zone && zone.toLowerCase() !== "provincia de arauco" ? 1 : 0) + (onlyFree ? 1 : 0) + (onlyFavs ? 1 : 0) + (onlyLocated ? 1 : 0);
+        $("#filterCount").hidden = extraFilters === 0;
+        $("#filterCount").textContent = extraFilters;
+        $("#allFilters").classList.toggle("has-filters", extraFilters > 0);
+      }
+
+      function markerIcon(p, isActive) {
+        const sec = getSection(p);
+        const color = pinColors[sec] || "#25231f";
+        return L.divIcon({
+          className: "",
+          html: '<div class="pin-marker ' + (isActive ? "active" : "") + '" style="--pin-color:' + color + '">' + (pinSvgs[sec] || pinSvgs.actividades) + "</div>",
+          iconSize: [34, 34],
+          iconAnchor: [17, 17]
+        });
+      }
+
+      function updateActiveMarker(newId) {
+        markersById.forEach((m, id) => {
+          const p = places.find(x => x.id === id);
+          if (p) m.setIcon(markerIcon(p, id === newId));
+        });
+        $$("#cards .card").forEach(c => c.classList.toggle("is-selected", c.dataset.card === newId));
+      }
+
+      function render() {
+        const term = $("#search").value.trim().toLocaleLowerCase("es");
+        const whereRaw = $("#where").value.trim().toLocaleLowerCase("es");
+        const where = whereRaw === "provincia de arauco" ? "" : whereRaw;
+        const favs = getFavs();
+
+        visible = places.filter(p => {
+          const sec = getSection(p);
+          if (sec !== section) return false;
+          if (onlyFree && p.access !== "gratuito" && p.category !== "gratuito") return false;
+          if (onlyFavs && !favs.includes(p.id)) return false;
+          if (onlyLocated && !hasCoords(p)) return false;
+          if (activeFilter && !matchesChip(p, activeFilter)) return false;
+          const svcItems = normalizeServices(p);
+          const hay = [
+            p.name, p.description, subcat(p), inferSector(p),
+            ...svcItems.map(x => x.name + " " + x.billing),
+            ...(p.products || []).map(x => [x.category, x.name].join(" "))
+          ].join(" ").toLocaleLowerCase("es");
+          if (where && !hay.includes(where)) return false;
+          if (term && !hay.includes(term)) return false;
+          return true;
+        });
+
+        layer.clearLayers();
+        routeLayer.clearLayers();
+        markersById.clear();
+
+        visible.forEach(p => {
+          const pts = routePoints(p);
+          if (pts.length > 1) {
+            L.polyline(pts.map(x => Array.isArray(x) ? x : [x.lat, x.lng]), { color: "#4338ca", weight: 5, opacity: .9 })
+              .addTo(routeLayer).on("click", () => open(p.id));
+          }
+          if (hasCoords(p)) {
+            const m = L.marker([+p.lat, +p.lng], { icon: markerIcon(p, p.id === activeId) })
+              .bindTooltip(esc(p.name), { direction: "top", offset: [0, -14] })
+              .addTo(layer)
+              .on("click", () => open(p.id));
+            markersById.set(p.id, m);
+          }
+        });
+
+        $("#count").textContent = visible.length + " " + (visible.length === 1 ? "lugar" : "lugares");
+
+        if (!visible.length) {
+          const emptyMsg = section === "senderos" && !activeFilter && !term && !where && !onlyFree && !onlyFavs
+            ? '<strong>Aún no hay senderos publicados</strong><span>Carga un archivo GPX/KML/GeoJSON o dibuja una ruta en modo administración.</span>'
+            : '<strong>No hay resultados con esos filtros</strong><span>Prueba limpiando los filtros o buscando otro sector de la provincia.</span><br><button class="btn" id="clearEmptyBtn" type="button">Limpiar filtros</button>';
+          $("#cards").innerHTML = '<div class="empty">' + emptyMsg + "</div>";
+          const clr = $("#clearEmptyBtn");
+          if (clr) clr.onclick = clearAllFilters;
+        } else {
+          $("#cards").innerHTML = visible.map(p => {
+            const sec = getSection(p);
+            const isFree = p.access === "gratuito" || p.category === "gratuito";
+            const svcItems = normalizeServices(p);
+            const svcs = svcItems.map(x => x.name).slice(0, 2);
+            const r = normalizeRates(p);
+            const prodsCount = (p.products || []).length;
+
+            let rightMeta = "";
+            if (sec === "comida") {
+              rightMeta = '<span class="card-price menu-link">' + (prodsCount ? "Carta · " + prodsCount + " opciones" : "Ver carta") + "</span>";
+            } else if (isFree) {
+              rightMeta = '<span class="card-price free-txt">Gratuito</span>';
+            } else if (sec === "alojamiento") {
+              if (r.campingPrice != null) {
+                rightMeta = '<span class="card-price">' + money(r.campingPrice) + (r.campingUnit && r.campingUnit !== "por confirmar" ? " · " + r.campingUnit : "") + "</span>";
+              } else if (r.cabinPrice != null) {
+                rightMeta = '<span class="card-price">Cabaña ' + money(r.cabinPrice) + "</span>";
+              } else if (r.picnicPerPerson != null) {
+                rightMeta = '<span class="card-price">Picnic ' + money(r.picnicPerPerson) + "</span>";
+              } else if (r.picnicSiteDay != null) {
+                rightMeta = '<span class="card-price">Día ' + money(r.picnicSiteDay) + "</span>";
+              } else {
+                rightMeta = '<span class="card-price">Tarifa por confirmar</span>';
+              }
+            } else {
+              const price = [p.perPerson, p.picnic, p.vehicle].find(x => x !== null && x !== undefined);
+              rightMeta = price !== undefined
+                ? '<span class="card-price">Desde ' + money(price) + "</span>"
+                : '<span class="card-price">Ver ficha</span>';
+            }
+
+            const topPill = isFree
+              ? '<span class="card-pill-top free">Gratuito</span>'
+              : (p.locationStatus === "pending" || !hasCoords(p))
+                ? '<span class="card-pill-top">Pin por confirmar</span>'
+                : "";
+
+            return '<article class="card ' + (p.id === activeId ? "is-selected" : "") + '" data-card="' + esc(p.id) + '">'
+              + '<div class="card-photo">'
+              + '<img loading="lazy" src="' + esc(photo(p)) + '" alt="Foto referencial de ' + esc(p.name) + '" onerror="this.style.display=\'none\'">'
+              + topPill
+              + '<span class="photo-note">' + (p.image ? "Foto del lugar" : "Imagen ilustrativa") + "</span>"
+              + '<button class="card-save ' + (favs.includes(p.id) ? "saved" : "") + '" data-save="' + esc(p.id) + '" aria-label="Guardar lugar">'
+              + (favs.includes(p.id) ? "♥" : "♡")
+              + "</button></div>"
+              + '<div class="card-line"><span class="card-title">' + esc(p.name) + "</span></div>"
+              + '<div class="card-sub">' + esc(subcat(p) + " · " + inferSector(p)) + "</div>"
+              + '<div class="card-meta"><span class="card-svcs">' + (svcs.length ? esc(svcs.join(" · ")) : (sec === "comida" ? "Gastronomía local" : "Información y contacto")) + "</span>" + rightMeta + "</div>"
+              + "</article>";
+          }).join("");
+
+          $("#cards").querySelectorAll("[data-card]").forEach(e => e.onclick = ev => {
+            if (ev.target.closest("[data-save]")) return;
+            open(e.dataset.card);
+          });
+          $("#cards").querySelectorAll("[data-save]").forEach(b => b.onclick = e => {
+            e.stopPropagation();
+            const cur = getFavs(), id = b.dataset.save;
+            const next = cur.includes(id) ? cur.filter(x => x !== id) : cur.concat(id);
+            localStorage.setItem("turistea-favs", JSON.stringify(next));
+            b.classList.toggle("saved", next.includes(id));
+            b.textContent = next.includes(id) ? "♥" : "♡";
+            if (onlyFavs) render();
+          });
+        }
+
+        if (activeId && !visible.some(p => p.id === activeId)) closeDrawer();
+      }
+
+      function fitVisibleBounds() {
+        const located = visible.filter(hasCoords);
+        if (located.length) {
+          map.fitBounds(L.latLngBounds(located.map(p => [+p.lat, +p.lng])).pad(.15), { padding: [20, 20], maxZoom: 13 });
+        }
+      }
+
+      function clearAllFilters() {
+        activeFilter = "";
+        onlyFree = false;
+        onlyFavs = false;
+        onlyLocated = false;
+        $("#where").value = "";
+        $("#search").value = "";
+        renderFilters();
+        render();
+        fitVisibleBounds();
+      }
+
+      function renderProductsTable(products) {
+        const grouped = new Map();
+        products.forEach(item => {
+          const cat = item.category || "";
+          if (!grouped.has(cat)) grouped.set(cat, []);
+          grouped.get(cat).push(item);
+        });
+        return [...grouped.entries()].map(([cat, items]) => {
+          const rows = items.map(x => {
+            const priceCell = x.price === null || x.price === undefined || x.price === ""
+              ? '<span class="price-consult">Consultar</span>'
+              : esc(money(x.price));
+            return "<tr><td>" + esc(x.name) + "</td><td>" + priceCell + "</td></tr>";
+          }).join("");
+          return '<div class="menu-group">' + (cat ? '<div class="menu-cat">' + esc(cat) + "</div>" : "") + '<table class="products">' + rows + "</table></div>";
+        }).join("");
+      }
+
+      function open(id) {
+        const p = places.find(x => x.id === id);
+        if (!p) return;
+        activeId = id;
+        updateActiveMarker(id);
+
+        if (hasCoords(p)) map.flyTo([+p.lat, +p.lng], Math.max(map.getZoom(), 14), { duration: .55 });
+        const pts = routePoints(p);
+        if (pts.length > 1) map.fitBounds(L.latLngBounds(pts.map(x => Array.isArray(x) ? x : [x.lat, x.lng])).pad(.1));
+
+        const sec = getSection(p);
+        const isFood = sec === "comida";
+        const isAccom = sec === "alojamiento";
+        const isFree = p.access === "gratuito" || p.category === "gratuito";
+        const svcItems = normalizeServices(p);
+        const svcs = svcItems.filter(x => x.billing === "incluido");
+        const paidSvcs = svcItems.filter(x => x.billing !== "incluido");
+        const prods = (p.products || []).filter(x => x && x.name);
+
+        let html = '<div class="drawer-head"><div class="drawer-badges">'
+          + '<span class="badge">' + esc(groupName(sec) + " · " + subcat(p)) + "</span>"
+          + (isFree ? '<span class="badge free">Acceso gratuito</span>' : "")
+          + '</div><button class="drawer-close" id="drawerClose" aria-label="Cerrar">×</button></div>';
+
+        html += "<h2>" + esc(p.name) + "</h2>";
+        html += '<img class="drawer-hero" src="' + esc(photo(p)) + '" alt="Foto referencial de ' + esc(p.name) + '" onerror="this.style.display=\'none\'">';
+        if (p.description) html += "<p>" + esc(p.description) + "</p>";
+
+        if (p.locationStatus === "pending" || !hasCoords(p)) {
+          html += '<div class="map-pending">La ubicación exacta en el mapa aún está pendiente de verificación. Usa el botón de Google Maps para confirmar cómo llegar.</div>';
+        }
+
+        // Menú / Carta para Comida (siempre visible en Comida)
+        if (isFood) {
+          html += '<div class="section"><h3>Carta / Menú <span class="section-sub">' + (prods.length ? prods.length + " opciones" : "Por confirmar") + "</span></h3>";
+          if (prods.length) {
+            html += renderProductsTable(prods);
+          } else {
+            html += '<div class="menu-empty">Carta pendiente de cargar. Consulta los platos disponibles directamente con el local.</div>';
+          }
+          html += "</div>";
+        }
+
+        // Servicios incluidos
+        if (svcs.length) {
+          const svcTitle = isFood ? "Servicios del local" : isAccom ? "Servicios incluidos" : "Servicios disponibles";
+          html += '<div class="section"><h3>' + svcTitle + '</h3><div class="tags">'
+            + svcs.map(x => '<span class="tag">' + esc(x.name) + "</span>").join("")
+            + "</div></div>";
+        }
+
+        // Servicios adicionales y modalidad de cobro (para alojamiento/actividades)
+        if (!isFood && paidSvcs.length) {
+          html += '<div class="section"><h3>Servicios adicionales y cobros</h3><div class="rates-rows">'
+            + paidSvcs.map(x => {
+              const unitText = x.billing && x.billing !== "por confirmar" ? '<span class="rate-row-unit">· ' + esc(x.billing) + "</span>" : "";
+              const valText = x.price != null ? esc(money(x.price)) : '<span class="price-consult">' + (x.billing === "por confirmar" ? "Por confirmar" : "Consultar") + "</span>";
+              return '<div class="rate-row"><span class="rate-row-label">' + esc(x.name) + '</span><span class="rate-row-val">' + valText + unitText + "</span></div>";
+            }).join("")
+            + "</div></div>";
+        }
+
+        // Sendero marcado
+        if (pts.length > 1) {
+          const km = routeKm(pts);
+          html += '<div class="section"><h3>Sendero marcado</h3><p>' + pts.length + " puntos trazados en el mapa" + (km > 0.05 ? " · ~" + km.toFixed(1) + " km aproximados" : "") + ".</p></div>";
+        }
+
+        // Opciones con tarifa (si existen en productos)
+        if (!isFood && prods.length) {
+          html += '<div class="section"><h3>Opciones y valores</h3>' + renderProductsTable(prods) + "</div>";
+        }
+
+        // Tarifas / Notas
+        if (isFood) {
+          if (p.rateNote) {
+            html += '<div class="section"><h3>Precios y horarios</h3><p>' + esc(p.rateNote) + "</p></div>";
+          }
+        } else if (isAccom) {
+          const r = normalizeRates(p);
+          const subLower = subcat(p).toLowerCase();
+          const showCamping = subLower.includes("camping") || r.campingPrice != null || r.picnicPerPerson != null || r.picnicSiteDay != null;
+          const showCabin = subLower.includes("cabañ") || subLower.includes("domo") || subLower.includes("hostal") || subLower.includes("hotel") || subLower.includes("refugio") || r.cabinPrice != null || r.cabinCapacity != null;
+
+          if (showCamping) {
+            const campUnit = r.campingUnit && r.campingUnit !== "por confirmar" ? " · " + r.campingUnit : "";
+            const campVal = r.campingPrice != null
+              ? esc(money(r.campingPrice)) + '<span class="rate-row-unit">/ noche' + esc(campUnit) + "</span>"
+              : '<span class="price-consult">Por confirmar</span><span class="rate-row-unit">' + esc(r.campingUnit === "por confirmar" ? "(por persona / sitio / auto)" : campUnit) + "</span>";
+            const picPersVal = r.picnicPerPerson != null
+              ? esc(money(r.picnicPerPerson)) + '<span class="rate-row-unit">· por persona</span>'
+              : '<span class="price-consult">Por confirmar</span>';
+            const picSiteVal = r.picnicSiteDay != null
+              ? esc(money(r.picnicSiteDay)) + '<span class="rate-row-unit">· ' + esc(r.picnicSiteUnit) + " / día</span>"
+              : '<span class="price-consult">Por confirmar</span>';
+
+            html += '<div class="section"><h3>Tarifas de Camping y Picnic</h3><div class="rates-rows">'
+              + '<div class="rate-row"><span class="rate-row-label">Camping (por noche)</span><span class="rate-row-val">' + campVal + "</span></div>"
+              + '<div class="rate-row"><span class="rate-row-label">Picnic (por persona)</span><span class="rate-row-val">' + picPersVal + "</span></div>"
+              + '<div class="rate-row"><span class="rate-row-label">Auto o sitio por día</span><span class="rate-row-val">' + picSiteVal + "</span></div>"
+              + "</div>";
+            if (p.rateNote && !showCabin) html += "<p>" + esc(p.rateNote) + "</p>";
+            html += "</div>";
+          }
+
+          if (showCabin) {
+            const cabVal = r.cabinPrice != null
+              ? esc(money(r.cabinPrice)) + '<span class="rate-row-unit">/ noche</span>'
+              : '<span class="price-consult">Por confirmar</span>';
+            const capVal = r.cabinCapacity != null
+              ? "Hasta " + esc(r.cabinCapacity) + (Number(r.cabinCapacity) === 1 ? " persona" : " personas")
+              : '<span class="price-consult">Por confirmar</span>';
+            let extraVal = '<span class="price-consult">Por confirmar</span>';
+            if (r.cabinExtraAllowed === false) {
+              extraVal = "No se permiten";
+            } else if (r.cabinExtraAllowed === true) {
+              extraVal = r.cabinExtraPrice === 0
+                ? "Permitida · Sin cobro extra"
+                : r.cabinExtraPrice != null
+                  ? "Permitida · " + esc(money(r.cabinExtraPrice)) + '<span class="rate-row-unit">/ persona noche</span>'
+                  : 'Permitida · <span class="price-consult">Cobro por confirmar</span>';
+            }
+
+            html += '<div class="section"><h3>Tarifas de Cabaña</h3><div class="rates-rows">'
+              + '<div class="rate-row"><span class="rate-row-label">Valor por cabaña</span><span class="rate-row-val">' + cabVal + "</span></div>"
+              + '<div class="rate-row"><span class="rate-row-label">Capacidad incluida</span><span class="rate-row-val">' + capVal + "</span></div>"
+              + '<div class="rate-row"><span class="rate-row-label">Persona adicional</span><span class="rate-row-val">' + extraVal + "</span></div>"
+              + "</div>";
+            if (p.rateNote) html += "<p>" + esc(p.rateNote) + "</p>";
+            html += "</div>";
+          } else if (!showCamping && p.rateNote) {
+            html += '<div class="section"><h3>Tarifas</h3><p>' + esc(p.rateNote) + "</p></div>";
+          }
+        } else {
+          const rateBoxes = [];
+          if (p.perPerson !== null && p.perPerson !== undefined && p.perPerson !== "") rateBoxes.push({ label: sec === "senderos" ? "Entrada" : "Por persona", val: money(p.perPerson) });
+          if (p.picnic !== null && p.picnic !== undefined && p.picnic !== "") rateBoxes.push({ label: "Picnic", val: money(p.picnic) });
+          if (p.vehicle !== null && p.vehicle !== undefined && p.vehicle !== "") rateBoxes.push({ label: "Vehículo / Sitio", val: money(p.vehicle) });
+
+          html += '<div class="section"><h3>' + (isFree ? "Acceso y condiciones" : "Tarifas") + "</h3>";
+          if (rateBoxes.length) {
+            html += '<div class="rates">' + rateBoxes.map(r => '<div class="rate"><span>' + r.label + "</span><strong>" + r.val + "</strong></div>").join("") + "</div>";
+          } else if (isFree) {
+            html += '<span class="badge free">Acceso público gratuito</span>';
+          } else if (!prods.length) {
+            html += '<span class="badge warn">Tarifa por confirmar con el recinto</span>';
+          }
+          if (p.rateNote) html += "<p>" + esc(p.rateNote) + "</p>";
+          html += "</div>";
+        }
+
+        if (p.contact) {
+          const cleanTel = String(p.contact).replace(/\D/g, "");
+          html += '<div class="section"><h3>Contacto</h3><div class="actions" style="margin:0">'
+            + '<a class="btn" href="https://wa.me/' + cleanTel + '" target="_blank" rel="noopener">WhatsApp · ' + esc(p.contact) + "</a>"
+            + '<a class="btn" href="tel:' + esc(p.contact.replace(/\s+/g, "")) + '">Llamar</a>'
+            + "</div></div>";
+        }
+
+        const validSources = (p.sources || []).filter(s => s && validUrl(s.url));
+        if (validSources.length) {
+          html += '<div class="section"><h3>Fuentes</h3><div class="tags">'
+            + validSources.map(s => '<a class="tag" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>").join("")
+            + "</div></div>";
+        }
+
+        html += '<div class="actions">'
+          + '<a class="btn primary" href="' + esc(hasCoords(p) ? "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.lat + "," + p.lng) : gsUrl(p)) + '" target="_blank" rel="noopener">Abrir en Google Maps</a>'
+          + (isAdmin() ? '<button class="btn" id="editCurrent" type="button">' + (isFood ? "Editar ficha / carta" : "Editar ficha") + "</button>" : "")
+          + "</div>";
+
+        $("#drawer").innerHTML = html;
+        $("#drawer").classList.add("open");
+        $("#drawerBackdrop").classList.add("open");
+        $("#drawerClose").onclick = closeDrawer;
+        if (isAdmin() && $("#editCurrent")) $("#editCurrent").onclick = () => formOpen(p);
+      }
+
+      function closeDrawer() {
+        activeId = null;
+        $("#drawer").classList.remove("open");
+        $("#drawerBackdrop").classList.remove("open");
+        updateActiveMarker(null);
+      }
+
+      let formServices = [];
+
+      function renderServiceBuilder() {
+        const pickedNames = new Set(formServices.map(s => s.name.toLowerCase()));
+        $("#servicePicks").innerHTML = commonServices.map(name => {
+          const checked = pickedNames.has(name.toLowerCase());
+          return '<label class="svc-pick ' + (checked ? "checked" : "") + '"><input type="checkbox" data-svc="' + esc(name) + '"' + (checked ? " checked" : "") + "><span>" + esc(name) + "</span></label>";
+        }).join("");
+
+        $("#servicePicks").querySelectorAll("input[type=checkbox]").forEach(cb => {
+          cb.onchange = () => {
+            const name = cb.dataset.svc;
+            if (cb.checked) {
+              if (!formServices.some(x => x.name.toLowerCase() === name.toLowerCase())) {
+                formServices.push({ name, billing: "incluido", price: null });
+              }
+            } else {
+              formServices = formServices.filter(x => x.name.toLowerCase() !== name.toLowerCase());
+            }
+            renderServiceBuilder();
+          };
+        });
+
+        $("#serviceRows").innerHTML = formServices.map((item, idx) => {
+          const opts = billingLabels.map(b => '<option value="' + b.value + '"' + (item.billing === b.value ? " selected" : "") + ">" + b.label + "</option>").join("");
+          const isInc = item.billing === "incluido";
+          return '<div class="svc-row" data-idx="' + idx + '">'
+            + '<span class="svc-name-tag" title="' + esc(item.name) + '">' + esc(item.name) + "</span>"
+            + '<select class="svc-bill">' + opts + "</select>"
+            + '<input class="svc-price" type="number" min="0" placeholder="' + (isInc ? "Incluido" : "Precio CLP") + '" value="' + (isInc || item.price == null ? "" : item.price) + '"' + (isInc ? " disabled" : "") + ">"
+            + '<button type="button" class="btn svc-del" aria-label="Quitar servicio">×</button>'
+            + "</div>";
+        }).join("");
+
+        $("#serviceRows").querySelectorAll(".svc-row").forEach(row => {
+          const idx = Number(row.dataset.idx);
+          row.querySelector(".svc-bill").onchange = e => {
+            formServices[idx].billing = e.target.value;
+            if (e.target.value === "incluido") formServices[idx].price = null;
+            renderServiceBuilder();
+          };
+          row.querySelector(".svc-price").oninput = e => {
+            formServices[idx].price = e.target.value === "" ? null : Number(e.target.value);
+          };
+          row.querySelector(".svc-del").onclick = () => {
+            formServices.splice(idx, 1);
+            renderServiceBuilder();
+          };
+        });
+      }
+
+      function updateAlojamientoSubboxes() {
+        const isAccom = $("#section").value === "alojamiento";
+        const sub = ($("#subcategory").value || "").toLowerCase();
+        $("#campingRatesBox").hidden = !isAccom || (sub !== "camping" && sub !== "camping y cabañas");
+        $("#cabinRatesBox").hidden = !isAccom || sub === "camping";
+        $("#cabinExtraPriceField").hidden = $("#cabinExtraAllowed").value === "no";
+      }
+
+      function updateFormSections(value) {
+        $("#subcategory").innerHTML = (options[value] || ["Otro"]).map(x => "<option>" + esc(x) + "</option>").join("");
+        const isFood = value === "comida";
+        const isTrail = value === "senderos";
+        const isAccom = value === "alojamiento";
+
+        $("#trailField").hidden = !isTrail;
+        $("#servicesField").hidden = isAccom;
+        $("#extraServicesField").hidden = isAccom || isFood || isTrail;
+        $("#serviceBuilderField").hidden = !isAccom;
+
+        $("#perPersonField").hidden = isFood || isAccom;
+        $("#picnicField").hidden = isFood || isTrail || isAccom;
+        $("#vehicleField").hidden = isFood || isTrail || isAccom;
+
+        $("#servicesLabel").textContent = isFood ? "Servicios del local (separados por coma)" : "Servicios incluidos (separados por coma)";
+        $("#services").placeholder = isFood
+          ? "Consumo en local, Delivery, Para llevar, Terraza"
+          : isTrail
+            ? "Fácil, Circuito, Mirador, Señalizado"
+            : "Kayak, Guía, Estacionamiento, Acceso lago/río";
+
+        $("#rateNoteLabel").textContent = isFood ? "Horarios y notas de precios" : "Detalle de tarifas";
+        $("#rateNote").placeholder = isFood ? "Horarios de atención, despacho, medios de pago…" : "Temporada, condiciones, reserva…";
+
+        $("#menuField").hidden = isTrail;
+        $("#menuFieldLabel").textContent = isFood ? "Carta o menú del local" : "Otras opciones con tarifa específica (opcional)";
+        $("#addProduct").textContent = isFood ? "＋ Agregar plato o producto" : "＋ Agregar opción o tarifa";
+        updateAlojamientoSubboxes();
+      }
+
+      function productRow(item) {
+        const e = document.createElement("div");
+        e.className = "product-row";
+        e.innerHTML = '<input class="prod-cat" placeholder="Categoría (ej. Platos)" value="' + esc(item?.category || "") + '">'
+          + '<input class="prod-name" placeholder="Nombre del plato u opción" value="' + esc(item?.name || "") + '">'
+          + '<input class="prod-price" type="number" min="0" placeholder="Precio CLP" value="' + (item?.price ?? "") + '">'
+          + '<button type="button" class="btn" aria-label="Eliminar fila">×</button>';
+        e.querySelector("button").onclick = () => e.remove();
+        $("#products").append(e);
+      }
+
+      function formOpen(p = null) {
+        editId = p?.id || null;
+        draftRoute = routePoints(p || {}).map(x => Array.isArray(x) ? x : [x.lat, x.lng]);
+        const secVal = p ? getSection(p) : section;
+        $("#formTitle").textContent = p ? (secVal === "comida" ? "Editar local y carta" : "Editar lugar") : "Agregar lugar";
+        $("#formAdminNote").hidden = isAdmin();
+        $("#placeForm").reset();
+        $("#section").value = secVal;
+        updateFormSections(secVal);
+        $("#name").value = p?.name || "";
+        $("#subcategory").value = p ? subcat(p) : (options[secVal]?.[0] || "Otro");
+        $("#access").value = p?.access || (secVal === "comida" ? "por confirmar" : "por confirmar");
+        $("#contact").value = p?.contact || "";
+        $("#image").value = p?.image || "";
+        $("#lat").value = hasCoords(p || {}) ? p.lat : "";
+        $("#lng").value = hasCoords(p || {}) ? p.lng : "";
+        $("#mapUrl").value = p?.mapUrl || "";
+        $("#description").value = p?.description || "";
+        $("#services").value = (p?.services || []).join(", ");
+        $("#extraServices").value = (p?.extraServices || []).join(", ");
+        formServices = normalizeServices(p || {});
+        renderServiceBuilder();
+        const r = normalizeRates(p || {});
+        $("#campingPrice").value = r.campingPrice ?? "";
+        $("#campingUnit").value = r.campingUnit || "por confirmar";
+        $("#picnicPerPerson").value = r.picnicPerPerson ?? "";
+        $("#picnicSiteDay").value = r.picnicSiteDay ?? "";
+        $("#picnicSiteUnit").value = r.picnicSiteUnit || "por auto";
+        $("#cabinPrice").value = r.cabinPrice ?? "";
+        $("#cabinCapacity").value = r.cabinCapacity ?? "";
+        $("#cabinExtraAllowed").value = r.cabinExtraAllowed === true ? "si" : r.cabinExtraAllowed === false ? "no" : "";
+        $("#cabinExtraPrice").value = r.cabinExtraPrice ?? "";
+        updateAlojamientoSubboxes();
+
+        $("#perPerson").value = p?.perPerson ?? "";
+        $("#picnic").value = p?.picnic ?? "";
+        $("#vehicle").value = p?.vehicle ?? "";
+        $("#rateNote").value = p?.rateNote || "";
+        $("#products").innerHTML = "";
+        (p?.products?.length ? p.products : [{}]).forEach(productRow);
+        $("#coordsNote").textContent = hasCoords(p || {})
+          ? "Pin guardado: " + p.lat + ", " + p.lng
+          : "Pin sin verificar. Pega un enlace de Google Maps o completa latitud y longitud.";
+        $("#routeHint").textContent = draftRoute.length > 1
+          ? draftRoute.length + " puntos cargados; al guardar se dibujan en el mapa."
+          : "Admite GPX, KML y GeoJSON. O dibuja puntos directamente en el mapa.";
+        $("#modal").classList.add("open");
+      }
+
+      function formClose() { $("#modal").classList.remove("open"); }
+
+      $("#section").onchange = () => updateFormSections($("#section").value);
+      $("#subcategory").onchange = updateAlojamientoSubboxes;
+      $("#cabinExtraAllowed").onchange = updateAlojamientoSubboxes;
+      $("#addCustomService").onclick = () => {
+        const val = $("#customServiceInput").value.trim();
+        if (!val) return;
+        if (!formServices.some(x => x.name.toLowerCase() === val.toLowerCase())) {
+          formServices.push({ name: val, billing: "incluido", price: null });
+          renderServiceBuilder();
+        }
+        $("#customServiceInput").value = "";
+      };
+
+      $("#routeFile").onchange = async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const txt = await file.text(), ext = file.name.split(".").pop().toLowerCase();
+          let pts = [];
+          if (ext === "gpx") {
+            const xml = new DOMParser().parseFromString(txt, "text/xml");
+            pts = [...xml.querySelectorAll("trkpt,rtept")].map(n => [Number(n.getAttribute("lat")), Number(n.getAttribute("lon"))]);
+          } else if (ext === "kml") {
+            const xml = new DOMParser().parseFromString(txt, "text/xml");
+            const coords = xml.querySelector("coordinates")?.textContent || "";
+            pts = coords.trim().split(/\s+/).map(v => { const a = v.split(","); return [Number(a[1]), Number(a[0])]; });
+          } else {
+            const geo = JSON.parse(txt);
+            const geom = geo.type === "FeatureCollection"
+              ? geo.features.find(f => f.geometry?.type === "LineString" || f.geometry?.type === "MultiLineString")?.geometry
+              : geo.type === "Feature" ? geo.geometry : geo;
+            const line = geom?.type === "MultiLineString" ? geom.coordinates.flat() : geom?.coordinates;
+            pts = (line || []).map(c => [Number(c[1]), Number(c[0])]);
+          }
+          pts = pts.filter(x => Number.isFinite(x[0]) && Number.isFinite(x[1]));
+          if (pts.length < 2) throw Error("El archivo no contiene una ruta de línea con al menos dos puntos.");
+          draftRoute = pts;
+          $("#section").value = "senderos";
+          updateFormSections("senderos");
+          $("#subcategory").value = "Trekking";
+          $("#routeHint").textContent = file.name + " · " + pts.length + " puntos listos para marcar.";
+          const line = L.polyline(pts, { color: "#4338ca", weight: 5 }).addTo(routeLayer);
+          map.fitBounds(line.getBounds().pad(.1));
+          if (!$("#lat").value) { $("#lat").value = pts[0][0]; $("#lng").value = pts[0][1]; }
+          msg("Ruta cargada; guarda el sendero para publicarlo.");
+        } catch (err) { msg(err.message); }
+      };
+
+      $("#extract").onclick = async () => {
+        const raw = $("#mapUrl").value.trim();
+        if (!raw) { msg("Pega un enlace de Google Maps."); return; }
+        try {
+          const r = await fetch("/api/gmaps?url=" + encodeURIComponent(raw)), b = await r.json();
+          if (!r.ok) throw Error(b.error || "No se pudo leer el pin.");
+          $("#lat").value = b.coords[0];
+          $("#lng").value = b.coords[1];
+          $("#coordsNote").textContent = "Pin extraído: " + b.coords.join(", ");
+        } catch (err) { msg(err.message); }
+      };
+
+      $("#placeForm").onsubmit = async e => {
+        e.preventDefault();
+        const lat = $("#lat").value === "" ? null : Number($("#lat").value);
+        const lng = $("#lng").value === "" ? null : Number($("#lng").value);
+        if (!((lat === null && lng === null) || (Number.isFinite(lat) && Math.abs(lat) <= 90 && Number.isFinite(lng) && Math.abs(lng) <= 180))) {
+          msg("Completa ambas coordenadas o déjalas vacías.");
+          return;
+        }
+        const sec = $("#section").value, sub = $("#subcategory").value;
+        const access = $("#access").value;
+        const category = sec === "alojamiento" ? "camping" : sec === "comida" ? "comida" : sec === "senderos" ? "senderos" : access === "gratuito" ? "gratuito" : "actividad";
+
+        let services = [];
+        let extraServices = [];
+        let serviceItems = [];
+        let ratesObj = undefined;
+        let perPerson = null;
+        let picnic = null;
+        let vehicle = null;
+
+        if (sec === "alojamiento") {
+          serviceItems = formServices.map(s => ({
+            name: s.name,
+            billing: s.billing || "incluido",
+            price: s.billing === "incluido" || s.price == null || s.price === "" ? null : Number(s.price)
+          }));
+          services = serviceItems.filter(s => s.billing === "incluido").map(s => s.name);
+          extraServices = serviceItems.filter(s => s.billing !== "incluido").map(s => s.name);
+
+          const campPrice = $("#campingPrice").value === "" ? null : Number($("#campingPrice").value);
+          const campUnit = $("#campingUnit").value;
+          const picPers = $("#picnicPerPerson").value === "" ? null : Number($("#picnicPerPerson").value);
+          const picSite = $("#picnicSiteDay").value === "" ? null : Number($("#picnicSiteDay").value);
+          const picUnit = $("#picnicSiteUnit").value;
+          const cabPrice = $("#cabinPrice").value === "" ? null : Number($("#cabinPrice").value);
+          const cabCap = $("#cabinCapacity").value === "" ? null : Number($("#cabinCapacity").value);
+          const cabAllowRaw = $("#cabinExtraAllowed").value;
+          const cabAllow = cabAllowRaw === "si" ? true : cabAllowRaw === "no" ? false : null;
+          const cabExtraPrice = cabAllow === false || $("#cabinExtraPrice").value === "" ? null : Number($("#cabinExtraPrice").value);
+
+          ratesObj = {
+            picnicPerPerson: picPers,
+            picnicSiteDay: picSite,
+            picnicSiteUnit: picUnit,
+            campingPrice: campPrice,
+            campingUnit: campUnit,
+            cabinPrice: cabPrice,
+            cabinCapacity: cabCap,
+            cabinExtraAllowed: cabAllow,
+            cabinExtraPrice: cabExtraPrice
+          };
+          picnic = picPers ?? picSite ?? null;
+          perPerson = campUnit === "por persona" ? campPrice : null;
+          vehicle = campUnit === "por auto" || campUnit === "por sitio" ? campPrice : null;
+        } else {
+          services = $("#services").value.split(",").map(x => x.trim()).filter(Boolean);
+          extraServices = sec === "comida" || sec === "senderos" ? [] : $("#extraServices").value.split(",").map(x => x.trim()).filter(Boolean);
+          perPerson = sec === "comida" || $("#perPerson").value === "" ? null : Number($("#perPerson").value);
+          picnic = sec === "comida" || sec === "senderos" || $("#picnic").value === "" ? null : Number($("#picnic").value);
+          vehicle = sec === "comida" || sec === "senderos" || $("#vehicle").value === "" ? null : Number($("#vehicle").value);
+        }
+
+        const productData = $$("#products .product-row").map(row => ({
+          category: row.querySelector(".prod-cat").value.trim() || undefined,
+          name: row.querySelector(".prod-name").value.trim(),
+          price: row.querySelector(".prod-price").value === "" ? null : Number(row.querySelector(".prod-price").value)
+        })).filter(x => x.name);
+
+        const mapUrl = $("#mapUrl").value.trim();
+        const mapSource = mapUrl ? { name: "Google Maps · enlace agregado", url: mapUrl } : null;
+        const old = places.find(x => x.id === editId);
+
+        const item = {
+          ...(old || {}),
+          id: editId || crypto.randomUUID(),
+          name: $("#name").value.trim(),
+          section: sec,
+          subcategory: sub,
+          category,
+          access,
+          lat,
+          lng,
+          locationStatus: lat === null ? "pending" : "verified_google_maps",
+          perPerson,
+          picnic,
+          vehicle,
+          ...(ratesObj ? { rates: ratesObj, serviceItems } : {}),
+          rateNote: $("#rateNote").value.trim(),
+          services,
+          extraServices,
+          products: productData,
+          contact: $("#contact").value.trim(),
+          image: $("#image").value.trim() || null,
+          description: $("#description").value.trim(),
+          mapUrl: mapUrl || null,
+          routeGeometry: sec === "senderos" && draftRoute.length > 1 ? draftRoute : old?.routeGeometry || [],
+          sources: [...(old?.sources || []).filter(x => !String(x.name).includes("Google Maps")), ...(mapSource ? [mapSource] : [])]
+        };
+
+        const next = places.filter(x => x.id !== item.id).concat(item);
+        const pass = sessionStorage.getItem("turistea_admin_pass") || prompt("Contraseña de administración (ADMIN_PASS)");
+        if (!pass) return;
+        sessionStorage.setItem("turistea_admin_pass", pass);
+
+        try {
+          const r = await fetch("/api/lugares", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + pass },
+            body: JSON.stringify(next)
+          });
+          const b = await r.json();
+          if (!r.ok) {
+            if (r.status === 401) sessionStorage.removeItem("turistea_admin_pass");
+            throw Error(b.error || "No se pudo guardar");
+          }
+          places = next;
+          section = sec;
+          renderModes();
+          renderFilters();
+          render();
+          formClose();
+          msg("Lugar guardado correctamente.");
+        } catch (err) { msg(err.message); }
+      };
+
+      function addDraftPoint(e) {
+        if (!drawing) return;
+        draftRoute.push([e.latlng.lat, e.latlng.lng]);
+        routeLayer.clearLayers();
+        if (draftRoute.length > 1) L.polyline(draftRoute, { color: "#4338ca", weight: 5 }).addTo(routeLayer);
+        L.circleMarker(e.latlng, { radius: 4, color: "#fff", weight: 2, fillColor: "#4338ca", fillOpacity: 1 }).addTo(routeLayer);
+        $("#routeHint").textContent = draftRoute.length + " puntos marcados. Pulsa «Terminar y guardar ruta» cuando finalices.";
+      }
+
+      map.on("click", addDraftPoint);
+
+      $("#drawTrail").onclick = () => {
+        if (!isAdmin()) { msg("Activa el modo administración con ?admin=1 para marcar senderos."); return; }
+        if (!drawing) {
+          drawing = true;
+          draftRoute = [];
+          routeLayer.clearLayers();
+          $("#drawTrail").textContent = "Terminar y guardar ruta";
+          msg("Haz clic en el mapa para trazar puntos del sendero.");
+          return;
+        }
+        drawing = false;
+        $("#drawTrail").textContent = "＋ Marcar sendero";
+        if (draftRoute.length < 2) { msg("Marca al menos dos puntos para crear la ruta."); return; }
+        const points = draftRoute.slice();
+        formOpen();
+        $("#section").value = "senderos";
+        updateFormSections("senderos");
+        $("#subcategory").value = "Trekking";
+        draftRoute = points;
+        $("#routeHint").textContent = points.length + " puntos dibujados. Completa el nombre y guarda.";
+        $("#name").focus();
+      };
+
+      // Controls & events
+      $("#newPlace").onclick = () => formOpen();
+      $("#closeForm").onclick = $("#cancelForm").onclick = formClose;
+      $("#modal").onclick = e => { if (e.target === $("#modal")) formClose(); };
+      $("#drawerBackdrop").onclick = closeDrawer;
+      $("#addProduct").onclick = () => productRow({});
+      $("#showList").onclick = () => document.querySelector(".results").scrollIntoView({ behavior: "smooth" });
+      $("#locate").onclick = () => navigator.geolocation?.getCurrentPosition(
+        p => map.flyTo([p.coords.latitude, p.coords.longitude], 14),
+        () => msg("No se pudo obtener tu ubicación.")
+      );
+      $("#mapStyle").onclick = () => {
+        satelliteOn = !satelliteOn;
+        if (satelliteOn) {
+          map.removeLayer(base); map.removeLayer(labels); sat.addTo(map);
+          $("#mapStyle").textContent = "Mapa de calles";
+        } else {
+          map.removeLayer(sat); base.addTo(map); labels.addTo(map);
+          $("#mapStyle").textContent = "Vista satélite";
+        }
+      };
+
+      $("#freeToggle").onclick = () => { onlyFree = !onlyFree; renderFilters(); render(); };
+      $("#favToggle").onclick = () => { onlyFavs = !onlyFavs; renderFilters(); render(); };
+      $("#searchForm").onsubmit = e => { e.preventDefault(); render(); };
+      $("#search").oninput = () => render();
+      $("#where").oninput = () => { renderFilters(); render(); };
+
+      $("#modes").querySelectorAll("[data-section]").forEach(b => b.onclick = () => {
+        section = b.dataset.section;
+        activeFilter = "";
+        closeDrawer();
+        renderModes();
+        renderFilters();
+        render();
+        fitVisibleBounds();
+      });
+
+      // Filter modal
+      $("#allFilters").onclick = () => {
+        const w = $("#where").value.trim().toLowerCase();
+        const matchOpt = [...$("#filterZone").options].find(o => o.value.toLowerCase() === w);
+        $("#filterZone").value = matchOpt ? matchOpt.value : "";
+        $("#filterFree").checked = onlyFree;
+        $("#filterFav").checked = onlyFavs;
+        $("#filterLocated").checked = onlyLocated;
+        $("#filterModal").classList.add("open");
+      };
+      $("#closeFilterModal").onclick = () => $("#filterModal").classList.remove("open");
+      $("#filterModal").onclick = e => { if (e.target === $("#filterModal")) $("#filterModal").classList.remove("open"); };
+      $("#applyFilters").onclick = () => {
+        $("#where").value = $("#filterZone").value;
+        onlyFree = $("#filterFree").checked;
+        onlyFavs = $("#filterFav").checked;
+        onlyLocated = $("#filterLocated").checked;
+        $("#filterModal").classList.remove("open");
+        renderFilters();
+        render();
+      };
+      $("#resetFilters").onclick = () => {
+        $("#filterModal").classList.remove("open");
+        clearAllFilters();
+      };
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          formClose();
+          closeDrawer();
+          $("#filterModal").classList.remove("open");
+        }
+      });
+
+      window.addEventListener("resize", () => map.invalidateSize());
+
+      async function load() {
+        try {
+          let loaded = null;
+          try {
+            const r = await fetch("/api/lugares");
+            if (r.ok) {
+              const isDemo = r.headers.get("X-Turistea-Demo") === "1";
+              loaded = isDemo ? null : await r.json();
+            }
+          } catch { /* fallback to static JSON */ }
+
+          if (!loaded) {
+            const d = await fetch("/data/lugares.json");
+            if (!d.ok) throw Error("No se pudieron cargar los datos.");
+            loaded = await d.json();
+          }
+
+          places = loaded.map(p => ({ ...p, section: getSection(p), subcategory: subcat(p) }));
+          renderModes();
+          renderFilters();
+          render();
+
+          const located = places.filter(hasCoords);
+          if (located.length) {
+            map.fitBounds(L.latLngBounds(located.map(p => [+p.lat, +p.lng])).pad(.15), { padding: [20, 20], maxZoom: 12 });
+          }
+        } catch (e) {
+          msg("No se pudieron cargar los lugares.");
+          places = [];
+          render();
+        }
+      }
+
+      if (isAdmin()) {
+        $("#adminPill").classList.add("show");
+        $("#drawTrail").hidden = false;
+      }
+
+      renderModes();
+      renderFilters();
+      load();
+    })();
+  </script>
+</body>
+</html>
