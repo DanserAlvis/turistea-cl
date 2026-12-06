@@ -1,0 +1,1504 @@
+[
+  {
+    "id": "lleulleu-esteban-yevilao",
+    "name": "Camping Comunitario Esteban Yevilao",
+    "category": "camping",
+    "access": "pagado",
+    "lat": -38.2028181,
+    "lng": -73.3673314,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": 20000,
+    "rateNote": "Valores publicados para verano de 2026: sitio para acampar $20.000 por auto; quincho $24.000 por auto; mochila $7.500 por auto. Vigencia actual no confirmada: consultar antes de ir.",
+    "services": [
+      "Electricidad",
+      "Acceso lago/río",
+      "Baños",
+      "Quinchos / Fogón"
+    ],
+    "extraServices": [
+      "Piscina",
+      "Tinajas",
+      "Kayak",
+      "Ruka y actividades culturales"
+    ],
+    "products": [
+      {
+        "name": "Sitio para acampar · por auto · verano 2026",
+        "price": 20000
+      },
+      {
+        "name": "Quincho · por auto · verano 2026",
+        "price": 24000
+      },
+      {
+        "name": "Tinaja · por auto · verano 2026",
+        "price": 35000
+      }
+    ],
+    "contact": "+56955394818",
+    "description": "Camping comunitario en Puerto Choque, junto al lago. Las fuentes consultadas mencionan acceso al lago, electricidad, quinchos, piscina, tinajas y kayak. El pin es referencial al centro turístico en Puerto Choque; confirma ubicación de acceso y tarifas directamente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-38.2028181%2C-73.3673314"
+      },
+      {
+        "name": "Universidad del Bío-Bío · humedal artificial del camping (2026)",
+        "url": "https://noticias.ubiobio.cl/2026/03/02/humedal-artificial-pionero-en-tirua-para-proteger-el-lago-lleulleu/"
+      },
+      {
+        "name": "En Cancha · servicios y tarifas publicadas para verano 2026",
+        "url": "https://www.encancha.cl/enlahora/panoramas/2026/01/17/a-menos-de-3-horas-de-concepcion-este-camping-con-piscina-es-un-imperdible-para-visitar-los-dias-mas-calurosos-del-ano/?outputType=amp"
+      },
+      {
+        "name": "Mapcarta / OpenStreetMap · ubicación referencial",
+        "url": "https://mapcarta.com/N5993627485"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lleulleu-playa-huillinco",
+    "name": "Playa Huillinco · área de camping",
+    "category": "camping",
+    "access": "pagado",
+    "lat": -38.1213472,
+    "lng": -73.274096,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "No encontramos una tarifa pública vigente.",
+    "services": [
+      "Electricidad",
+      "Acceso lago/río",
+      "Baños"
+    ],
+    "extraServices": [
+      "Duchas frías",
+      "Mesones",
+      "Lavaderos",
+      "Cancha de fútbol",
+      "Senderos",
+      "Kayak",
+      "Kiosco"
+    ],
+    "products": [],
+    "contact": "",
+    "description": "Área de camping en la ribera del lago Lleu Lleu. La ficha de servicios describe baños y duchas frías, electricidad para recargar equipos, mesones, lavaderos, cancha, senderos y kiosco. Atención: la Armada declaró esta playa no apta para el baño durante la temporada 2026–2027; solo para uso como playa solanera.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-38.1213472%2C-73.274096"
+      },
+      {
+        "name": "Servicios de Playa Huillinco",
+        "url": "https://playahuillinco.blogspot.com/p/servicios.html"
+      },
+      {
+        "name": "Directemar · playas temporada 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      },
+      {
+        "name": "Mapcarta / OpenStreetMap · coordenadas del área de camping",
+        "url": "https://mapcarta.com/es/N5421209721"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lleulleu-luig-kullum",
+    "name": "Camping Luig Kullum",
+    "category": "camping",
+    "access": "pagado",
+    "lat": -38.1408407,
+    "lng": -73.323006,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "SERNATUR no publica tarifas. La ficha consultada indica que el registro no está vigente; confirmar operación antes de desplazarse.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56981282264",
+    "description": "Camping ubicado en el sector El Malo, a orillas del lago Lleu Lleu. El buscador de SERNATUR mantiene la ficha, pero señala que su registro no está vigente; disponibilidad y servicios por confirmar.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-38.1408407%2C-73.323006"
+      },
+      {
+        "name": "SERNATUR · ficha y estado del registro",
+        "url": "https://serviciosturisticos.sernatur.cl/7428-camping-luig-kullum"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lleulleu-rallen-antu",
+    "name": "Camping Rayen Antu (Rallen Antu en SERNATUR)",
+    "category": "camping",
+    "access": "pagado",
+    "lat": -38.1266226,
+    "lng": -73.3473821,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "SERNATUR no publica tarifas. La ficha consultada indica que el registro no está vigente; confirmar operación antes de desplazarse.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56993473208",
+    "description": "Camping y cabañas en Hijuela 9, sector El Malo, lago Lleu Lleu. El buscador de SERNATUR mantiene la ficha, pero señala que su registro no está vigente; disponibilidad y servicios por confirmar.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-38.1266226%2C-73.3473821"
+      },
+      {
+        "name": "SERNATUR · ficha y estado del registro",
+        "url": "https://serviciosturisticos.sernatur.cl/7441-camping-rallen-antu"
+      },
+      {
+        "name": "SERNATUR · mapa referencial de la ficha",
+        "url": "https://serviciosturisticos.sernatur.cl/7441-camping-rallen-antu"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lleulleu-inaltu-leubu",
+    "name": "Camping Inaltu Leubu",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56988858482",
+    "description": "Comunidad Pascual Coña, lago Lleu Lleu, Cañete. La Armada incluye la playa de camping Inaltu Leubu como no apta para el baño en 2026–2027; uso solanero solamente. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping%20Inaltu%20Leubu"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.municanete.cl/documentos/camping.pdf"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "lleulleu-mene-tuve",
+    "name": "Camping Meñe-Tuve",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56984229447",
+    "description": "Comunidad Nicolás Calbullanca, lago Lleu Lleu, Cañete. Registro municipal histórico de camping; confirmar operación y servicios actuales. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping%20Me%C3%B1e-Tuve"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.municanete.cl/documentos/camping.pdf"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "lleulleu-terrazas",
+    "name": "Camping Las Terrazas de Lleu Lleu",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -38.1213569,
+    "lng": -73.2820085,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": " +5692610345",
+    "description": "Km 22, camino de Contulmo al lago Lleu Lleu. El sitio del recinto describe 9 terrazas, baños, lavaderos, luz, mesas, parrillas y minimarket. La tarifa publicada por directorio tercero requiere reconfirmación. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-38.1213569%2C-73.2820085"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://terrazaslleulleu.webnode.es/nosotros/photogallerycbm_991686/10/"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lleulleu-milla-rayen",
+    "name": "Camping Milla Rayen",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -38.1645271,
+    "lng": -73.3427604,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56993876634",
+    "description": "Ribera del lago Lleu Lleu, Tirúa. Listado reciente menciona baños, duchas y arriendo de kayak; comprobar detalles directamente. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-38.1645271%2C-73.3427604"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://cl.campings.one/biobio/tirua/camping-milla-rayen"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lleulleu-ayinko",
+    "name": "Camping y cabañas Ayinko",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Sector Ranquilhue, lago Lleu Lleu. El recinto aparece en referencias recientes de actividades en el sector; contacto, servicios y acceso por confirmar. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping%20y%20caba%C3%B1as%20Ayinko"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://lanalhueturismo.cl/leenota.php?noti=17185"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "lleulleu-los-coihues",
+    "name": "Camping Los Coigües",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -38.1961361,
+    "lng": -73.3576511,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Puerto Choque, lago Lleu Lleu. Listado turístico menciona camping, picnic, cabañas y tours; verificar disponibilidad. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-38.1961361%2C-73.3576511"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.mundochileno.com/tirua/campings"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lleulleu-3-huinculco",
+    "name": "Camping 3 Huinculco",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Orilla del lago Lleu Lleu, Tirúa. Referencia de directorio; no hay tarifa ni teléfono verificable. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping%203%20Huinculco"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.mundochileno.com/tirua/campings"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "lanalhue-playa-blanca",
+    "name": "Camping Playa Blanca",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.9461294,
+    "lng": -73.2545027,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56940614126",
+    "description": "Sector Elicura, lago Lanalhue, Contulmo. La Armada la clasifica no apta para el baño en 2026–2027. SERNATUR indica registro no vigente; confirmar operación. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.9461294%2C-73.2545027"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://serviciosturisticos.sernatur.cl/nueva_busqueda.php?clase_servicio=0&comuna=824&page=1&region=8&tipo_servicio=0"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-piedra-lisa",
+    "name": "Camping Piedra Lisa",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.952358,
+    "lng": -73.2566954,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56985879488",
+    "description": "Ribera norte del lago Lanalhue, Contulmo. La Armada la clasifica como playa no apta para el baño en 2026–2027. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.952358%2C-73.2566954"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.onchile.com/alojamientos/contulmo"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-san-ignacio",
+    "name": "Camping San Ignacio / Turismo Aukinko Leubu",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.9541546,
+    "lng": -73.2568535,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56984302106",
+    "description": "Valle de Elicura, lago Lanalhue, Contulmo. Aparece en directorios como camping con servicios; confirmar contacto y acceso. Playa no apta para el baño en 2026–2027. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.9541546%2C-73.2568535"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://cl.campings.one/biobio/contulmo"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-murre",
+    "name": "Camping Playa Murre",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.9534909,
+    "lng": -73.2565251,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Elicura, lago Lanalhue, Contulmo. +56412618116 Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.9534909%2C-73.2565251"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "La Armada la clasifica como playa no apta para el baño en 2026–2027."
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-los-castores",
+    "name": "Camping Los Castores · Playa El Castor",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.9476911,
+    "lng": -73.2565886,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56982606140",
+    "description": "Lago Lanalhue, Contulmo. Directorio reciente lista el recinto; playa no apta para el baño en 2026–2027. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje. Google Maps presenta este recinto como Los Castores; Directemar lo nombra Playa Camping El Castor.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.9476911%2C-73.2565886"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://cl.campings.one/biobio/contulmo"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-puerto-cisne",
+    "name": "Camping Puerto Cisne",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.9593125,
+    "lng": -73.2896875,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56944028261",
+    "description": "Sector El Cisne, lago Lanalhue, Contulmo. Camping junto al lago; verificar tarifas y acceso. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.9593125%2C-73.2896875"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.campingchile.cl/bio-bio/contulmo/camping-puerto-cisne/"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-lawen-mapu",
+    "name": "Camping Lawen Mapu · Reserva El Natre",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.90929,
+    "lng": -73.293374,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Km 42 ruta P-60-R, ribera del lago Lanalhue, Contulmo. Directorio describe acceso a playa, picnic, mesas y quincho; tarifa por confirmar. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.90929%2C-73.293374"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://campingenchile.cl/camping/camping-lawen-mapu-reserva-el-natre-lanalhue-4108"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-los-tuneles",
+    "name": "Camping Los Túneles",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.8784462,
+    "lng": -73.4599377,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56990774462",
+    "description": "Sector Lloncao, parcela 7, Cañete. Directorio municipal describe juegos infantiles y kayak. Precio publicado allí es antiguo, no se reutiliza como tarifa vigente. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.8784462%2C-73.4599377"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.xn--caeteturistico-rnb.cl/alojamiento/"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-ruca-dawul",
+    "name": "Camping Ruca Dawul",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56984336262",
+    "description": "Collico, parcela 1, camino Cañete–Tirúa. Figura en directorio turístico municipal; servicios y tarifas por confirmar. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping%20Ruca%20Dawul"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.xn--caeteturistico-rnb.cl/alojamiento/"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "lanalhue-3-maravillas",
+    "name": "Camping Las 3 Maravillas",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.8697574,
+    "lng": -73.4617506,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56923960118",
+    "description": "Laguna Grande de Lloncao, Cañete. Camping familiar en entorno natural según el directorio municipal. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.8697574%2C-73.4617506"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.xn--caeteturistico-rnb.cl/alojamiento/"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-terrazas",
+    "name": "Terrazas de Lanalhue",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.879962,
+    "lng": -73.3605218,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56968439377",
+    "description": "Ruta P-60-R, ribera del lago Lanalhue, Cañete. Directorio municipal describe camping, cabañas, tinajas, senderos y mirador; consultar tarifa. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.879962%2C-73.3605218"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.xn--caeteturistico-rnb.cl/alojamiento/"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-valle-luna",
+    "name": "Playa Camping Valle la Luna",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Lago Lanalhue, Cañete. Playa no apta para el baño durante 2026–2027 según Directemar. Acceso/servicios por confirmar. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Playa%20Camping%20Valle%20la%20Luna"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "lanalhue-la-pasion",
+    "name": "Camping Fundo La Pasión · Huilquehue",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.8974185,
+    "lng": -73.3213413,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Lago Lanalhue, Cañete. Directemar la clasifica no apta para el baño durante 2026–2027. Tarifa y acceso por confirmar. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.8974185%2C-73.3213413"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-don-pascual",
+    "name": "Camping Don Pascual · Playa San Pascual",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.9527972,
+    "lng": -73.2574046,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Lago Lanalhue, Contulmo. Listado de campings local; consultar si sigue operativo y sus condiciones de acceso. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje. La nómina de Directemar usa el nombre Playa Camping San Pascual para esta ubicación.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.9527972%2C-73.2574046"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://cl.campings.one/biobio/contulmo"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-libko",
+    "name": "Camping Libko",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56971498299",
+    "description": "Lago Lanalhue, Contulmo. Directorio local; ubicación precisa, servicios y tarifas por confirmar. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Camping%20Libko"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://cl.campings.one/biobio/contulmo"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "lanalhue-municipal",
+    "name": "Camping Municipal Puerto Contulmo",
+    "category": "camping",
+    "access": "por confirmar",
+    "lat": -37.9868208,
+    "lng": -73.2628856,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56951893045",
+    "description": "Puerto Contulmo, lago Lanalhue. Directorio local; consultar administración y condiciones de ingreso. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.9868208%2C-73.2628856"
+      },
+      {
+        "name": "Directorio turístico / referencia",
+        "url": "https://cl.campings.one/biobio/contulmo"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-balneario-municipal",
+    "name": "Balneario Municipal del lago Lanalhue",
+    "category": "gratuito",
+    "access": "gratuito",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "El acceso público a la orilla se cataloga como gratuito; estacionamiento, servicios y acceso a recintos privados pueden tener cobro. Confirmar en terreno.",
+    "services": [
+      "Acceso lago/río"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Balneario de uso diurno en Cañete. Directemar declaró la playa no apta para el baño durante 2026–2027 (solo playa solanera). No representa autorización para acampar; pin de referencia. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Balneario%20Municipal%20del%20lago%20Lanalhue"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "lanalhue-puerto-peleco",
+    "name": "Balneario Puerto Peleco",
+    "category": "gratuito",
+    "access": "gratuito",
+    "lat": -37.884842,
+    "lng": -73.3717931,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "El acceso público a la orilla se cataloga como gratuito; estacionamiento, servicios y acceso a recintos privados pueden tener cobro. Confirmar en terreno.",
+    "services": [
+      "Acceso lago/río"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Balneario de uso diurno en Cañete. Directemar declaró la playa no apta para el baño durante 2026–2027 (solo playa solanera). No representa autorización para acampar; pin de referencia.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.884842%2C-73.3717931"
+      },
+      {
+        "name": "Directemar · seguridad de playas 2026–2027",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-sushi-dragon",
+    "name": "Sushi Dragón",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.8016394,
+    "lng": -73.3958068,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Sushi",
+      "Comida preparada",
+      "Delivery"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 935684041",
+    "description": "Local de Cañete. Dirección publicada: Segundo de Línea 1089. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.8016394%2C-73.3958068"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-kume-gulam",
+    "name": "Kume Gulam",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.8015621,
+    "lng": -73.3960652,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Sushi",
+      "Restaurante",
+      "Colaciones"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 995280025",
+    "description": "Local de Cañete. Dirección publicada: Condell 561. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.8015621%2C-73.3960652"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-antojo-cevichero",
+    "name": "Antojo Cevichero",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Ceviche",
+      "Comida preparada",
+      "Delivery"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 955316464",
+    "description": "Local de Cañete. Dirección publicada: Pueblito artesanal, sector Clava. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Antojo%20Cevichero"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "comida-caviahue-koru",
+    "name": "Caviahue Korü",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.7971481,
+    "lng": -73.3971617,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Cafetería",
+      "Desayuno",
+      "Almuerzo"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 977271555",
+    "description": "Local de Cañete. Dirección publicada: Villagrán 1166. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.7971481%2C-73.3971617"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-mirta-cafe",
+    "name": "Mirta Café Emporio",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.804789,
+    "lng": -73.40228,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Cafetería",
+      "Pastelería",
+      "Sándwich"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 998958811",
+    "description": "Local de Cañete. Dirección publicada: Lautaro 102, esquina Caupolicán. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.804789%2C-73.40228"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-el-ronce",
+    "name": "El Ronce",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.7993131,
+    "lng": -73.3970958,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Restaurante",
+      "Comida preparada"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 940681530",
+    "description": "Local de Cañete. Dirección publicada: Segundo de Línea 901. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.7993131%2C-73.3970958"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-fusion-newen",
+    "name": "Fusión Newen",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.7977372,
+    "lng": -73.398826,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Restaurante",
+      "Comida preparada"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 952173569",
+    "description": "Local de Cañete. Dirección publicada: Saavedra 1051. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.7977372%2C-73.398826"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-nuez-cafe",
+    "name": "Nuéz Café",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.79936,
+    "lng": -73.3991256,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Cafetería",
+      "Pastelería"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 975202753",
+    "description": "Local de Cañete. Dirección publicada: Saavedra 892. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.79936%2C-73.3991256"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-santo-pollo",
+    "name": "Santo Pollo",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.8047842,
+    "lng": -73.4011675,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Pollo",
+      "Comida preparada"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 938778860",
+    "description": "Local de Cañete. Dirección publicada: Saavedra 202. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.8047842%2C-73.4011675"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-casa-china",
+    "name": "Casa China",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Comida china",
+      "Restaurante"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "description": "Local de Cañete. Dirección publicada: Séptimo de Línea 906. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Casa%20China"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "comida-nahuel-pizza",
+    "name": "Nahuel Pizza",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.7973028,
+    "lng": -73.3992928,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Pizza",
+      "Delivery"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 940681530",
+    "description": "Local de Cañete. Dirección publicada: Uribe 152. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.7973028%2C-73.3992928"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-nomos-pizza",
+    "name": "Nomos Pizza",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": null,
+    "lng": null,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Pizza",
+      "Delivery"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 939371640",
+    "description": "Local de Cañete. Dirección publicada: Séptimo de Línea 659. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Nomos%20Pizza"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "pending"
+  },
+  {
+    "id": "comida-sol-sombra",
+    "name": "Restaurant Sol y Sombra",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.8015538,
+    "lng": -73.4004897,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Restaurante",
+      "Comida preparada"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 961908505",
+    "description": "Local de Cañete. Dirección publicada: Covadonga 175. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.8015538%2C-73.4004897"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comercio-club-social",
+    "name": "Club Social Cañete",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.8010933,
+    "lng": -73.3989131,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Bar",
+      "Eventos",
+      "Comida"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 997516403",
+    "description": "Local de Cañete. Dirección publicada: Condell 283. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.8010933%2C-73.3989131"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "comida-lido-viniante",
+    "name": "Café Lido Viniante",
+    "category": "comida",
+    "access": "por confirmar",
+    "lat": -37.8020255,
+    "lng": -73.400121,
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Cafetería",
+      "Pastelería"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 984774796",
+    "description": "Local de Cañete. Dirección publicada: Saavedra 550. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.8020255%2C-73.400121"
+      },
+      {
+        "name": "Cañete Turístico · directorio de gastronomía",
+        "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-puerto-contulmo-publico",
+    "name": "Balneario público Puerto Contulmo",
+    "lat": -37.9868208,
+    "lng": -73.2628856,
+    "description": "Balneario lacustre de uso público administrado por la Municipalidad de Contulmo. La playa aparece como no apta para el baño en temporada 2026–2027 (uso solanero). Estacionamiento, servicios y permiso para acampar se deben confirmar.",
+    "category": "gratuito",
+    "access": "gratuito",
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Acceso público a la orilla; camping, estacionamiento y servicios pueden tener cobro o restricciones.",
+    "services": [
+      "Acceso lago/río"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "sources": [
+      {
+        "name": "Google Maps · pin del lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.9868208%2C-73.2628856"
+      },
+      {
+        "name": "Municipalidad de Contulmo · uso público de Puerto Contulmo",
+        "url": "https://www.contulmo.cl/"
+      },
+      {
+        "name": "Directemar · playas 2026–2027; no aptas para baño",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+  },
+  {
+    "id": "lanalhue-acceso-publico-licanhué",
+    "name": "Acceso público a playa El Manzano–Licahue",
+    "lat": null,
+    "lng": null,
+    "description": "Acceso público a la playa del lago Lanalhue en el sector El Manzano–Licahue, declarado mediante resolución. La condición pública de acceso no implica camping gratuito ni servicios. Confirmar señalización y acceso en terreno. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
+    "category": "gratuito",
+    "access": "gratuito",
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Acceso público a la orilla; camping, estacionamiento y servicios pueden tener cobro o restricciones.",
+    "services": [
+      "Acceso lago/río"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "",
+    "sources": [
+      {
+        "name": "Google Maps · buscar el lugar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Acceso%20p%C3%BAblico%20a%20playa%20El%20Manzano%E2%80%93Licahue"
+      },
+      {
+        "name": "Municipalidad de Contulmo · uso público de Puerto Contulmo",
+        "url": "https://www.contulmo.cl/"
+      },
+      {
+        "name": "Directemar · playas 2026–2027; no aptas para baño",
+        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+      }
+    ],
+    "locationStatus": "pending"
+  }
+]
