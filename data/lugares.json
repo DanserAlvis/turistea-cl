@@ -22,20 +22,7 @@
       "Kayak",
       "Ruka y actividades culturales"
     ],
-    "products": [
-      {
-        "name": "Sitio para acampar · por auto · verano 2026",
-        "price": 20000
-      },
-      {
-        "name": "Quincho · por auto · verano 2026",
-        "price": 24000
-      },
-      {
-        "name": "Tinaja · por auto · verano 2026",
-        "price": 35000
-      }
-    ],
+    "products": [],
     "contact": "+56955394818",
     "description": "Camping comunitario en Puerto Choque, junto al lago. Las fuentes consultadas mencionan acceso al lago, electricidad, quinchos, piscina, tinajas y kayak. El pin es referencial al centro turístico en Puerto Choque; confirma ubicación de acceso y tarifas directamente.",
     "sources": [
@@ -56,7 +43,24 @@
         "url": "https://mapcarta.com/N5993627485"
       }
     ],
-    "locationStatus": "verified_google_maps"
+    "locationStatus": "verified_google_maps",
+    "serviceDetails": [
+      {
+        "name": "Sitio de camping",
+        "included": false,
+        "price": 20000
+      },
+      {
+        "name": "Quincho / Fogón",
+        "included": false,
+        "price": 24000
+      },
+      {
+        "name": "Tinaja",
+        "included": false,
+        "price": 35000
+      }
+    ]
   },
   {
     "id": "lleulleu-playa-huillinco",
