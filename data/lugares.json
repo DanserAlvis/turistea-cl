@@ -44,6 +44,7 @@
       }
     ],
     "locationStatus": "verified_google_maps",
+<<<<<<< HEAD
     "section": "alojamiento",
     "subcategory": "Camping",
     "rates": {
@@ -97,6 +98,23 @@
         "name": "Ruka y actividades culturales",
         "billing": "por confirmar",
         "price": null
+=======
+    "serviceDetails": [
+      {
+        "name": "Sitio de camping",
+        "included": false,
+        "price": 20000
+      },
+      {
+        "name": "Quincho / Fogón",
+        "included": false,
+        "price": 24000
+      },
+      {
+        "name": "Tinaja",
+        "included": false,
+        "price": 35000
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
       }
     ]
   },
@@ -114,6 +132,7 @@
     "services": [
       "Electricidad",
       "Acceso lago/río",
+<<<<<<< HEAD
       "Baños",
       "Duchas frías",
       "Mesones",
@@ -124,6 +143,18 @@
     "extraServices": [
       "Cancha de fútbol",
       "Kayak"
+=======
+      "Baños"
+    ],
+    "extraServices": [
+      "Duchas frías",
+      "Mesones",
+      "Lavaderos",
+      "Cancha de fútbol",
+      "Senderos",
+      "Kayak",
+      "Kiosco"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     ],
     "products": [],
     "contact": "",
@@ -146,6 +177,7 @@
         "url": "https://mapcarta.com/es/N5421209721"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -212,6 +244,9 @@
         "price": null
       }
     ]
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lleulleu-luig-kullum",
@@ -239,6 +274,7 @@
         "url": "https://serviciosturisticos.sernatur.cl/7428-camping-luig-kullum"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -254,6 +290,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lleulleu-rallen-antu",
@@ -266,9 +305,13 @@
     "picnic": null,
     "vehicle": null,
     "rateNote": "SERNATUR no publica tarifas. La ficha consultada indica que el registro no está vigente; confirmar operación antes de desplazarse.",
+<<<<<<< HEAD
     "services": [
       "Cabañas"
     ],
+=======
+    "services": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "extraServices": [],
     "products": [],
     "contact": "+56993473208",
@@ -287,6 +330,7 @@
         "url": "https://serviciosturisticos.sernatur.cl/7441-camping-rallen-antu"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping y cabañas",
@@ -308,6 +352,9 @@
         "price": null
       }
     ]
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lleulleu-inaltu-leubu",
@@ -339,6 +386,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -354,6 +402,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lleulleu-mene-tuve",
@@ -385,6 +436,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -400,6 +452,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lleulleu-terrazas",
@@ -412,6 +467,7 @@
     "picnic": null,
     "vehicle": null,
     "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+<<<<<<< HEAD
     "services": [
       "Electricidad",
       "Baños",
@@ -423,6 +479,12 @@
     "extraServices": [],
     "products": [],
     "contact": "+5692610345",
+=======
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": " +5692610345",
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "description": "Km 22, camino de Contulmo al lago Lleu Lleu. El sitio del recinto describe 9 terrazas, baños, lavaderos, luz, mesas, parrillas y minimarket. La tarifa publicada por directorio tercero requiere reconfirmación. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
     "sources": [
       {
@@ -438,6 +500,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -484,6 +547,9 @@
         "price": null
       }
     ]
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lleulleu-milla-rayen",
@@ -496,6 +562,7 @@
     "picnic": null,
     "vehicle": null,
     "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+<<<<<<< HEAD
     "services": [
       "Acceso lago/río",
       "Baños",
@@ -504,6 +571,10 @@
     "extraServices": [
       "Arriendo de kayak"
     ],
+=======
+    "services": [],
+    "extraServices": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "products": [],
     "contact": "+56993876634",
     "description": "Ribera del lago Lleu Lleu, Tirúa. Listado reciente menciona baños, duchas y arriendo de kayak; comprobar detalles directamente. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
@@ -521,6 +592,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -557,6 +629,9 @@
         "price": null
       }
     ]
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lleulleu-ayinko",
@@ -588,6 +663,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "alojamiento",
     "subcategory": "Camping y cabañas",
@@ -603,6 +679,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lleulleu-los-coihues",
@@ -615,6 +694,7 @@
     "picnic": null,
     "vehicle": null,
     "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+<<<<<<< HEAD
     "services": [
       "Cabañas",
       "Picnic"
@@ -622,6 +702,10 @@
     "extraServices": [
       "Tours"
     ],
+=======
+    "services": [],
+    "extraServices": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "products": [],
     "contact": "",
     "description": "Puerto Choque, lago Lleu Lleu. Listado turístico menciona camping, picnic, cabañas y tours; verificar disponibilidad. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
@@ -639,6 +723,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping y cabañas",
@@ -670,6 +755,9 @@
         "price": null
       }
     ]
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lleulleu-3-huinculco",
@@ -701,6 +789,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -716,6 +805,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-playa-blanca",
@@ -747,6 +839,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -762,6 +855,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-piedra-lisa",
@@ -793,6 +889,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -808,6 +905,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-san-ignacio",
@@ -839,6 +939,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -854,6 +955,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-murre",
@@ -869,18 +973,31 @@
     "services": [],
     "extraServices": [],
     "products": [],
+<<<<<<< HEAD
     "contact": "+56412618116",
     "description": "Elicura, lago Lanalhue, Contulmo. La Armada la clasifica como playa no apta para el baño en 2026–2027. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+=======
+    "contact": "",
+    "description": "Elicura, lago Lanalhue, Contulmo. +56412618116 Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "sources": [
       {
         "name": "Google Maps · pin del lugar",
         "url": "https://www.google.com/maps/search/?api=1&query=-37.9534909%2C-73.2565251"
       },
       {
+<<<<<<< HEAD
+=======
+        "name": "Directorio turístico / referencia",
+        "url": "La Armada la clasifica como playa no apta para el baño en 2026–2027."
+      },
+      {
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
         "name": "Directemar · seguridad de playas 2026–2027",
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -896,6 +1013,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-los-castores",
@@ -927,6 +1047,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -942,6 +1063,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-puerto-cisne",
@@ -973,6 +1097,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -988,6 +1113,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-lawen-mapu",
@@ -1000,12 +1128,16 @@
     "picnic": null,
     "vehicle": null,
     "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+<<<<<<< HEAD
     "services": [
       "Acceso lago/río",
       "Mesones",
       "Quinchos / Fogón",
       "Picnic"
     ],
+=======
+    "services": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "extraServices": [],
     "products": [],
     "contact": "",
@@ -1024,6 +1156,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -1060,6 +1193,9 @@
         "price": null
       }
     ]
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-los-tuneles",
@@ -1072,12 +1208,17 @@
     "picnic": null,
     "vehicle": null,
     "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+<<<<<<< HEAD
     "services": [
       "Juegos infantiles"
     ],
     "extraServices": [
       "Kayak"
     ],
+=======
+    "services": [],
+    "extraServices": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "products": [],
     "contact": "+56990774462",
     "description": "Sector Lloncao, parcela 7, Cañete. Directorio municipal describe juegos infantiles y kayak. Precio publicado allí es antiguo, no se reutiliza como tarifa vigente. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
@@ -1095,6 +1236,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -1121,6 +1263,9 @@
         "price": null
       }
     ]
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-ruca-dawul",
@@ -1152,6 +1297,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -1167,6 +1313,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-3-maravillas",
@@ -1198,6 +1347,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -1213,6 +1363,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-terrazas",
@@ -1225,6 +1378,7 @@
     "picnic": null,
     "vehicle": null,
     "rateNote": "Tarifa y condición de acceso no verificadas en una fuente pública vigente; consultar directamente antes de ir.",
+<<<<<<< HEAD
     "services": [
       "Cabañas",
       "Senderos",
@@ -1233,6 +1387,10 @@
     "extraServices": [
       "Tinajas"
     ],
+=======
+    "services": [],
+    "extraServices": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "products": [],
     "contact": "+56968439377",
     "description": "Ruta P-60-R, ribera del lago Lanalhue, Cañete. Directorio municipal describe camping, cabañas, tinajas, senderos y mirador; consultar tarifa. Pin de referencia; abrir Google Maps y confirmar el acceso con el recinto antes del viaje.",
@@ -1250,6 +1408,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping y cabañas",
@@ -1286,6 +1445,9 @@
         "price": null
       }
     ]
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-valle-luna",
@@ -1317,6 +1479,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -1332,6 +1495,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-la-pasion",
@@ -1363,6 +1529,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -1378,6 +1545,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-don-pascual",
@@ -1409,6 +1579,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -1424,6 +1595,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-libko",
@@ -1455,6 +1629,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -1470,6 +1645,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-municipal",
@@ -1501,6 +1679,7 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
@@ -1516,6 +1695,9 @@
       "cabinExtraPrice": null
     },
     "serviceItems": []
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-balneario-municipal",
@@ -1529,8 +1711,12 @@
     "vehicle": null,
     "rateNote": "El acceso público a la orilla se cataloga como gratuito; estacionamiento, servicios y acceso a recintos privados pueden tener cobro. Confirmar en terreno.",
     "services": [
+<<<<<<< HEAD
       "Acceso lago/río",
       "Uso diurno"
+=======
+      "Acceso lago/río"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     ],
     "extraServices": [],
     "products": [],
@@ -1546,9 +1732,13 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "actividades",
     "subcategory": "Balneario / Playa"
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-puerto-peleco",
@@ -1562,8 +1752,12 @@
     "vehicle": null,
     "rateNote": "El acceso público a la orilla se cataloga como gratuito; estacionamiento, servicios y acceso a recintos privados pueden tener cobro. Confirmar en terreno.",
     "services": [
+<<<<<<< HEAD
       "Acceso lago/río",
       "Uso diurno"
+=======
+      "Acceso lago/río"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     ],
     "extraServices": [],
     "products": [],
@@ -1579,9 +1773,13 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "actividades",
     "subcategory": "Balneario / Playa"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-sushi-dragon",
@@ -1596,6 +1794,7 @@
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
       "Sushi",
+<<<<<<< HEAD
       "Delivery",
       "Para llevar"
     ],
@@ -1632,6 +1831,13 @@
         "price": null
       }
     ],
+=======
+      "Comida preparada",
+      "Delivery"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 935684041",
     "description": "Local de Cañete. Dirección publicada: Segundo de Línea 1089. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
     "sources": [
@@ -1644,9 +1850,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Sushi"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-kume-gulam",
@@ -1660,6 +1870,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Consumo en local",
       "Colaciones",
       "Terraza",
@@ -1700,6 +1911,16 @@
     ],
     "contact": "+56 995280025",
     "description": "Restaurante tradicional de Cañete. Dirección publicada: Condell 561 (a pasos del Estadio Fiscal). Cocina casera, colaciones diarias, platos a la carta y terraza. Ubicación y horarios sujetos a confirmación.",
+=======
+      "Sushi",
+      "Restaurante",
+      "Colaciones"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 995280025",
+    "description": "Local de Cañete. Dirección publicada: Condell 561. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "sources": [
       {
         "name": "Google Maps · pin del lugar",
@@ -1710,9 +1931,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Restaurante"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-antojo-cevichero",
@@ -1726,6 +1951,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Delivery",
       "Para llevar"
     ],
@@ -1747,6 +1973,14 @@
         "price": null
       }
     ],
+=======
+      "Ceviche",
+      "Comida preparada",
+      "Delivery"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 955316464",
     "description": "Local de Cañete. Dirección publicada: Pueblito artesanal, sector Clava. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
     "sources": [
@@ -1759,9 +1993,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "comida",
     "subcategory": "Cevichería"
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-caviahue-koru",
@@ -1775,6 +2013,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Consumo en local",
       "Desayuno",
       "Almuerzo",
@@ -1810,6 +2049,16 @@
     ],
     "contact": "+56 977271555",
     "description": "Proyecto gastronómico en Cañete con rescate de cocina multicultural del territorio. Dirección publicada: Villagrán 1166. Desayunos, almuerzos, cafetería y coctelería de autor. Confirmar horarios directamente.",
+=======
+      "Cafetería",
+      "Desayuno",
+      "Almuerzo"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56 977271555",
+    "description": "Local de Cañete. Dirección publicada: Villagrán 1166. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "sources": [
       {
         "name": "Google Maps · pin del lugar",
@@ -1820,9 +2069,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Cafetería"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-mirta-cafe",
@@ -1836,6 +2089,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Consumo en local",
       "Pastelería",
       "Para llevar"
@@ -1873,6 +2127,14 @@
         "price": null
       }
     ],
+=======
+      "Cafetería",
+      "Pastelería",
+      "Sándwich"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 998958811",
     "description": "Local de Cañete. Dirección publicada: Lautaro 102, esquina Caupolicán. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
     "sources": [
@@ -1885,9 +2147,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Cafetería"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-el-ronce",
@@ -1901,6 +2167,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Consumo en local",
       "Coctelería",
       "Eventos",
@@ -1924,6 +2191,13 @@
         "price": null
       }
     ],
+=======
+      "Restaurante",
+      "Comida preparada"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 940681530",
     "description": "Local de Cañete. Dirección publicada: Segundo de Línea 901. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
     "sources": [
@@ -1936,9 +2210,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Restobar"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-fusion-newen",
@@ -1950,6 +2228,7 @@
     "perPerson": null,
     "picnic": null,
     "vehicle": null,
+<<<<<<< HEAD
     "rateNote": "Precios referenciales publicados en fusionnewen.cl; confirmar disponibilidad y valores vigentes con el local.",
     "services": [
       "Consumo en local",
@@ -2030,6 +2309,15 @@
         "price": null
       }
     ],
+=======
+    "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
+    "services": [
+      "Restaurante",
+      "Comida preparada"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 952173569",
     "description": "Local de Cañete. Dirección publicada: Saavedra 1051. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
     "sources": [
@@ -2040,6 +2328,7 @@
       {
         "name": "Cañete Turístico · directorio de gastronomía",
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
+<<<<<<< HEAD
       },
       {
         "name": "Fusión Newen · carta en línea",
@@ -2049,6 +2338,11 @@
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Restobar"
+=======
+      }
+    ],
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-nuez-cafe",
@@ -2062,6 +2356,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Consumo en local",
       "Pastelería",
       "Para llevar"
@@ -2084,6 +2379,13 @@
         "price": null
       }
     ],
+=======
+      "Cafetería",
+      "Pastelería"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 975202753",
     "description": "Local de Cañete. Dirección publicada: Saavedra 892. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
     "sources": [
@@ -2096,9 +2398,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Cafetería"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-santo-pollo",
@@ -2112,6 +2418,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Para llevar",
       "Delivery"
     ],
@@ -2133,6 +2440,13 @@
         "price": null
       }
     ],
+=======
+      "Pollo",
+      "Comida preparada"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 938778860",
     "description": "Local de Cañete. Dirección publicada: Saavedra 202. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
     "sources": [
@@ -2145,9 +2459,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Pollería"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-casa-china",
@@ -2161,6 +2479,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Consumo en local",
       "Para llevar"
     ],
@@ -2192,6 +2511,13 @@
         "price": null
       }
     ],
+=======
+      "Comida china",
+      "Restaurante"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "",
     "description": "Local de Cañete. Dirección publicada: Séptimo de Línea 906. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
     "sources": [
@@ -2204,9 +2530,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "comida",
     "subcategory": "Comida china"
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-nahuel-pizza",
@@ -2220,6 +2550,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Consumo en local",
       "Terraza",
       "Delivery",
@@ -2248,6 +2579,13 @@
         "price": null
       }
     ],
+=======
+      "Pizza",
+      "Delivery"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 940681530",
     "description": "Local de Cañete. Dirección publicada: Uribe 152. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
     "sources": [
@@ -2260,9 +2598,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Pizzería"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-nomos-pizza",
@@ -2276,6 +2618,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Para llevar",
       "Delivery"
     ],
@@ -2297,6 +2640,13 @@
         "price": null
       }
     ],
+=======
+      "Pizza",
+      "Delivery"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 939371640",
     "description": "Local de Cañete. Dirección publicada: Séptimo de Línea 659. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
     "sources": [
@@ -2309,9 +2659,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "comida",
     "subcategory": "Pizzería"
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-sol-sombra",
@@ -2325,6 +2679,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Consumo en local",
       "Almuerzos"
     ],
@@ -2346,6 +2701,13 @@
         "price": null
       }
     ],
+=======
+      "Restaurante",
+      "Comida preparada"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 961908505",
     "description": "Local de Cañete. Dirección publicada: Covadonga 175. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
     "sources": [
@@ -2358,9 +2720,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Restaurante"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comercio-club-social",
@@ -2374,6 +2740,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Consumo en local",
       "Eventos",
       "Coctelería",
@@ -2402,6 +2769,14 @@
         "price": null
       }
     ],
+=======
+      "Bar",
+      "Eventos",
+      "Comida"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 997516403",
     "description": "Local de Cañete. Dirección publicada: Condell 283. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
     "sources": [
@@ -2414,9 +2789,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Restobar"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "comida-lido-viniante",
@@ -2430,6 +2809,7 @@
     "vehicle": null,
     "rateNote": "Precios, horarios y disponibilidad cambian; confirmar directamente con el local.",
     "services": [
+<<<<<<< HEAD
       "Consumo en local",
       "Desayuno",
       "Pastelería"
@@ -2452,6 +2832,13 @@
         "price": null
       }
     ],
+=======
+      "Cafetería",
+      "Pastelería"
+    ],
+    "extraServices": [],
+    "products": [],
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     "contact": "+56 984774796",
     "description": "Local de Cañete. Dirección publicada: Saavedra 550. Ubicación y horarios sujetos a confirmación; usa el enlace de Google Maps para revisar la ficha vigente.",
     "sources": [
@@ -2464,9 +2851,13 @@
         "url": "https://www.xn--caeteturistico-rnb.cl/comida/"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "comida",
     "subcategory": "Cafetería"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-puerto-contulmo-publico",
@@ -2481,8 +2872,12 @@
     "vehicle": null,
     "rateNote": "Acceso público a la orilla; camping, estacionamiento y servicios pueden tener cobro o restricciones.",
     "services": [
+<<<<<<< HEAD
       "Acceso lago/río",
       "Uso diurno"
+=======
+      "Acceso lago/río"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     ],
     "extraServices": [],
     "products": [],
@@ -2501,9 +2896,13 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "verified_google_maps",
     "section": "actividades",
     "subcategory": "Balneario / Playa"
+=======
+    "locationStatus": "verified_google_maps"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   },
   {
     "id": "lanalhue-acceso-publico-licanhué",
@@ -2518,8 +2917,12 @@
     "vehicle": null,
     "rateNote": "Acceso público a la orilla; camping, estacionamiento y servicios pueden tener cobro o restricciones.",
     "services": [
+<<<<<<< HEAD
       "Acceso lago/río",
       "Uso diurno"
+=======
+      "Acceso lago/río"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
     ],
     "extraServices": [],
     "products": [],
@@ -2538,8 +2941,12 @@
         "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
       }
     ],
+<<<<<<< HEAD
     "locationStatus": "pending",
     "section": "actividades",
     "subcategory": "Balneario / Playa"
+=======
+    "locationStatus": "pending"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
   }
 ]

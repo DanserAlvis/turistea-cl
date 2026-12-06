@@ -37,3 +37,7 @@ export async function onRequestGet({ request }) {
     return reply({ error: "No se pudo resolver el enlace corto. Intenta con la URL larga de Google Maps." }, 502);
   }
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718

@@ -1,3 +1,10 @@
 name = "turistea-cl"
 compatibility_date = "2026-12-06"
 pages_build_output_dir = "."
+<<<<<<< HEAD
+=======
+
+[[kv_namespaces]]
+binding = "MAPA_KV"
+id = "429bcbc683824fce82e896fc353fcb9c"
+>>>>>>> 25666a31cf114b1b06a9b8cf3c51f693ec8d5718
