@@ -12,6 +12,7 @@ export async function onRequestGet({ request, env }) {
   let places;
   try { places = value === null ? demoPlaces : JSON.parse(value); } catch { return json({ error: "El catálogo no se pudo leer." }, 500); }
   const admin = !!env.ADMIN_PASS && request.headers.get("Authorization") === `Bearer ${env.ADMIN_PASS}`;
+  if (request.headers.has("Authorization") && !admin) return json({ error: "Clave de administración incorrecta." }, 401, { "Cache-Control": "no-store" });
   const publicPlaces = admin ? places : places.map(({ ownerEmail, ...place }) => ({ ...place, ownerEmailExists: Boolean(ownerEmail) }));
   if (admin) return json(publicPlaces, 200, { "Cache-Control": "no-store" });
   if (value === null) return json(publicPlaces, 200, { "Cache-Control": "public, max-age=60, s-maxage=300", "X-Turistea-Demo": "1" });

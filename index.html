@@ -365,6 +365,8 @@
     }
     .card-save:hover { transform: scale(1.08); }
     .card-save.saved { color: var(--red); }
+    .card-admin-edit { position:absolute;right:45px;top:8px;z-index:2;border:0;border-radius:999px;height:32px;padding:0 10px;background:#fff;color:#24211e;font-size:11px;font-weight:700;box-shadow:0 1px 6px rgba(0,0,0,.16); }
+    .card-admin-edit:hover { background:#f5f3f0; }
 
     .card-line { display: flex; align-items: center; gap: 6px; margin: 10px 2px 0; }
     .card-title {
@@ -601,6 +603,9 @@
     /* Menu / Carta table */
     .menu-group { margin-bottom: 12px; }
     .menu-group:last-child { margin-bottom: 0; }
+    .menu-nav { display:flex;gap:7px;overflow-x:auto;padding:2px 1px 9px;margin-bottom:7px;scrollbar-width:thin; }
+    .menu-tab { flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:700;color:var(--muted); }
+    .menu-tab.active { color:#fff;background:var(--ink);border-color:var(--ink); }
     .menu-cat {
       font-size: 11px;
       font-weight: 700;
@@ -610,7 +615,8 @@
       margin: 0 0 4px;
     }
     .products { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .products td { padding: 8px 2px; border-bottom: 1px solid #f0eeeb; vertical-align: top; }
+    .products td { padding: 9px 2px; border-bottom: 1px solid #f0eeeb; vertical-align: top; }
+    .products .product-description { display:block;margin-top:3px;font-size:11px;color:var(--muted);font-weight:400; }
     .products tr:last-child td { border-bottom: 0; }
     .products td:last-child { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 12px; }
     .price-consult {
@@ -713,12 +719,13 @@
     .hint { font-size: 11px; color: var(--muted); margin: 5px 0 0; line-height: 1.4; }
     .product-row {
       display: grid;
-      grid-template-columns: .75fr 1.25fr 110px 36px;
+      grid-template-columns: .72fr 1.15fr 105px 36px;
       gap: 7px;
       margin: 7px 0;
       align-items: center;
     }
     .product-row input { min-width: 0; }
+    .product-row .prod-desc { grid-column: 1 / -1; }
     .subbox {
       border: 1px solid var(--line);
       background: var(--sand);
@@ -764,6 +771,12 @@
       align-items: center;
     }
     .svc-row input:disabled { background: #f3f1ed; color: var(--muted); }
+    .request-count { display:inline-grid;min-width:19px;height:19px;padding:0 5px;place-items:center;border-radius:999px;background:var(--red);color:#fff;font-size:10px;margin-left:4px; }
+    .admin-state { display:none;font-size:11px;color:var(--green);font-weight:700;padding:5px 9px;border:1px solid #d9eadf;border-radius:99px;background:#f4fbf6;white-space:nowrap; }
+    .admin-state.show { display:inline-flex; }
+    .profile-official { display:flex;flex-wrap:wrap;gap:8px;margin:10px 0; }
+    .profile-official a { text-decoration:none; }
+    .profile-address { font-size:12px !important; color:var(--muted) !important; margin:4px 0 !important; }
     .svc-name-tag {
       font-size: 13px;
       font-weight: 600;
@@ -889,6 +902,7 @@
       .field.wide { grid-column: auto; }
       .product-row { grid-template-columns: 1fr 1fr; }
       .product-row .prod-price { grid-column: 1; }
+      .product-row .prod-desc { grid-column: 1 / -1; }
       .modal-box { max-height: 94vh; }
       .modal-head { padding: 15px 16px; }
       .formfoot { padding: 12px 16px; }
@@ -930,10 +944,16 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
             <span>Senderos</span>
           </button>
+          <button class="mode" data-section="servicios" aria-label="Servicios locales">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18a2.1 2.1 0 0 0 3 3l6.3-6.3a4 4 0 0 0 5.4-5.4L15 12l-3-3 2.7-2.7Z"/><path d="m16 8 2-2 2 2-2 2"/></svg>
+            <span>Servicios</span>
+          </button>
         </nav>
         <div class="top-actions">
-          <button class="quiet host" id="ownerRequests" hidden>Solicitudes</button>
-          <button class="quiet host" id="newPlace" aria-label="Agregar lugar" title="Agregar lugar">
+          <button class="quiet" id="adminLogin" type="button">Administración</button>
+          <span class="admin-state" id="adminState">Administración activa</span>
+          <button class="quiet host" id="ownerRequests" hidden>Solicitudes <span class="request-count" id="requestCount" hidden>0</span></button>
+          <button class="quiet host" id="newPlace" aria-label="Agregar lugar" title="Agregar lugar" hidden>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
             <span class="host-label">Agregar lugar</span>
           </button>
@@ -1005,6 +1025,7 @@
         <div id="map" role="application" aria-label="Mapa de lugares"></div>
         <div class="map-floating">
           <button id="mapStyle">Vista satélite</button>
+          <button id="placeOnMap" hidden>＋ Agregar con pin</button>
           <button id="drawTrail" hidden>＋ Marcar sendero</button>
           <button id="showList" class="mobile-only">Ver lista</button>
         </div>
@@ -1014,7 +1035,7 @@
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer" aria-live="polite"></aside>
-  <div class="modal" id="ownerModal"><section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="ownerTitle"><div class="modal-head"><h2 id="ownerTitle">Solicitar edición de ficha</h2><button id="closeOwner" type="button" aria-label="Cerrar">×</button></div><form id="ownerForm"><div class="formgrid"><div class="field wide"><label id="ownerPlaceName"></label><input id="ownerPlaceId" type="hidden"></div><div class="field wide"><label for="ownerEmailInput">Correo asociado a la ficha</label><div class="inline-pair"><input id="ownerEmailInput" type="email" required placeholder="tu correo"><button class="btn" id="sendOwnerCode" type="button">Enviar código</button></div><p class="hint">El código se envía al correo registrado por el administrador.</p></div><div class="field wide" id="ownerCodeField" hidden><label for="ownerCode">Código de verificación</label><input id="ownerCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 dígitos"></div><div class="field wide owner-edit-field" hidden><label for="ownerDescription">Descripción propuesta</label><textarea id="ownerDescription" maxlength="2000"></textarea></div><div class="field owner-edit-field" hidden><label for="ownerContact">Contacto</label><input id="ownerContact"></div><div class="field owner-edit-field" hidden><label for="ownerImage">Foto · URL</label><input id="ownerImage" type="url"></div><div class="field wide owner-edit-field" hidden><label for="ownerRateNote">Tarifas y horarios</label><input id="ownerRateNote"></div><div class="field owner-edit-field" hidden><label for="ownerPerPerson">Por persona</label><input id="ownerPerPerson" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerPicnic">Picnic / entrada</label><input id="ownerPicnic" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerVehicle">Vehículo</label><input id="ownerVehicle" type="number" min="0"></div><div class="field wide owner-edit-field" id="ownerMenuField" hidden><label for="ownerMenuCsv">Carta propuesta CSV: producto,precio</label><textarea id="ownerMenuCsv" placeholder="producto,precio&#10;Ejemplo,5000"></textarea></div></div><footer class="formfoot"><button type="button" class="btn" id="cancelOwner">Cancelar</button><button class="btn primary owner-edit-field" hidden>Enviar a aprobación</button></footer></form></section></div>
+  <div class="modal" id="ownerModal"><section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="ownerTitle"><div class="modal-head"><h2 id="ownerTitle">Solicitar edición de ficha</h2><button id="closeOwner" type="button" aria-label="Cerrar">×</button></div><form id="ownerForm"><div class="formgrid"><div class="field wide"><label id="ownerPlaceName"></label><input id="ownerPlaceId" type="hidden"></div><div class="field wide"><label for="ownerEmailInput">Correo de contacto</label><div class="inline-pair"><input id="ownerEmailInput" type="email" required placeholder="tu correo"><button class="btn" id="sendOwnerCode" type="button">Verificar por correo</button></div><p class="hint">Si el correo figura en la ficha, enviaremos un código. También puedes enviar la propuesta a revisión manual.</p></div><div class="field wide" id="ownerCodeField" hidden><label for="ownerCode">Código de verificación</label><input id="ownerCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 dígitos"></div><div class="field wide owner-edit-field" hidden><label for="ownerDescription">Descripción propuesta</label><textarea id="ownerDescription" maxlength="2000"></textarea></div><div class="field owner-edit-field" hidden><label for="ownerContact">Contacto</label><input id="ownerContact"></div><div class="field wide owner-edit-field" hidden><label for="ownerAddress">Dirección o referencia</label><input id="ownerAddress"></div><div class="field owner-edit-field" hidden><label for="ownerImage">Foto · URL</label><input id="ownerImage" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerWebsite">Web oficial</label><input id="ownerWebsite" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerInstagram">Instagram</label><input id="ownerInstagram" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerFacebook">Facebook</label><input id="ownerFacebook" type="url"></div><div class="field wide owner-edit-field" hidden><label for="ownerRateNote">Tarifas y horarios</label><input id="ownerRateNote"></div><div class="field owner-edit-field" hidden><label for="ownerPerPerson">Por persona</label><input id="ownerPerPerson" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerPicnic">Picnic / entrada</label><input id="ownerPicnic" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerVehicle">Vehículo</label><input id="ownerVehicle" type="number" min="0"></div><div class="field wide owner-edit-field" id="ownerMenuField" hidden><label for="ownerMenuCsv">Carta propuesta CSV: categoría,producto,precio,descripción</label><textarea id="ownerMenuCsv" placeholder="Categoría,Producto,Precio,Descripción&#10;Sushi,Roll salmón,6500,Palta y queso crema"></textarea></div></div><footer class="formfoot"><button type="button" class="btn" id="cancelOwner">Cancelar</button><button type="button" class="btn" id="manualOwnerReview">Enviar a revisión manual</button><button class="btn primary owner-edit-field" hidden>Enviar propuesta</button></footer></form></section></div>
   <div class="modal" id="requestsModal"><section class="modal-box narrow" role="dialog" aria-modal="true" aria-labelledby="requestsTitle"><div class="modal-head"><h2 id="requestsTitle">Solicitudes pendientes</h2><button id="closeRequests" type="button" aria-label="Cerrar">×</button></div><div id="requestsList" class="formgrid"></div></section></div>
 
   <!-- Modal Filtros -->
@@ -1061,7 +1082,7 @@
       <form id="placeForm">
         <div class="formgrid">
           <div class="field wide admin-note" id="formAdminNote" hidden>
-            Para guardar cambios en la base en línea se solicitará la clave de administración (<code>?admin=1</code>).
+            Marca el punto exacto en el mapa y completa la ficha. El lugar se publicará cuando el administrador lo guarde.
           </div>
           <div class="field"><label for="name">Nombre del lugar *</label><input id="name" required maxlength="200"></div>
           <div class="field">
@@ -1071,6 +1092,7 @@
               <option value="comida">Comida</option>
               <option value="actividades">Actividades</option>
               <option value="senderos">Senderos</option>
+              <option value="servicios">Servicios locales</option>
             </select>
           </div>
           <div class="field"><label for="subcategory">Tipo de lugar</label><select id="subcategory"></select></div>
@@ -1083,10 +1105,14 @@
             </select>
           </div>
           <div class="field"><label for="contact">WhatsApp / teléfono / contacto</label><input id="contact" placeholder="+56 9…"></div>
+          <div class="field wide"><label for="address">Dirección o referencia para llegar</label><input id="address" placeholder="Calle, sector, kilómetro o referencia local"></div>
+          <div class="field"><label for="officialUrl">Sitio web oficial</label><input id="officialUrl" type="url" placeholder="https://…"></div>
+          <div class="field"><label for="instagramUrl">Instagram</label><input id="instagramUrl" type="url" placeholder="https://instagram.com/…"></div>
+          <div class="field"><label for="facebookUrl">Facebook</label><input id="facebookUrl" type="url" placeholder="https://facebook.com/…"></div>
           <div class="field">
             <label for="image">Foto del lugar · URL</label>
             <input id="image" type="url" placeholder="https://…">
-            <p class="hint">Usa una foto propia o autorizada; si queda vacío se muestra una imagen ilustrativa.</p>
+            <p class="hint">Usa una foto propia o autorizada; si queda vacío se mostrará una ficha con iniciales.</p>
           </div>
           <div class="field wide" id="mapFields">
             <label for="mapUrl">Enlace de Google Maps (pin exacto)</label>
@@ -1242,6 +1268,11 @@
           title: "Senderos para recorrer",
           sub: "Explora rutas cargadas y recorridos dibujados en el mapa.",
           chips: ["Trekking", "Fácil", "Media", "Avanzada", "Circuito"]
+        },
+        servicios: {
+          title: "Servicios locales",
+          sub: "Encuentra oficios y ayuda práctica de personas y negocios de la zona.",
+          chips: ["Mecánico", "Grúa", "Electricista", "Gasfíter", "Electrodomésticos", "Construcción", "Jardinería", "Transporte"]
         }
       };
 
@@ -1249,25 +1280,31 @@
         alojamiento: ["Camping", "Camping y cabañas", "Cabaña", "Hotel", "Domo", "Hostal", "Refugio"],
         comida: ["Restaurante", "Cafetería", "Restobar", "Sushi", "Pizzería", "Cevichería", "Comida china", "Pollería", "Cocinería", "Carrito de comida"],
         actividades: ["Balneario / Playa", "Kayak", "Canopy", "Cabalgata", "Paseo en bote", "Pesca", "Tours", "Otro"],
-        senderos: ["Trekking", "Sendero", "Caminata"]
+        senderos: ["Trekking", "Sendero", "Caminata"],
+        servicios: ["Mecánico", "Grúa", "Electricista", "Gasfíter", "Reparación de electrodomésticos", "Gas", "Construcción", "Jardinería", "Transporte", "Otro oficio"]
       };
 
       const pinColors = {
         alojamiento: "#e64d5b",
         comida: "#d97706",
         actividades: "#0f766e",
-        senderos: "#4338ca"
+        senderos: "#4338ca",
+        servicios: "#4b5563"
       };
 
       const pinSvgs = {
         alojamiento: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>',
         comida: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
         actividades: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
-        senderos: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>'
+        senderos: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
+        servicios: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18a2.1 2.1 0 0 0 3 3l6.3-6.3a4 4 0 0 0 5.4-5.4L15 12l-3-3 2.7-2.7Z"/></svg>'
       };
 
       let places = [], visible = [], section = "alojamiento", activeFilter = "", onlyFree = false, onlyFavs = false, onlyLocated = false;
-      let activeId = null, editId = null, layer = L.layerGroup(), routeLayer = L.layerGroup(), map, satelliteOn = false, draftRoute = [], drawing = false;
+      let activeId = null, editId = null, layer = L.layerGroup(), routeLayer = L.layerGroup(), map, satelliteOn = false, draftRoute = [], drawing = false, placingPin = false;
+      let adminEnabled = false;
+      let knownRequestCount = 0;
+      const adminRequested = new URLSearchParams(location.search).get("admin") === "1";
       const markersById = new Map();
 
       const base = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
@@ -1284,12 +1321,13 @@
       layer.addTo(map);
       routeLayer.addTo(map);
 
-      function isAdmin() { return new URLSearchParams(location.search).get("admin") === "1"; }
+      function isAdmin() { return adminEnabled; }
       function getFavs() { try { return JSON.parse(localStorage.getItem("turistea-favs") || "[]"); } catch { return []; } }
       function msg(s) { const e = $("#status"); e.textContent = s; e.classList.add("show"); clearTimeout(msg._t); msg._t = setTimeout(() => e.classList.remove("show"), 3400); }
 
       function getSection(p) {
         if (p.section && groups[p.section]) return p.section;
+        if (p.category === "servicios" || p.section === "servicios") return "servicios";
         if (p.category === "camping" || p.category === "alojamiento") return "alojamiento";
         if (p.category === "comida" || p.category === "comercio") return "comida";
         if (p.category === "senderos" || p.category === "sendero") return "senderos";
@@ -1315,6 +1353,7 @@
           if (svcs.includes("coctelería") && !svcs.includes("colaciones")) return "Restobar";
           return "Restaurante";
         }
+        if (getSection(p) === "servicios") return p.subcategory || "Otro oficio";
         return "Otro";
       }
 
@@ -1352,11 +1391,11 @@
           ? '<img' + (drawer ? ' class="drawer-hero"' : ' loading="lazy"') + ' src="' + esc(photo(p)) + '" alt="' + (p.imageKind === "logo" ? "Logo de " : "Foto de ") + esc(p.name) + '" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false' + (drawer ? '' : ';this.parentElement.querySelector(\'.photo-note\').hidden=true') + '">'
           : "";
         const label = photo(p) ? "Imagen no disponible" : "Sin foto pública verificada";
-        return img + '<div class="photo-placeholder" style="--photo-accent:' + accent + '"' + (p.image ? " hidden" : "") + '><span class="photo-monogram">' + esc(initials || "T") + '</span><strong>' + esc(p.name) + '</strong><small>' + label + '</small></div>';
+        return img + '<div class="photo-placeholder" style="--photo-accent:' + accent + '"' + (photo(p) ? " hidden" : "") + '><span class="photo-monogram">' + esc(initials || "T") + '</span><strong>' + esc(p.name) + '</strong><small>' + label + '</small></div>';
       }
 
       function groupName(k) {
-        return ({ alojamiento: "Alojamiento", comida: "Comida", actividades: "Actividades", senderos: "Senderos" })[k] || "Lugar";
+        return ({ alojamiento: "Alojamiento", comida: "Comida", actividades: "Actividades", senderos: "Senderos", servicios: "Servicios" })[k] || "Lugar";
       }
 
       function money(n) {
@@ -1583,6 +1622,7 @@
               + photoMarkup(p)
               + topPill
               + '<span class="photo-note"' + (photo(p) ? "" : " hidden") + '>' + (p.imageKind === "logo" ? "Logo del local" : "Foto del lugar") + "</span>"
+              + (isAdmin() ? '<button class="card-admin-edit" type="button" data-card-edit="' + esc(p.id) + '" aria-label="Editar ' + esc(p.name) + '">Editar</button>' : "")
               + '<button class="card-save ' + (favs.includes(p.id) ? "saved" : "") + '" data-save="' + esc(p.id) + '" aria-label="Guardar lugar">'
               + (favs.includes(p.id) ? "♥" : "♡")
               + "</button></div>"
@@ -1593,8 +1633,13 @@
           }).join("");
 
           $("#cards").querySelectorAll("[data-card]").forEach(e => e.onclick = ev => {
-            if (ev.target.closest("[data-save]")) return;
+            if (ev.target.closest("[data-save],[data-card-edit]")) return;
             open(e.dataset.card);
+          });
+          $("#cards").querySelectorAll("[data-card-edit]").forEach(b => b.onclick = e => {
+            e.stopPropagation();
+            const place = places.find(x => x.id === b.dataset.cardEdit);
+            if (place) formOpen(place);
           });
           $("#cards").querySelectorAll("[data-save]").forEach(b => b.onclick = e => {
             e.stopPropagation();
@@ -1632,19 +1677,22 @@
       function renderProductsTable(products) {
         const grouped = new Map();
         products.forEach(item => {
-          const cat = item.category || "";
+          const cat = item.category || "General";
           if (!grouped.has(cat)) grouped.set(cat, []);
           grouped.get(cat).push(item);
         });
-        return [...grouped.entries()].map(([cat, items]) => {
+        const entries = [...grouped.entries()];
+        const tabs = '<div class="menu-nav" role="tablist" aria-label="Categorías de la carta">' + entries.map(([cat], i) => '<button class="menu-tab ' + (i === 0 ? "active" : "") + '" type="button" role="tab" aria-selected="' + (i === 0 ? "true" : "false") + '" data-menu-tab="' + i + '">' + esc(cat) + '</button>').join("") + '</div>';
+        const sections = entries.map(([cat, items], i) => {
           const rows = items.map(x => {
             const priceCell = x.price === null || x.price === undefined || x.price === ""
               ? '<span class="price-consult">Consultar</span>'
               : esc(money(x.price));
-            return "<tr><td>" + esc(x.name) + "</td><td>" + priceCell + "</td></tr>";
+            return '<tr><td>' + esc(x.name) + (x.description ? '<span class="product-description">' + esc(x.description) + '</span>' : '') + '</td><td>' + priceCell + '</td></tr>';
           }).join("");
-          return '<div class="menu-group">' + (cat ? '<div class="menu-cat">' + esc(cat) + "</div>" : "") + '<table class="products">' + rows + "</table></div>";
+          return '<div class="menu-group" data-menu-group="' + i + '"' + (i ? ' hidden' : '') + '><div class="menu-cat">' + esc(cat) + "</div><table class=\"products\"><tbody>" + rows + "</tbody></table></div>";
         }).join("");
+        return tabs + sections;
       }
 
       function open(id) {
@@ -1674,7 +1722,14 @@
         html += "<h2>" + esc(p.name) + "</h2>";
         html += '<div class="drawer-photo-stage">' + photoMarkup(p, true) + '</div>';
         if (photo(p) && p.imageSource) html += '<p class="photo-attribution">Imagen: <a href="' + esc(p.imageSource) + '" target="_blank" rel="noopener noreferrer">' + esc(p.imageCredit || "ver fuente") + '</a></p>';
+        if (p.address) html += '<p class="profile-address">⌖ ' + esc(p.address) + '</p>';
         if (p.description) html += "<p>" + esc(p.description) + "</p>";
+        const officialLinks = [
+          [p.officialUrl, "Sitio oficial"],
+          [p.instagram, "Instagram"],
+          [p.facebook, "Facebook"]
+        ].filter(([url]) => validUrl(url));
+        if (officialLinks.length) html += '<div class="profile-official">' + officialLinks.map(([url, label], i) => '<a class="btn ' + (i === 0 ? "primary" : "") + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>').join("") + '</div>';
 
         if (p.locationStatus === "pending" || !hasCoords(p)) {
           html += '<div class="map-pending">La ubicación exacta en el mapa aún está pendiente de verificación. Usa el botón de Google Maps para confirmar cómo llegar.</div>';
@@ -1779,7 +1834,7 @@
           }
         } else {
           const rateBoxes = [];
-          if (p.perPerson !== null && p.perPerson !== undefined && p.perPerson !== "") rateBoxes.push({ label: sec === "senderos" ? "Entrada" : "Por persona", val: money(p.perPerson) });
+          if (p.perPerson !== null && p.perPerson !== undefined && p.perPerson !== "") rateBoxes.push({ label: sec === "senderos" ? "Entrada" : sec === "servicios" ? "Visita o trabajo" : "Por persona", val: money(p.perPerson) });
           if (p.picnic !== null && p.picnic !== undefined && p.picnic !== "") rateBoxes.push({ label: "Picnic", val: money(p.picnic) });
           if (p.vehicle !== null && p.vehicle !== undefined && p.vehicle !== "") rateBoxes.push({ label: "Vehículo / Sitio", val: money(p.vehicle) });
 
@@ -1811,17 +1866,22 @@
         }
 
         html += '<div class="actions">'
-          + '<a class="btn primary" href="' + esc(hasCoords(p) ? "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.lat + "," + p.lng) : gsUrl(p)) + '" target="_blank" rel="noopener">Abrir en Google Maps</a>'
+          + '<a class="btn primary" href="' + esc(hasCoords(p) ? "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.lat + "," + p.lng) : gsUrl(p)) + '" target="_blank" rel="noopener">Cómo llegar</a>'
           + (isAdmin() ? '<button class="btn" id="editCurrent" type="button">' + (isFood ? "Editar ficha / carta" : "Editar ficha") + "</button>" : "")
-          + (p.ownerEmailExists ? '<button class="btn" id="ownerEditButton" type="button">Soy dueño · solicitar edición</button>' : "")
+          + '<button class="btn" id="ownerEditButton" type="button">¿Eres el dueño? Proponer cambios</button>'
           + "</div>";
 
         $("#drawer").innerHTML = html;
         $("#drawer").classList.add("open");
         $("#drawerBackdrop").classList.add("open");
         $("#drawerClose").onclick = closeDrawer;
+        $$("[data-menu-tab]").forEach(tab => tab.onclick = () => {
+          const selected = tab.dataset.menuTab;
+          $$("[data-menu-tab]").forEach(x => { x.classList.toggle("active", x === tab); x.setAttribute("aria-selected", x === tab ? "true" : "false"); });
+          $$("[data-menu-group]").forEach(group => group.hidden = group.dataset.menuGroup !== selected);
+        });
         if (isAdmin() && $("#editCurrent")) $("#editCurrent").onclick = () => formOpen(p);
-        if (p.ownerEmailExists && $("#ownerEditButton")) $("#ownerEditButton").onclick = () => openOwnerForm(p);
+        if ($("#ownerEditButton")) $("#ownerEditButton").onclick = () => openOwnerForm(p);
       }
 
       function closeDrawer() {
@@ -1895,28 +1955,33 @@
         const isFood = value === "comida";
         const isTrail = value === "senderos";
         const isAccom = value === "alojamiento";
+        const isServices = value === "servicios";
         const usesServiceChecks = isAccom || value === "actividades" || isTrail;
 
         $("#trailField").hidden = !isTrail;
         $("#servicesField").hidden = usesServiceChecks || isFood;
-        $("#extraServicesField").hidden = usesServiceChecks || isFood;
+        $("#extraServicesField").hidden = usesServiceChecks || isFood || isServices;
         $("#serviceBuilderField").hidden = !usesServiceChecks;
         $("#fulfillmentField").hidden = !isFood;
         $("#ownerEmailField").hidden = !isAdmin();
 
         $("#perPersonField").hidden = isFood || isAccom;
         $("#picnicField").hidden = isFood || isTrail || isAccom;
-        $("#vehicleField").hidden = isFood || isTrail || isAccom;
+        $("#vehicleField").hidden = isFood || isTrail || isAccom || isServices;
+        $("#picnicField").hidden = isFood || isTrail || isAccom || isServices;
 
-        $("#servicesLabel").textContent = isFood ? "Servicios del local (separados por coma)" : "Servicios incluidos (separados por coma)";
+        $("#servicesLabel").textContent = isFood ? "Servicios del local (separados por coma)" : isServices ? "Área de atención y trabajos que realiza" : "Servicios incluidos (separados por coma)";
         $("#services").placeholder = isFood
           ? "Consumo en local, Delivery, Para llevar, Terraza"
+          : isServices
+            ? "Atención en ruta, domicilio, urgencias, instalación…"
           : isTrail
             ? "Fácil, Circuito, Mirador, Señalizado"
             : "Kayak, Guía, Estacionamiento, Acceso lago/río";
 
-        $("#rateNoteLabel").textContent = isFood ? "Horarios y notas de precios" : "Detalle de tarifas";
+        $("#rateNoteLabel").textContent = isFood ? "Horarios y notas de precios" : isServices ? "Horario, cobertura, urgencias y condiciones" : "Detalle de tarifas";
         $("#rateNote").placeholder = isFood ? "Horarios de atención, despacho, medios de pago…" : "Temporada, condiciones, reserva…";
+        $("#perPersonField").querySelector("label").textContent = isServices ? "Precio referencial de visita o trabajo (CLP)" : "Precio por persona / entrada (CLP)";
 
         $("#menuField").hidden = !isFood;
         $("#menuFieldLabel").textContent = "Carta o menú del local";
@@ -1930,19 +1995,21 @@
         e.innerHTML = '<input class="prod-cat" placeholder="Categoría (ej. Platos)" value="' + esc(item?.category || "") + '">'
           + '<input class="prod-name" placeholder="Nombre del plato u opción" value="' + esc(item?.name || "") + '">'
           + '<input class="prod-price" type="number" min="0" placeholder="Precio CLP" value="' + (item?.price ?? "") + '">'
-          + '<button type="button" class="btn" aria-label="Eliminar fila">×</button>';
+          + '<button type="button" class="btn" aria-label="Eliminar fila">×</button>'
+          + '<input class="prod-desc" placeholder="Descripción opcional: ingredientes, tamaño o preparación" value="' + esc(item?.description || "") + '">';
         e.querySelector("button").onclick = () => e.remove();
         $("#products").append(e);
       }
 
       function csvQuote(value) { return '"' + String(value ?? "").replace(/"/g, '""') + '"'; }
       function downloadMenuCsv(items = []) {
-        const rows = [["producto", "precio"], ...items.map(x => [x.name, x.price ?? ""])];
+        const rows = [["categoria", "producto", "precio", "descripcion"], ...items.map(x => [x.category || "", x.name, x.price ?? "", x.description || ""])];
         const csv = "\uFEFF" + rows.map(row => row.map(csvQuote).join(",")).join("\r\n");
         const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
         const a = document.createElement("a"); a.href = url; a.download = "plantilla-carta-turistea.csv"; a.click(); URL.revokeObjectURL(url);
       }
       function parseMenuCsv(text) {
+        text = String(text || "").replace(/^\uFEFF/, "");
         const rows = []; let row = [], value = "", quoted = false;
         for (let i = 0; i < text.length; i++) {
           const c = text[i];
@@ -1953,7 +2020,27 @@
           else value += c;
         }
         row.push(value); if (row.some(x => x.trim())) rows.push(row);
-        return rows.slice(1).map(r => ({ category: "", name: (r[0] || "").trim(), price: (r[1] || "").trim() === "" ? null : Number(String(r[1]).replace(/\./g, "").replace(/[^\d-]/g, "")) })).filter(x => x.name);
+        const first = rows[0].map(x => x.trim().toLocaleLowerCase("es"));
+        const hasHeader = first.some(x => /producto|categor[ií]a|precio|descripcion/.test(x));
+        const header = hasHeader ? first : [];
+        const indexes = {
+          category: header.findIndex(x => /categor[ií]a/.test(x)),
+          name: header.findIndex(x => /producto|nombre|plato/.test(x)),
+          price: header.findIndex(x => /precio|valor/.test(x)),
+          description: header.findIndex(x => /descripci[oó]n|detalle/.test(x))
+        };
+        if (hasHeader && indexes.name < 0) indexes.name = header.length > 2 ? 1 : 0;
+        return rows.slice(hasHeader ? 1 : 0).map(r => {
+          const nameAt = indexes.name >= 0 ? indexes.name : 0;
+          const priceAt = indexes.price >= 0 ? indexes.price : (hasHeader ? (header[0] === "producto" ? 1 : 2) : 1);
+          const priceRaw = (r[priceAt] || "").trim();
+          return {
+            category: indexes.category >= 0 ? (r[indexes.category] || "").trim() : "",
+            name: (r[nameAt] || "").trim(),
+            price: priceRaw === "" ? null : Number(String(priceRaw).replace(/\./g, "").replace(/[^\d-]/g, "")),
+            description: indexes.description >= 0 ? (r[indexes.description] || "").trim() : ""
+          };
+        }).filter(x => x.name);
       }
 
       function formOpen(p = null) {
@@ -1969,6 +2056,10 @@
         $("#subcategory").value = p ? subcat(p) : (options[secVal]?.[0] || "Otro");
         $("#access").value = p?.access || (secVal === "comida" ? "por confirmar" : "por confirmar");
         $("#contact").value = p?.contact || "";
+        $("#address").value = p?.address || "";
+        $("#officialUrl").value = p?.officialUrl || "";
+        $("#instagramUrl").value = p?.instagram || "";
+        $("#facebookUrl").value = p?.facebook || "";
         $("#ownerEmail").value = isAdmin() ? (p?.ownerEmail || "") : "";
         $("#image").value = p?.image || "";
         $("#lat").value = hasCoords(p || {}) ? p.lat : "";
@@ -2079,7 +2170,7 @@
         }
         const sec = $("#section").value, sub = $("#subcategory").value;
         const access = $("#access").value;
-        const category = sec === "alojamiento" ? "camping" : sec === "comida" ? "comida" : sec === "senderos" ? "senderos" : access === "gratuito" ? "gratuito" : "actividad";
+        const category = sec === "alojamiento" ? "camping" : sec === "comida" ? "comida" : sec === "senderos" ? "senderos" : sec === "servicios" ? "servicios" : access === "gratuito" ? "gratuito" : "actividad";
 
         let services = [];
         let extraServices = [];
@@ -2145,12 +2236,14 @@
         const productData = sec === "comida" ? $$("#products .product-row").map(row => ({
           category: row.querySelector(".prod-cat").value.trim() || undefined,
           name: row.querySelector(".prod-name").value.trim(),
-          price: row.querySelector(".prod-price").value === "" ? null : Number(row.querySelector(".prod-price").value)
+          price: row.querySelector(".prod-price").value === "" ? null : Number(row.querySelector(".prod-price").value),
+          description: row.querySelector(".prod-desc").value.trim()
         })).filter(x => x.name) : [];
 
         const mapUrl = $("#mapUrl").value.trim();
         const mapSource = mapUrl ? { name: "Google Maps · enlace agregado", url: mapUrl } : null;
         const old = places.find(x => x.id === editId);
+        const imageValue = $("#image").value.trim() || null;
 
         const item = {
           ...(old || {}),
@@ -2162,20 +2255,27 @@
           access,
           lat,
           lng,
-          locationStatus: lat === null ? "pending" : "verified_google_maps",
+          locationStatus: lat === null ? "pending" : mapUrl ? "verified_google_maps" : "verified_map_click",
           perPerson,
           picnic,
           vehicle,
           ...(ratesObj ? { rates: ratesObj } : {}),
-          ...(sec === "alojamiento" || sec === "actividades" || sec === "senderos" ? { serviceItems } : {}),
+          serviceItems: sec === "alojamiento" || sec === "actividades" || sec === "senderos" ? serviceItems : [],
           rateNote: $("#rateNote").value.trim(),
           services,
           extraServices,
           products: productData,
           contact: $("#contact").value.trim(),
+          address: $("#address").value.trim(),
+          officialUrl: $("#officialUrl").value.trim() || null,
+          instagram: $("#instagramUrl").value.trim() || null,
+          facebook: $("#facebookUrl").value.trim() || null,
           ownerEmail: isAdmin() && $("#ownerEmail").value.trim() ? $("#ownerEmail").value.trim() : (old?.ownerEmail || null),
           fulfillment: sec === "comida" ? $$("#fulfillmentChecks input:checked").map(x => x.value) : [],
-          image: $("#image").value.trim() || null,
+          image: imageValue,
+          imageSource: imageValue && imageValue === old?.image ? old?.imageSource || null : null,
+          imageCredit: imageValue && imageValue === old?.image ? old?.imageCredit || null : null,
+          imageKind: imageValue && imageValue === old?.image ? old?.imageKind || null : null,
           description: $("#description").value.trim(),
           mapUrl: mapUrl || null,
           routeGeometry: sec === "senderos" && draftRoute.length > 1 ? draftRoute : old?.routeGeometry || [],
@@ -2217,11 +2317,36 @@
         $("#routeHint").textContent = draftRoute.length + " puntos marcados. Pulsa «Terminar y guardar ruta» cuando finalices.";
       }
 
-      map.on("click", addDraftPoint);
+      map.on("click", e => {
+        if (!placingPin) { addDraftPoint(e); return; }
+        placingPin = false;
+        map.getContainer().style.cursor = "";
+        $("#placeOnMap").textContent = "＋ Agregar con pin";
+        routeLayer.clearLayers();
+        L.circleMarker(e.latlng, { radius: 9, color: "#fff", weight: 3, fillColor: "#e64d5b", fillOpacity: 1 }).addTo(routeLayer);
+        formOpen();
+        $("#lat").value = e.latlng.lat.toFixed(6);
+        $("#lng").value = e.latlng.lng.toFixed(6);
+        $("#coordsNote").textContent = "Pin marcado en el mapa: " + e.latlng.lat.toFixed(6) + ", " + e.latlng.lng.toFixed(6);
+        msg("Punto marcado. Completa la ficha y guárdala.");
+      });
+
+      $("#placeOnMap").onclick = () => {
+        if (!isAdmin()) return;
+        placingPin = !placingPin;
+        drawing = false;
+        map.getContainer().style.cursor = placingPin ? "crosshair" : "";
+        $("#placeOnMap").textContent = placingPin ? "Haz clic en el mapa…" : "＋ Agregar con pin";
+        $("#drawTrail").textContent = "＋ Marcar sendero";
+        msg(placingPin ? "Haz clic donde está el lugar para crear su ficha." : "Creación en el mapa cancelada.");
+      };
 
       $("#drawTrail").onclick = () => {
         if (!isAdmin()) { msg("Activa el modo administración con ?admin=1 para marcar senderos."); return; }
         if (!drawing) {
+          placingPin = false;
+          map.getContainer().style.cursor = "";
+          $("#placeOnMap").textContent = "＋ Agregar con pin";
           drawing = true;
           draftRoute = [];
           routeLayer.clearLayers();
@@ -2250,57 +2375,96 @@
         $("#ownerCodeField").hidden = true;
         $$(".owner-edit-field").forEach(el => el.hidden = true);
         $("#ownerMenuField").hidden = true;
+        $("#ownerForm").dataset.manual = "0";
+        $("#manualOwnerReview").hidden = false;
         $("#ownerModal").classList.add("open");
         $("#sendOwnerCode").onclick = async () => {
           try {
             const r = await fetch("/api/owner/request-code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ placeId: place.id, email: $("#ownerEmailInput").value.trim() }) });
             const b = await r.json(); if (!r.ok) throw Error(b.error || "No se pudo enviar el código.");
             $("#ownerCodeField").hidden = false; msg(b.message || "Si coincide, recibirás un código por correo.");
-            $("#ownerForm").dataset.food = food ? "1" : "0";
+            $("#ownerForm").dataset.food = food ? "1" : "0"; $("#ownerForm").dataset.manual = "0";
             $("#ownerDescription").value = place.description || ""; $("#ownerContact").value = place.contact || ""; $("#ownerImage").value = place.image || "";
+            $("#ownerAddress").value = place.address || ""; $("#ownerWebsite").value = place.officialUrl || ""; $("#ownerInstagram").value = place.instagram || ""; $("#ownerFacebook").value = place.facebook || "";
             $("#ownerRateNote").value = place.rateNote || ""; $("#ownerPerPerson").value = place.perPerson ?? ""; $("#ownerPicnic").value = place.picnic ?? ""; $("#ownerVehicle").value = place.vehicle ?? "";
-            $("#ownerMenuCsv").value = (place.products || []).map(p => [p.name, p.price ?? ""].join(",")).join("\n");
+            $("#ownerMenuCsv").value = (place.products || []).map(p => [p.category || "", p.name, p.price ?? "", p.description || ""].join(",")).join("\n");
             $$(".owner-edit-field").forEach(el => el.hidden = false); $("#ownerMenuField").hidden = !food;
           } catch (e) { msg(e.message); }
         };
       }
+      $("#manualOwnerReview").onclick = () => {
+        const place = places.find(x => x.id === $("#ownerPlaceId").value);
+        if (!place) return;
+        const food = getSection(place) === "comida";
+        $("#ownerForm").dataset.food = food ? "1" : "0"; $("#ownerForm").dataset.manual = "1";
+        $("#ownerCodeField").hidden = true;
+        $("#ownerDescription").value = place.description || ""; $("#ownerContact").value = place.contact || ""; $("#ownerImage").value = place.image || "";
+        $("#ownerAddress").value = place.address || ""; $("#ownerWebsite").value = place.officialUrl || ""; $("#ownerInstagram").value = place.instagram || ""; $("#ownerFacebook").value = place.facebook || "";
+        $("#ownerRateNote").value = place.rateNote || ""; $("#ownerPerPerson").value = place.perPerson ?? ""; $("#ownerPicnic").value = place.picnic ?? ""; $("#ownerVehicle").value = place.vehicle ?? "";
+        $("#ownerMenuCsv").value = (place.products || []).map(p => [p.category || "", p.name, p.price ?? "", p.description || ""].join(",")).join("\n");
+        $$(".owner-edit-field").forEach(el => el.hidden = false); $("#ownerMenuField").hidden = !food; $("#manualOwnerReview").hidden = true;
+        $("#ownerForm").querySelector("button[type=submit]").textContent = "Enviar a revisión manual";
+      };
       $("#closeOwner").onclick = $("#cancelOwner").onclick = () => $("#ownerModal").classList.remove("open");
       $("#ownerForm").onsubmit = async e => {
         e.preventDefault();
         const food = e.currentTarget.dataset.food === "1";
         try {
-          const patch = { description: $("#ownerDescription").value, contact: $("#ownerContact").value, image: $("#ownerImage").value || null, rateNote: $("#ownerRateNote").value,
+          const patch = { description: $("#ownerDescription").value, contact: $("#ownerContact").value, address: $("#ownerAddress").value, image: $("#ownerImage").value || null, officialUrl: $("#ownerWebsite").value, instagram: $("#ownerInstagram").value, facebook: $("#ownerFacebook").value, rateNote: $("#ownerRateNote").value,
             perPerson: $("#ownerPerPerson").value === "" ? null : Number($("#ownerPerPerson").value), picnic: $("#ownerPicnic").value === "" ? null : Number($("#ownerPicnic").value), vehicle: $("#ownerVehicle").value === "" ? null : Number($("#ownerVehicle").value) };
           if (food) patch.products = parseMenuCsv($("#ownerMenuCsv").value);
-          const r = await fetch("/api/owner/submit-edits", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ placeId: $("#ownerPlaceId").value, email: $("#ownerEmailInput").value.trim(), code: $("#ownerCode").value.trim(), patch }) });
+          const manual = e.currentTarget.dataset.manual === "1";
+          const r = await fetch("/api/owner/submit-edits", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ placeId: $("#ownerPlaceId").value, email: $("#ownerEmailInput").value.trim(), code: $("#ownerCode").value.trim(), manual, patch }) });
           const b = await r.json(); if (!r.ok) throw Error(b.error || "No se pudo enviar la propuesta.");
           $("#ownerModal").classList.remove("open"); msg(b.message || "Cambios enviados para aprobación del administrador.");
         } catch (err) { msg(err.message); }
       };
-      async function showOwnerRequests() {
-        const pass = sessionStorage.getItem("turistea_admin_pass") || prompt("Contraseña de administración (ADMIN_PASS)"); if (!pass) return;
-        sessionStorage.setItem("turistea_admin_pass", pass);
+      async function showOwnerRequests(openOnlyWhenPending = false) {
+        if (!isAdmin()) { msg("Primero entra al modo administración."); return; }
+        const pass = sessionStorage.getItem("turistea_admin_pass"); if (!pass) return;
         const r = await fetch("/api/admin/owner-requests", { headers: { Authorization: "Bearer " + pass } });
         const b = await r.json(); if (!r.ok) { sessionStorage.removeItem("turistea_admin_pass"); msg(b.error || "No se pudieron cargar las solicitudes."); return; }
+        const pending = b.requests || [];
+        knownRequestCount = pending.length;
+        $("#requestCount").textContent = pending.length > 99 ? "99+" : pending.length;
+        $("#requestCount").hidden = pending.length === 0;
+        $("#ownerRequests").setAttribute("aria-label", pending.length ? pending.length + " solicitudes pendientes" : "Ver solicitudes pendientes");
+        if (openOnlyWhenPending && !pending.length) return;
         const list = $("#requestsList"); list.innerHTML = "";
-        if (!b.requests?.length) list.innerHTML = '<p class="hint">No hay solicitudes pendientes.</p>';
-        for (const req of b.requests || []) {
+        if (!pending.length) list.innerHTML = '<p class="hint">No hay solicitudes pendientes.</p>';
+        for (const req of pending) {
           const card = document.createElement("article"); card.className = "field wide";
-          card.innerHTML = '<strong>' + esc(req.placeName) + '</strong><p>' + esc(req.email) + ' · ' + new Date(req.requestedAt).toLocaleString("es-CL") + '</p><pre></pre><div class="inline-pair"><button class="btn" data-decision="reject">Rechazar</button><button class="btn primary" data-decision="approve">Aprobar</button></div>';
+          card.innerHTML = '<strong>' + esc(req.placeName) + '</strong><p>' + esc(req.email) + ' · ' + (req.verification === "manual" ? 'revisión manual · ' : 'correo verificado · ') + new Date(req.requestedAt).toLocaleString("es-CL") + '</p><pre></pre><div class="inline-pair"><button class="btn" data-decision="reject">Rechazar</button><button class="btn primary" data-decision="approve">Aprobar</button></div>';
           card.querySelector("pre").textContent = JSON.stringify(req.patch, null, 2);
           card.querySelectorAll("button").forEach(btn => btn.onclick = async () => {
             const result = await fetch("/api/admin/owner-requests", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + pass }, body: JSON.stringify({ requestId: req.id, decision: btn.dataset.decision }) });
             const answer = await result.json(); if (!result.ok) { msg(answer.error || "No se pudo revisar."); return; }
-            card.remove(); msg(btn.dataset.decision === "approve" ? "Cambios aprobados." : "Solicitud rechazada.");
+            card.remove();
+            const left = Math.max(0, Number($("#requestCount").textContent === "99+" ? 100 : $("#requestCount").textContent) - 1);
+            $("#requestCount").textContent = left > 99 ? "99+" : left; $("#requestCount").hidden = left === 0;
+            msg(btn.dataset.decision === "approve" ? "Cambios aprobados." : "Solicitud rechazada.");
           }); list.append(card);
         }
+        if (b.hasMore) list.insertAdjacentHTML("beforeend", '<p class="hint">Hay más solicitudes. Se muestra el primer bloque de 100.</p>');
         $("#requestsModal").classList.add("open");
       }
-      $("#ownerRequests").onclick = showOwnerRequests;
+      $("#ownerRequests").onclick = () => showOwnerRequests(false);
       $("#closeRequests").onclick = () => $("#requestsModal").classList.remove("open");
+      window.setInterval(async () => {
+        if (!isAdmin()) return;
+        const pass = sessionStorage.getItem("turistea_admin_pass"); if (!pass) return;
+        try {
+          const r = await fetch("/api/admin/owner-requests", { headers: { Authorization: "Bearer " + pass } });
+          if (!r.ok) return;
+          const b = await r.json(), count = (b.requests || []).length;
+          if (count > knownRequestCount) { msg("Llegó una nueva solicitud de edición."); await showOwnerRequests(true); }
+          else { $("#requestCount").textContent = count > 99 ? "99+" : count; $("#requestCount").hidden = count === 0; knownRequestCount = count; }
+        } catch { /* vuelve a intentar en el próximo intervalo */ }
+      }, 60000);
 
       // Controls & events
       $("#newPlace").onclick = () => formOpen();
+      $("#adminLogin").onclick = () => { const url = new URL(location.href); url.searchParams.set("admin", "1"); location.assign(url.href); };
       $("#closeForm").onclick = $("#cancelForm").onclick = formClose;
       $("#modal").onclick = e => { if (e.target === $("#modal")) formClose(); };
       $("#drawerBackdrop").onclick = closeDrawer;
@@ -2383,16 +2547,37 @@
       async function load() {
         try {
           let loaded = null;
-          try {
-            const adminPass = isAdmin() ? (sessionStorage.getItem("turistea_admin_pass") || prompt("Contraseña de administración (ADMIN_PASS)")) : "";
-            if (isAdmin() && adminPass) sessionStorage.setItem("turistea_admin_pass", adminPass);
-            const r = await fetch("/api/lugares", { headers: adminPass ? { Authorization: "Bearer " + adminPass } : {} });
-            if (r.ok) {
-              const isDemo = r.headers.get("X-Turistea-Demo") === "1";
-              loaded = isDemo ? null : await r.json();
-              if (isAdmin() && adminPass && loaded?.some(p => p.ownerEmailExists && !p.ownerEmail)) { sessionStorage.removeItem("turistea_admin_pass"); throw Error("La contraseña no habilitó el modo administrador."); }
+          if (adminRequested) {
+            const adminPass = sessionStorage.getItem("turistea_admin_pass") || prompt("Contraseña de administración");
+            if (adminPass) {
+              try {
+                const r = await fetch("/api/lugares", { headers: { Authorization: "Bearer " + adminPass } });
+                if (!r.ok) {
+                  sessionStorage.removeItem("turistea_admin_pass");
+                  const body = await r.json().catch(() => ({}));
+                  msg(body.error || "No se pudo entrar al modo administrador. Revisa ADMIN_PASS y la conexión de datos.");
+                } else {
+                  const data = await r.json();
+                  const invalid = data.some(p => p.ownerEmailExists && !p.ownerEmail);
+                  if (invalid) { sessionStorage.removeItem("turistea_admin_pass"); msg("Clave incorrecta. El modo administrador sigue cerrado."); }
+                  else {
+                    adminEnabled = true;
+                    sessionStorage.setItem("turistea_admin_pass", adminPass);
+                    const controls = ["adminPill", "adminState", "ownerRequests", "newPlace", "placeOnMap", "drawTrail"];
+                    controls.forEach(id => { const el = $("#" + id); if (el) { if (id === "adminPill") el.classList.add("show"); else if (id === "adminState") el.classList.add("show"); else el.hidden = false; } });
+                    $("#adminLogin").hidden = true;
+                    loaded = r.headers.get("X-Turistea-Demo") === "1" ? null : data;
+                  }
+                }
+              } catch { sessionStorage.removeItem("turistea_admin_pass"); msg("No se pudo conectar para validar el acceso de administración."); }
             }
-          } catch { /* fallback to static JSON */ }
+          }
+          if (!loaded) {
+            try {
+              const r = await fetch("/api/lugares");
+              if (r.ok && r.headers.get("X-Turistea-Demo") !== "1") loaded = await r.json();
+            } catch { /* carga el catálogo estático como respaldo */ }
+          }
 
           if (!loaded) {
             const d = await fetch("/data/lugares.json");
@@ -2409,17 +2594,12 @@
           if (located.length) {
             map.fitBounds(L.latLngBounds(located.map(p => [+p.lat, +p.lng])).pad(.15), { padding: [20, 20], maxZoom: 12 });
           }
+          if (adminEnabled) await showOwnerRequests(true);
         } catch (e) {
           msg("No se pudieron cargar los lugares.");
           places = [];
           render();
         }
-      }
-
-      if (isAdmin()) {
-        $("#adminPill").classList.add("show");
-        $("#drawTrail").hidden = false;
-        $("#ownerRequests").hidden = false;
       }
 
       renderModes();
