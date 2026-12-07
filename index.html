@@ -1344,6 +1344,46 @@
       let adminCredential = sessionStorage.getItem("turistea_admin_pass") || "";
       function rememberAdminCredential(value) { adminCredential = value; sessionStorage.setItem("turistea_admin_pass", value); }
       function clearAdminCredential() { adminCredential = ""; sessionStorage.removeItem("turistea_admin_pass"); }
+      let googleIdentityScript = null;
+      async function requestGoogleAdminLogin() {
+        let clientId = "";
+        try {
+          const config = await fetch("/api/admin/config", { cache: "no-store" }).then(r => r.json());
+          clientId = config.enabled ? config.clientId || "" : "";
+        } catch {}
+        if (!clientId) return null;
+        if (!window.google?.accounts?.id) {
+          googleIdentityScript ||= new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "https://accounts.google.com/gsi/client";
+            script.async = true;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          });
+          try { await googleIdentityScript; } catch { msg("No se pudo cargar el inicio de sesión de Google."); return null; }
+        }
+        return new Promise(resolve => {
+          const overlay = document.createElement("div");
+          overlay.style.cssText = "position:fixed;inset:0;z-index:10000;background:#0007;display:grid;place-items:center;padding:20px";
+          const panel = document.createElement("div");
+          panel.style.cssText = "background:white;border-radius:22px;padding:28px;width:min(390px,100%);box-shadow:0 20px 70px #0003;text-align:center;color:#222";
+          panel.innerHTML = '<button type="button" aria-label="Cerrar" style="float:right;border:0;background:#f4f2ef;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer">×</button><h2 style="margin:20px 0 8px;font-size:22px">Administración Turistea</h2><p style="margin:0 0 22px;color:#666">Continúa con la cuenta Google autorizada.</p><div style="display:flex;justify-content:center" data-google-button></div>';
+          overlay.appendChild(panel);
+          document.body.appendChild(overlay);
+          let finished = false;
+          const finish = credential => {
+            if (finished) return;
+            finished = true;
+            overlay.remove();
+            resolve(credential || null);
+          };
+          panel.querySelector("button").addEventListener("click", () => finish(null));
+          overlay.addEventListener("click", event => { if (event.target === overlay) finish(null); });
+          google.accounts.id.initialize({ client_id: clientId, callback: response => finish(response.credential) });
+          google.accounts.id.renderButton(panel.querySelector("[data-google-button]"), { type: "standard", theme: "outline", size: "large", text: "signin_with", shape: "pill", width: 280 });
+        });
+      }
       let knownRequestCount = 0;
       const adminRequested = new URLSearchParams(location.search).get("admin") === "1";
       const markersById = new Map();
@@ -2749,7 +2789,7 @@
         try {
           let loaded = null;
           if (adminRequested) {
-            const adminPass = adminCredential || prompt("Contraseña de administración");
+            const adminPass = adminCredential || await requestGoogleAdminLogin() || prompt("Contraseña de administración (si el acceso Google aún no está configurado)");
             if (adminPass) {
               rememberAdminCredential(adminPass);
               try {
