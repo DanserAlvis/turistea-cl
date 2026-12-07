@@ -23,11 +23,13 @@ export async function onRequestPost({request,env}){
  }
  const clean={};
  if(typeof patch.description==="string")clean.description=patch.description.trim().slice(0,2000);
- if(typeof patch.contact==="string")clean.contact=patch.contact.trim().slice(0,120);
+ if(typeof patch.contact==="string")clean.contact=patch.contact.trim().slice(0,250);
  if(typeof patch.address==="string")clean.address=patch.address.trim().slice(0,250);
  if(patch.image===null||typeof patch.image==="string"){const image=patch.image===null?"":patch.image.trim();if(image){try{if(new URL(image).protocol!=="https:")throw Error()}catch{return reply({error:"La imagen debe usar un enlace HTTPS válido."},400)}}clean.image=image||null;clean.imageSource=null;clean.imageCredit=null;clean.imageKind=null}
  for(const key of ["officialUrl","instagram","facebook"]){if(typeof patch[key]==="string"){const value=patch[key].trim().slice(0,500);if(value){try{if(new URL(value).protocol!=="https:")throw Error()}catch{return reply({error:"Los enlaces oficiales deben usar HTTPS."},400)}}clean[key]=value||null}}
  if(Array.isArray(patch.services))clean.services=[...new Set(patch.services.map(x=>String(x).trim().slice(0,80)).filter(Boolean))].slice(0,50);
+ if(Array.isArray(patch.openingDays))clean.openingDays=[...new Set(patch.openingDays.map(x=>String(x).trim().slice(0,30)).filter(Boolean))].slice(0,7);
+ if(typeof patch.openingHours==="string")clean.openingHours=patch.openingHours.trim().slice(0,200);
  if(typeof patch.rateNote==="string")clean.rateNote=patch.rateNote.trim().slice(0,500);
  for(const key of ["perPerson","picnic","vehicle"]){if(Object.prototype.hasOwnProperty.call(patch,key)){const v=patch[key];if(v!==null&&(!Number.isFinite(Number(v))||Number(v)<0))return reply({error:"Una tarifa no es válida."},400);clean[key]=v===null?null:Number(v)}}
  if(Array.isArray(patch.fulfillment)){const allowed=["Servicio en local","Retiro en local","Envío a domicilio"];clean.fulfillment=[...new Set(patch.fulfillment.filter(x=>allowed.includes(x)))];}

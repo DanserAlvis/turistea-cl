@@ -23,7 +23,7 @@ export async function onRequestPost({request,env}){
   let places;try{places=await currentPlaces(env)}catch{return reply({error:"No se pudo cargar el catálogo."},500)}
   const index=places.findIndex(p=>p.id===record.placeId);if(index<0)return reply({error:"La ficha ya no existe."},404);
   const place={...places[index]},patch=record.patch||{};
-  for(const keyName of ["description","contact","address","image","imageSource","imageCredit","imageKind","officialUrl","instagram","facebook","rateNote","perPerson","picnic","vehicle","fulfillment"])if(Object.prototype.hasOwnProperty.call(patch,keyName))place[keyName]=patch[keyName];
+  for(const keyName of ["description","contact","address","image","imageSource","imageCredit","imageKind","officialUrl","instagram","facebook","rateNote","perPerson","picnic","vehicle","fulfillment","openingDays","openingHours"])if(Object.prototype.hasOwnProperty.call(patch,keyName))place[keyName]=patch[keyName];
   if(Array.isArray(patch.services)){place.services=patch.services;place.extraServices=[];place.serviceDetails=(place.serviceDetails||[]).filter(s=>patch.services.includes(s.name))}
   if(food(place)&&Array.isArray(patch.products))place.products=patch.products;
   places[index]=place;

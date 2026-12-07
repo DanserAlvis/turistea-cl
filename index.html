@@ -1035,7 +1035,7 @@
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer" aria-live="polite"></aside>
-  <div class="modal" id="ownerModal"><section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="ownerTitle"><div class="modal-head"><h2 id="ownerTitle">Solicitar edición de ficha</h2><button id="closeOwner" type="button" aria-label="Cerrar">×</button></div><form id="ownerForm"><div class="formgrid"><div class="field wide"><label id="ownerPlaceName"></label><input id="ownerPlaceId" type="hidden"></div><div class="field wide"><label for="ownerEmailInput">Correo de contacto</label><div class="inline-pair"><input id="ownerEmailInput" type="email" required placeholder="tu correo"><button class="btn" id="sendOwnerCode" type="button">Verificar por correo</button></div><p class="hint">Si el correo figura en la ficha, enviaremos un código. También puedes enviar la propuesta a revisión manual.</p></div><div class="field wide" id="ownerCodeField" hidden><label for="ownerCode">Código de verificación</label><input id="ownerCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 dígitos"></div><div class="field wide owner-edit-field" hidden><label for="ownerDescription">Descripción propuesta</label><textarea id="ownerDescription" maxlength="2000"></textarea></div><div class="field owner-edit-field" hidden><label for="ownerContact">Contacto</label><input id="ownerContact"></div><div class="field wide owner-edit-field" hidden><label for="ownerAddress">Dirección o referencia</label><input id="ownerAddress"></div><div class="field owner-edit-field" hidden><label for="ownerImage">Foto · URL</label><input id="ownerImage" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerWebsite">Web oficial</label><input id="ownerWebsite" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerInstagram">Instagram</label><input id="ownerInstagram" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerFacebook">Facebook</label><input id="ownerFacebook" type="url"></div><div class="field wide owner-edit-field" hidden><label for="ownerRateNote">Tarifas y horarios</label><input id="ownerRateNote"></div><div class="field owner-edit-field" hidden><label for="ownerPerPerson">Por persona</label><input id="ownerPerPerson" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerPicnic">Picnic / entrada</label><input id="ownerPicnic" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerVehicle">Vehículo</label><input id="ownerVehicle" type="number" min="0"></div><div class="field wide owner-edit-field" id="ownerMenuField" hidden><label for="ownerMenuCsv">Carta propuesta CSV: categoría,producto,precio,descripción</label><textarea id="ownerMenuCsv" placeholder="Categoría,Producto,Precio,Descripción&#10;Sushi,Roll salmón,6500,Palta y queso crema"></textarea></div></div><footer class="formfoot"><button type="button" class="btn" id="cancelOwner">Cancelar</button><button type="button" class="btn" id="manualOwnerReview">Enviar a revisión manual</button><button class="btn primary owner-edit-field" hidden>Enviar propuesta</button></footer></form></section></div>
+  <div class="modal" id="ownerModal"><section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="ownerTitle"><div class="modal-head"><h2 id="ownerTitle">Solicitar edición de ficha</h2><button id="closeOwner" type="button" aria-label="Cerrar">×</button></div><form id="ownerForm"><div class="formgrid"><div class="field wide"><label id="ownerPlaceName"></label><input id="ownerPlaceId" type="hidden"></div><div class="field wide"><label for="ownerEmailInput">Correo de contacto</label><div class="inline-pair"><input id="ownerEmailInput" type="email" required placeholder="tu correo"><button class="btn" id="sendOwnerCode" type="button">Verificar por correo</button></div><p class="hint">Si el correo figura en la ficha, enviaremos un código. También puedes enviar la propuesta a revisión manual.</p></div><div class="field wide" id="ownerCodeField" hidden><label for="ownerCode">Código de verificación</label><input id="ownerCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 dígitos"></div><div class="field wide owner-edit-field" hidden><label for="ownerDescription">Descripción propuesta</label><textarea id="ownerDescription" maxlength="2000"></textarea></div><div class="field owner-edit-field" hidden><label for="ownerContact">Teléfonos de contacto</label><textarea id="ownerContact" placeholder="+56 9…, +56 41…"></textarea></div><div class="field wide owner-edit-field" id="ownerServicesField" hidden><label for="ownerServices">Servicios que presta (separados por coma)</label><textarea id="ownerServices"></textarea></div><div class="field owner-edit-field" id="ownerDaysField" hidden><label for="ownerOpeningDays">Días de atención</label><input id="ownerOpeningDays" placeholder="Lunes a viernes, sábado"></div><div class="field owner-edit-field" id="ownerHoursField" hidden><label for="ownerOpeningHours">Horario</label><input id="ownerOpeningHours" placeholder="09:00–18:00; urgencias 24 horas"></div><div class="field wide owner-edit-field" hidden><label for="ownerAddress">Dirección o referencia</label><input id="ownerAddress"></div><div class="field owner-edit-field" hidden><label for="ownerImage">Foto · URL</label><input id="ownerImage" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerWebsite">Web oficial</label><input id="ownerWebsite" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerInstagram">Instagram</label><input id="ownerInstagram" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerFacebook">Facebook</label><input id="ownerFacebook" type="url"></div><div class="field wide owner-edit-field" hidden><label for="ownerRateNote">Tarifas y notas</label><input id="ownerRateNote"></div><div class="field owner-edit-field" hidden><label for="ownerPerPerson">Por persona</label><input id="ownerPerPerson" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerPicnic">Picnic / entrada</label><input id="ownerPicnic" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerVehicle">Vehículo</label><input id="ownerVehicle" type="number" min="0"></div><div class="field wide owner-edit-field" id="ownerMenuField" hidden><label for="ownerMenuCsv">Carta propuesta CSV: categoría,producto,precio,descripción</label><textarea id="ownerMenuCsv" placeholder="Categoría,Producto,Precio,Descripción&#10;Sushi,Roll salmón,6500,Palta y queso crema"></textarea></div></div><footer class="formfoot"><button type="button" class="btn" id="cancelOwner">Cancelar</button><button type="button" class="btn" id="manualOwnerReview">Enviar a revisión manual</button><button class="btn primary owner-edit-field" hidden>Enviar propuesta</button></footer></form></section></div>
   <div class="modal" id="requestsModal"><section class="modal-box narrow" role="dialog" aria-modal="true" aria-labelledby="requestsTitle"><div class="modal-head"><h2 id="requestsTitle">Solicitudes pendientes</h2><button id="closeRequests" type="button" aria-label="Cerrar">×</button></div><div id="requestsList" class="formgrid"></div></section></div>
 
   <!-- Modal Filtros -->
@@ -1104,7 +1104,7 @@
               <option value="por confirmar">Por confirmar</option>
             </select>
           </div>
-          <div class="field"><label for="contact">WhatsApp / teléfono / contacto</label><input id="contact" placeholder="+56 9…"></div>
+          <div class="field"><label for="contact">Teléfonos de contacto</label><input id="contact" placeholder="+56 9…, +56 41…"></div>
           <div class="field wide"><label for="address">Dirección o referencia para llegar</label><input id="address" placeholder="Calle, sector, kilómetro o referencia local"></div>
           <div class="field"><label for="officialUrl">Sitio web oficial</label><input id="officialUrl" type="url" placeholder="https://…"></div>
           <div class="field"><label for="instagramUrl">Instagram</label><input id="instagramUrl" type="url" placeholder="https://instagram.com/…"></div>
@@ -1127,6 +1127,15 @@
           <div class="field wide" id="servicesField">
             <label for="services" id="servicesLabel">Servicios incluidos (separados por coma)</label>
             <input id="services" placeholder="Electricidad, Baños, Duchas frías, Acceso lago/río">
+          </div>
+          <div class="field wide" id="serviceScheduleFields" hidden>
+            <label>Días de atención</label>
+            <div class="fulfillment" id="serviceDaysChecks">
+              <label><input type="checkbox" value="Lunes"> Lunes</label><label><input type="checkbox" value="Martes"> Martes</label>
+              <label><input type="checkbox" value="Miércoles"> Miércoles</label><label><input type="checkbox" value="Jueves"> Jueves</label>
+              <label><input type="checkbox" value="Viernes"> Viernes</label><label><input type="checkbox" value="Sábado"> Sábado</label><label><input type="checkbox" value="Domingo"> Domingo</label>
+            </div>
+            <label for="openingHours" style="margin-top:10px">Horario</label><input id="openingHours" placeholder="Ej. 09:00–18:00 · emergencias 24 horas">
           </div>
           <div class="field wide" id="fulfillmentField" hidden>
             <label>Modalidad de atención</label>
@@ -1272,7 +1281,7 @@
         servicios: {
           title: "Servicios locales",
           sub: "Encuentra oficios y ayuda práctica de personas y negocios de la zona.",
-          chips: ["Mecánico", "Grúa", "Electricista", "Gasfíter", "Electrodomésticos", "Construcción", "Jardinería", "Transporte"]
+          chips: ["Mecánico", "Grúa", "Vulcanización", "Electricista", "Gasfíter", "Electrodomésticos", "Construcción", "Jardinería", "Transporte"]
         }
       };
 
@@ -1281,7 +1290,7 @@
         comida: ["Restaurante", "Cafetería", "Restobar", "Sushi", "Pizzería", "Cevichería", "Comida china", "Pollería", "Cocinería", "Carrito de comida"],
         actividades: ["Balneario / Playa", "Kayak", "Canopy", "Cabalgata", "Paseo en bote", "Pesca", "Tours", "Otro"],
         senderos: ["Trekking", "Sendero", "Caminata"],
-        servicios: ["Mecánico", "Grúa", "Electricista", "Gasfíter", "Reparación de electrodomésticos", "Gas", "Construcción", "Jardinería", "Transporte", "Otro oficio"]
+        servicios: ["Mecánico", "Grúa", "Vulcanización", "Electricista", "Gasfíter", "Reparación de electrodomésticos", "Gas", "Construcción", "Jardinería", "Transporte", "Otro oficio"]
       };
 
       const pinColors = {
@@ -1724,6 +1733,10 @@
         if (photo(p) && p.imageSource) html += '<p class="photo-attribution">Imagen: <a href="' + esc(p.imageSource) + '" target="_blank" rel="noopener noreferrer">' + esc(p.imageCredit || "ver fuente") + '</a></p>';
         if (p.address) html += '<p class="profile-address">⌖ ' + esc(p.address) + '</p>';
         if (p.description) html += "<p>" + esc(p.description) + "</p>";
+        if (p.openingHours || (p.openingDays && p.openingDays.length)) {
+          const days = Array.isArray(p.openingDays) ? p.openingDays : String(p.openingDays || "").split(/[,;]+/).map(x => x.trim()).filter(Boolean);
+          html += '<div class="section"><h3>Horario y días de atención</h3>' + (days.length ? '<p><strong>Días:</strong> ' + esc(days.join(", ")) + '</p>' : '') + (p.openingHours ? '<p><strong>Horario:</strong> ' + esc(p.openingHours) + '</p>' : '') + '</div>';
+        }
         const officialLinks = [
           [p.officialUrl, "Sitio oficial"],
           [p.instagram, "Instagram"],
@@ -1851,10 +1864,13 @@
         }
 
         if (p.contact) {
-          const cleanTel = String(p.contact).replace(/\D/g, "");
-          html += '<div class="section"><h3>Contacto</h3><div class="actions" style="margin:0">'
-            + '<a class="btn" href="https://wa.me/' + cleanTel + '" target="_blank" rel="noopener">WhatsApp · ' + esc(p.contact) + "</a>"
-            + '<a class="btn" href="tel:' + esc(p.contact.replace(/\s+/g, "")) + '">Llamar</a>'
+          const contacts = String(p.contact).split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+          html += '<div class="section"><h3>' + (contacts.length > 1 ? "Teléfonos de contacto" : "Contacto") + '</h3><div class="actions" style="margin:0">'
+            + contacts.map(phone => {
+              const cleanTel = phone.replace(/\D/g, "");
+              return (cleanTel.length >= 8 ? '<a class="btn" href="https://wa.me/' + cleanTel + '" target="_blank" rel="noopener">WhatsApp · ' + esc(phone) + '</a>' : '')
+                + '<a class="btn" href="tel:' + cleanTel + '">Llamar · ' + esc(phone) + '</a>';
+            }).join("")
             + "</div></div>";
         }
 
@@ -1960,6 +1976,7 @@
 
         $("#trailField").hidden = !isTrail;
         $("#servicesField").hidden = usesServiceChecks || isFood;
+        $("#serviceScheduleFields").hidden = !isServices;
         $("#extraServicesField").hidden = usesServiceChecks || isFood || isServices;
         $("#serviceBuilderField").hidden = !usesServiceChecks;
         $("#fulfillmentField").hidden = !isFood;
@@ -1970,7 +1987,7 @@
         $("#vehicleField").hidden = isFood || isTrail || isAccom || isServices;
         $("#picnicField").hidden = isFood || isTrail || isAccom || isServices;
 
-        $("#servicesLabel").textContent = isFood ? "Servicios del local (separados por coma)" : isServices ? "Área de atención y trabajos que realiza" : "Servicios incluidos (separados por coma)";
+        $("#servicesLabel").textContent = isFood ? "Modalidad de atención (separados por coma)" : isServices ? "Servicios que presta (separados por coma)" : "Servicios incluidos (separados por coma)";
         $("#services").placeholder = isFood
           ? "Consumo en local, Delivery, Para llevar, Terraza"
           : isServices
@@ -1981,6 +1998,7 @@
 
         $("#rateNoteLabel").textContent = isFood ? "Horarios y notas de precios" : isServices ? "Horario, cobertura, urgencias y condiciones" : "Detalle de tarifas";
         $("#rateNote").placeholder = isFood ? "Horarios de atención, despacho, medios de pago…" : "Temporada, condiciones, reserva…";
+        $("label[for=contact]").textContent = isServices ? "Teléfonos de contacto (separa varios con coma)" : "WhatsApp / teléfono / contacto";
         $("#perPersonField").querySelector("label").textContent = isServices ? "Precio referencial de visita o trabajo (CLP)" : "Precio por persona / entrada (CLP)";
 
         $("#menuField").hidden = !isFood;
@@ -2056,6 +2074,8 @@
         $("#subcategory").value = p ? subcat(p) : (options[secVal]?.[0] || "Otro");
         $("#access").value = p?.access || (secVal === "comida" ? "por confirmar" : "por confirmar");
         $("#contact").value = p?.contact || "";
+        $$("#serviceDaysChecks input").forEach(x => x.checked = (p?.openingDays || []).includes(x.value));
+        $("#openingHours").value = p?.openingHours || "";
         $("#address").value = p?.address || "";
         $("#officialUrl").value = p?.officialUrl || "";
         $("#instagramUrl").value = p?.instagram || "";
@@ -2266,6 +2286,8 @@
           extraServices,
           products: productData,
           contact: $("#contact").value.trim(),
+          openingDays: sec === "servicios" ? $$("#serviceDaysChecks input:checked").map(x => x.value) : [],
+          openingHours: sec === "servicios" ? $("#openingHours").value.trim() : "",
           address: $("#address").value.trim(),
           officialUrl: $("#officialUrl").value.trim() || null,
           instagram: $("#instagramUrl").value.trim() || null,
@@ -2369,6 +2391,7 @@
 
       function openOwnerForm(place) {
         const food = getSection(place) === "comida";
+        const localService = getSection(place) === "servicios";
         $("#ownerPlaceId").value = place.id;
         $("#ownerPlaceName").textContent = place.name;
         $("#ownerEmailInput").value = ""; $("#ownerCode").value = "";
@@ -2376,6 +2399,7 @@
         $$(".owner-edit-field").forEach(el => el.hidden = true);
         $("#ownerMenuField").hidden = true;
         $("#ownerForm").dataset.manual = "0";
+        $("#ownerForm").querySelector("button[type=submit]").textContent = "Enviar propuesta verificada";
         $("#manualOwnerReview").hidden = false;
         $("#ownerModal").classList.add("open");
         $("#sendOwnerCode").onclick = async () => {
@@ -2385,10 +2409,11 @@
             $("#ownerCodeField").hidden = false; msg(b.message || "Si coincide, recibirás un código por correo.");
             $("#ownerForm").dataset.food = food ? "1" : "0"; $("#ownerForm").dataset.manual = "0";
             $("#ownerDescription").value = place.description || ""; $("#ownerContact").value = place.contact || ""; $("#ownerImage").value = place.image || "";
+            $("#ownerServices").value = (place.services || []).join(", "); $("#ownerOpeningDays").value = (place.openingDays || []).join(", "); $("#ownerOpeningHours").value = place.openingHours || "";
             $("#ownerAddress").value = place.address || ""; $("#ownerWebsite").value = place.officialUrl || ""; $("#ownerInstagram").value = place.instagram || ""; $("#ownerFacebook").value = place.facebook || "";
             $("#ownerRateNote").value = place.rateNote || ""; $("#ownerPerPerson").value = place.perPerson ?? ""; $("#ownerPicnic").value = place.picnic ?? ""; $("#ownerVehicle").value = place.vehicle ?? "";
             $("#ownerMenuCsv").value = (place.products || []).map(p => [p.category || "", p.name, p.price ?? "", p.description || ""].join(",")).join("\n");
-            $$(".owner-edit-field").forEach(el => el.hidden = false); $("#ownerMenuField").hidden = !food;
+            $$(".owner-edit-field").forEach(el => el.hidden = false); $("#ownerMenuField").hidden = !food; $("#ownerServicesField").hidden = !localService; $("#ownerDaysField").hidden = !localService; $("#ownerHoursField").hidden = !localService;
           } catch (e) { msg(e.message); }
         };
       }
@@ -2399,10 +2424,11 @@
         $("#ownerForm").dataset.food = food ? "1" : "0"; $("#ownerForm").dataset.manual = "1";
         $("#ownerCodeField").hidden = true;
         $("#ownerDescription").value = place.description || ""; $("#ownerContact").value = place.contact || ""; $("#ownerImage").value = place.image || "";
+        $("#ownerServices").value = (place.services || []).join(", "); $("#ownerOpeningDays").value = (place.openingDays || []).join(", "); $("#ownerOpeningHours").value = place.openingHours || "";
         $("#ownerAddress").value = place.address || ""; $("#ownerWebsite").value = place.officialUrl || ""; $("#ownerInstagram").value = place.instagram || ""; $("#ownerFacebook").value = place.facebook || "";
         $("#ownerRateNote").value = place.rateNote || ""; $("#ownerPerPerson").value = place.perPerson ?? ""; $("#ownerPicnic").value = place.picnic ?? ""; $("#ownerVehicle").value = place.vehicle ?? "";
         $("#ownerMenuCsv").value = (place.products || []).map(p => [p.category || "", p.name, p.price ?? "", p.description || ""].join(",")).join("\n");
-        $$(".owner-edit-field").forEach(el => el.hidden = false); $("#ownerMenuField").hidden = !food; $("#manualOwnerReview").hidden = true;
+        $$(".owner-edit-field").forEach(el => el.hidden = false); $("#ownerMenuField").hidden = !food; $("#ownerServicesField").hidden = getSection(place) !== "servicios"; $("#ownerDaysField").hidden = getSection(place) !== "servicios"; $("#ownerHoursField").hidden = getSection(place) !== "servicios"; $("#manualOwnerReview").hidden = true;
         $("#ownerForm").querySelector("button[type=submit]").textContent = "Enviar a revisión manual";
       };
       $("#closeOwner").onclick = $("#cancelOwner").onclick = () => $("#ownerModal").classList.remove("open");
@@ -2412,6 +2438,11 @@
         try {
           const patch = { description: $("#ownerDescription").value, contact: $("#ownerContact").value, address: $("#ownerAddress").value, image: $("#ownerImage").value || null, officialUrl: $("#ownerWebsite").value, instagram: $("#ownerInstagram").value, facebook: $("#ownerFacebook").value, rateNote: $("#ownerRateNote").value,
             perPerson: $("#ownerPerPerson").value === "" ? null : Number($("#ownerPerPerson").value), picnic: $("#ownerPicnic").value === "" ? null : Number($("#ownerPicnic").value), vehicle: $("#ownerVehicle").value === "" ? null : Number($("#ownerVehicle").value) };
+          if (getSection(places.find(x => x.id === $("#ownerPlaceId").value) || {}) === "servicios") {
+            patch.services = $("#ownerServices").value.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+            patch.openingDays = $("#ownerOpeningDays").value.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+            patch.openingHours = $("#ownerOpeningHours").value.trim();
+          }
           if (food) patch.products = parseMenuCsv($("#ownerMenuCsv").value);
           const manual = e.currentTarget.dataset.manual === "1";
           const r = await fetch("/api/owner/submit-edits", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ placeId: $("#ownerPlaceId").value, email: $("#ownerEmailInput").value.trim(), code: $("#ownerCode").value.trim(), manual, patch }) });
