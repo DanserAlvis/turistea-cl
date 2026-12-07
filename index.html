@@ -25,6 +25,7 @@
       --shadow: 0 8px 28px rgba(34, 33, 31, .08);
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html, body { height: 100%; }
     body {
       margin: 0;
@@ -953,7 +954,6 @@
           </button>
         </nav>
         <div class="top-actions">
-          <button class="quiet" id="adminLogin" type="button" hidden>Administración</button>
           <span class="admin-state" id="adminState">Administración activa</span>
           <button class="quiet host" id="reviewPlaces" hidden>Revisar fichas</button>
           <button class="quiet host" id="ownerRequests" hidden>Solicitudes <span class="request-count" id="requestCount" hidden>0</span></button>
@@ -1320,7 +1320,6 @@
       let adminEnabled = false;
       let knownRequestCount = 0;
       const adminRequested = new URLSearchParams(location.search).get("admin") === "1";
-      if (adminRequested) $("#adminLogin").hidden = false;
       const markersById = new Map();
 
       const base = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
@@ -2532,7 +2531,6 @@
 
       // Controls & events
       $("#newPlace").onclick = () => formOpen();
-      $("#adminLogin").onclick = () => { const url = new URL(location.href); url.searchParams.set("admin", "1"); location.assign(url.href); };
       $("#closeForm").onclick = $("#cancelForm").onclick = formClose;
       $("#modal").onclick = e => { if (e.target === $("#modal")) formClose(); };
       $("#drawerBackdrop").onclick = closeDrawer;
@@ -2633,7 +2631,6 @@
                     sessionStorage.setItem("turistea_admin_pass", adminPass);
                     const controls = ["adminPill", "adminState", "reviewPlaces", "ownerRequests", "newPlace", "placeOnMap", "drawTrail"];
                     controls.forEach(id => { const el = $("#" + id); if (el) { if (id === "adminPill") el.classList.add("show"); else if (id === "adminState") el.classList.add("show"); else el.hidden = false; } });
-                    $("#adminLogin").hidden = true;
                     loaded = r.headers.get("X-Turistea-Demo") === "1" ? null : data;
                   }
                 }
