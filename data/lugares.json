@@ -2558,40 +2558,121 @@
     "subcategory": "Balneario / Playa"
   },
   {
-    "id": "lanalhue-acceso-publico-licanhué",
-    "name": "Acceso público a playa El Manzano–Licahue",
-    "lat": null,
-    "lng": null,
-    "description": "Acceso público a la playa del lago Lanalhue en el sector El Manzano–Licahue, declarado mediante resolución. La condición pública de acceso no implica camping gratuito ni servicios. Confirmar señalización y acceso en terreno. Google Maps no ofrece un pin inequívoco para esta ficha; la ubicación exacta está pendiente de confirmación.",
-    "category": "gratuito",
-    "access": "gratuito",
+    "id": "lanalhue-puerto-el-manzano",
+    "name": "Puerto El Manzano · Lago Lanalhue",
+    "lat": -37.9783929,
+    "lng": -73.258075,
+    "description": "Sector Puerto El Manzano, separado de Licahue y Puerto Contulmo. El pin corresponde a la estación de monitoreo de Puerto Manzano publicada por el MOP y sirve como referencia del sector; no señala un camping ni garantiza el acceso exacto a la playa.",
+    "category": "actividad",
+    "access": "por confirmar",
     "perPerson": null,
     "picnic": null,
     "vehicle": null,
-    "rateNote": "Acceso público a la orilla; camping, estacionamiento y servicios pueden tener cobro o restricciones.",
+    "rateNote": "Confirma directamente accesos, servicios y condiciones antes de ir.",
     "services": [
-      "Acceso lago/río",
-      "Uso diurno"
+      "Lago Lanalhue",
+      "Acceso sujeto a confirmación"
     ],
     "extraServices": [],
     "products": [],
     "contact": "",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=-37.9783929%2C-73.258075",
     "sources": [
       {
-        "name": "Google Maps · buscar el lugar",
-        "url": "https://www.google.com/maps/search/?api=1&query=Acceso%20p%C3%BAblico%20a%20playa%20El%20Manzano%E2%80%93Licahue"
+        "name": "MOP · coordenada de estación Puerto Manzano",
+        "url": "https://repositoriodirplan.mop.gob.cl/biblioteca/bitstreams/949c0f2c-3d2a-47b3-83ff-c3aa1f63d0b0/download"
       },
       {
-        "name": "Municipalidad de Contulmo · uso público de Puerto Contulmo",
-        "url": "https://www.contulmo.cl/"
-      },
-      {
-        "name": "Directemar · playas 2026–2027; no aptas para baño",
-        "url": "https://www.directemar.cl/directemar/site/docs/20261102/20261102105216/resolucion_habilitacion_de_playas_capuertoleb_2026_2027.pdf"
+        "name": "Bienes Nacionales · acceso público sector El Manzano–Licahue",
+        "url": "https://www.bcn.cl/leychile/navegar?idNorma=1149349"
       }
     ],
     "locationStatus": "pending",
     "section": "actividades",
     "subcategory": "Balneario / Playa"
+  },
+  {
+    "id": "lanalhue-bordelago-licahue",
+    "name": "Bordelago · Centro Turístico Lago Lanalhue",
+    "lat": -37.97835,
+    "lng": -73.24872,
+    "address": "Sector Licahue s/n, Contulmo",
+    "description": "Alojamiento en cabañas en la localidad de Licahue. SERNATUR muestra registro vigente y teléfono de contacto; confirma tarifas y disponibilidad directamente con el establecimiento.",
+    "category": "cabaña",
+    "access": "por confirmar",
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Tarifas y disponibilidad por confirmar directamente con el establecimiento.",
+    "services": [],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56998172136",
+    "officialUrl": "https://www.turismobordelago.cl",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=-37.97835%2C-73.24872",
+    "sources": [
+      {
+        "name": "SERNATUR · ficha Bordelago, localidad Licahue",
+        "url": "https://serviciosturisticos.sernatur.cl/16333-bordelago---centro-turistico-lago-lanalhue"
+      },
+      {
+        "name": "SERNATUR · mapa referencial del establecimiento",
+        "url": "https://www.google.com/maps/search/?api=1&query=-37.97835%2C-73.24872"
+      }
+    ],
+    "locationStatus": "verified_google_maps",
+    "section": "alojamiento",
+    "subcategory": "Cabaña"
+  },
+  {
+    "id": "comida-midori-sushi-wok-bowl",
+    "name": "Midori Sushi Wok and Bowl",
+    "lat": null,
+    "lng": null,
+    "address": "Saavedra 974, Cañete",
+    "description": "Sushi, wok y bowls. La dirección, teléfono, horario y modalidades de retiro y delivery están publicados por directorios locales; confirma la información vigente con el local. Pin exacto pendiente de verificar.",
+    "category": "comida",
+    "access": "por confirmar",
+    "perPerson": null,
+    "picnic": null,
+    "vehicle": null,
+    "rateNote": "Precios, menú y disponibilidad por confirmar directamente con el local.",
+    "openingDays": [
+      "Lunes",
+      "Martes",
+      "Miércoles",
+      "Jueves",
+      "Viernes",
+      "Sábado"
+    ],
+    "openingHours": "12:00–23:00 · domingo cerrado (horario publicado, confirmar)",
+    "services": [
+      "Sushi",
+      "Wok",
+      "Bowls",
+      "Delivery",
+      "Retiro en local"
+    ],
+    "extraServices": [],
+    "products": [],
+    "contact": "+56948534101",
+    "fulfillment": [
+      "Retiro en local",
+      "Envío a domicilio"
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Midori+Sushi+Wok+and+Bowl%2C+Saavedra+974%2C+Cañete",
+    "sources": [
+      {
+        "name": "Susheros · Midori Cañete (datos referidos a Google Maps)",
+        "url": "https://www.susheros.cl/local/midori-sushi-wok-and-bowl-canete/"
+      },
+      {
+        "name": "Google Maps · buscar dirección publicada",
+        "url": "https://www.google.com/maps/search/?api=1&query=Midori+Sushi+Wok+and+Bowl%2C+Saavedra+974%2C+Cañete"
+      }
+    ],
+    "locationStatus": "pending",
+    "section": "comida",
+    "subcategory": "Sushi"
   }
 ]
