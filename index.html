@@ -152,6 +152,7 @@
     /* Search */
     .search-wrap { display: flex; justify-content: center; padding: 2px 0 13px; }
     .searchbar {
+      position: relative;
       width: min(700px, 100%);
       height: 56px;
       border: 1px solid #dedbd6;
@@ -162,7 +163,7 @@
       box-shadow: 0 3px 14px rgba(21, 18, 13, .07);
       background: #fff;
     }
-    .searchpart { min-width: 0; padding: 0 18px; border-right: 1px solid var(--line); }
+    .searchpart { min-width: 0; padding: 0 18px; border-right: 1px solid var(--line); position: relative; }
     .searchpart:nth-child(2) { border-right: 0; }
     .searchpart label { font-size: 11px; display: block; font-weight: 700; margin-bottom: 1px; color: var(--ink); }
     .searchpart input {
@@ -175,6 +176,37 @@
       text-overflow: ellipsis;
     }
     .searchpart input::placeholder { color: #8c877f; }
+    .search-suggestions {
+      position: absolute;
+      z-index: 1200;
+      top: calc(100% + 19px);
+      left: 5px;
+      width: max(100%, 270px);
+      max-height: min(380px, 65vh);
+      overflow: auto;
+      padding: 7px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 12px 32px rgba(21, 18, 13, .16);
+    }
+    .search-suggestions[hidden] { display: none; }
+    .suggestion-option {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: #fff;
+      text-align: left;
+    }
+    .suggestion-option:hover, .suggestion-option:focus-visible { background: var(--sand); outline: none; }
+    .suggestion-option strong { font-size: 13px; }
+    .suggestion-option small { color: var(--muted); font-size: 11px; }
     .search-go {
       width: 42px;
       height: 42px;
@@ -971,20 +1003,13 @@
         <form class="searchbar" id="searchForm">
           <div class="searchpart">
             <label for="where">Dónde</label>
-            <input id="where" list="whereList" placeholder="Provincia de Arauco (todas)" aria-label="Buscar comuna o sector">
-            <datalist id="whereList">
-              <option value="Cañete">
-              <option value="Contulmo">
-              <option value="Tirúa">
-              <option value="Lago Lanalhue">
-              <option value="Lago Lleu Lleu">
-              <option value="Elicura">
-              <option value="Puerto Choque">
-            </datalist>
+            <input id="where" autocomplete="off" placeholder="Provincia de Arauco (todas)" aria-label="Buscar comuna o sector" aria-autocomplete="list" aria-controls="whereSuggestions">
+            <div class="search-suggestions" id="whereSuggestions" role="listbox" hidden></div>
           </div>
           <div class="searchpart">
             <label for="search">Explora</label>
-            <input id="search" placeholder="Nombre, plato, servicio o sector…">
+            <input id="search" autocomplete="off" placeholder="Nombre, plato, servicio o sector…" aria-label="Buscar lugares, servicios o productos" aria-autocomplete="list" aria-controls="searchSuggestions">
+            <div class="search-suggestions" id="searchSuggestions" role="listbox" hidden></div>
           </div>
           <button class="search-go" aria-label="Buscar">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1056,11 +1081,6 @@
           <label for="filterZone">Comuna o sector</label>
           <select id="filterZone">
             <option value="">Toda la Provincia de Arauco</option>
-            <option value="Cañete">Cañete</option>
-            <option value="Contulmo">Contulmo</option>
-            <option value="Tirúa">Tirúa</option>
-            <option value="Lanalhue">Lago Lanalhue</option>
-            <option value="Lleu Lleu">Lago Lleu Lleu</option>
           </select>
         </div>
         <div class="field wide">
@@ -1429,10 +1449,69 @@
       function inferSector(p) {
         const txt = ((p.name || "") + " " + (p.description || "")).toLowerCase();
         if (txt.includes("lleu lleu") || txt.includes("puerto choque") || txt.includes("tirúa") || txt.includes("tirua")) return "Lago Lleu Lleu";
+        if (txt.includes("puerto el manzano") || txt.includes("puerto manzano")) return "Puerto El Manzano · Lanalhue";
+        if (txt.includes("puerto licahue")) return "Puerto Licahue · Lanalhue";
+        if (txt.includes("puerto contulmo")) return "Puerto Contulmo · Lanalhue";
+        if (txt.includes("licahue")) return "Licahue · Lanalhue";
         if (txt.includes("elicura")) return "Elicura · Lanalhue";
         if (txt.includes("lanalhue") || txt.includes("contulmo")) return "Lago Lanalhue · Contulmo";
         if (txt.includes("cañete") || txt.includes("canete")) return "Cañete";
         return "Provincia de Arauco";
+      }
+
+      function searchFold(value) {
+        return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es").trim();
+      }
+
+      function suggestionTerms(list, kind) {
+        const found = new Map();
+        const add = (value, detail) => {
+          const label = String(value || "").trim();
+          const key = searchFold(label);
+          if (label && key.length > 1 && !found.has(key)) found.set(key, { value: label, detail: detail || "" });
+        };
+        list.forEach(p => {
+          if (kind === "where") {
+            const sector = inferSector(p);
+            if (sector !== "Provincia de Arauco") add(sector, "Sector con fichas publicadas");
+            if (p.address) add(p.address, p.name || "Dirección publicada");
+            return;
+          }
+          add(p.name, groupName(getSection(p)) + " · " + inferSector(p));
+          add(subcat(p), "Tipo de lugar");
+          normalizeServices(p).forEach(s => add(s.name, "Servicio disponible · " + (p.name || "")));
+          (p.products || []).forEach(x => {
+            add(x.name, (x.category ? x.category + " · " : "Producto · ") + (p.name || ""));
+            add(x.category, "Categoría de carta · " + (p.name || ""));
+          });
+        });
+        return [...found.values()];
+      }
+
+      function renderSuggestions(input, box, entries, select) {
+        const query = searchFold(input.value);
+        if (!query) { box.hidden = true; box.innerHTML = ""; return; }
+        const hits = entries.filter(x => searchFold(x.value).includes(query) || searchFold(x.detail).includes(query)).slice(0, 8);
+        if (!hits.length) { box.hidden = true; box.innerHTML = ""; return; }
+        box.innerHTML = hits.map(x => '<button type="button" class="suggestion-option" role="option" data-suggestion="' + esc(x.value) + '"><strong>' + esc(x.value) + '</strong><small>' + esc(x.detail) + '</small></button>').join("");
+        box.hidden = false;
+        box.querySelectorAll("[data-suggestion]").forEach(button => {
+          button.onmousedown = event => event.preventDefault();
+          button.onclick = () => { select(button.dataset.suggestion); box.hidden = true; };
+        });
+      }
+
+      function updateSearchSuggestions() {
+        renderSuggestions($("#where"), $("#whereSuggestions"), suggestionTerms(places, "where"), value => {
+          $("#where").value = value;
+          renderFilters();
+          render();
+        });
+        const scoped = places.filter(p => getSection(p) === section);
+        renderSuggestions($("#search"), $("#searchSuggestions"), suggestionTerms(scoped, "search"), value => {
+          $("#search").value = value;
+          render();
+        });
       }
 
       const commonServices = [
@@ -1504,7 +1583,8 @@
       }
 
       function renderFilters() {
-        const chips = groups[section].chips;
+        const sectionPlaces = places.filter(p => getSection(p) === section);
+        const chips = groups[section].chips.filter(chip => sectionPlaces.some(p => matchesChip(p, chip)));
         $("#quickFilters").innerHTML = chips.map(x =>
           '<button class="chip ' + (activeFilter === x ? "active" : "") + '" data-filter="' + esc(x) + '">' + esc(x) + '</button>'
         ).join("");
@@ -1515,8 +1595,13 @@
         });
         $("#freeToggle").classList.toggle("free-active", onlyFree);
         $("#favToggle").classList.toggle("fav-active", onlyFavs);
+        const zoneSelect = $("#filterZone");
+        const selectedZone = zoneSelect.value;
+        const zones = [...new Set(places.map(inferSector).filter(x => x !== "Provincia de Arauco"))].sort((a, b) => a.localeCompare(b, "es"));
+        zoneSelect.innerHTML = '<option value="">Toda la Provincia de Arauco</option>' + zones.map(x => '<option value="' + esc(x) + '">' + esc(x) + '</option>').join("");
+        zoneSelect.value = zones.includes(selectedZone) ? selectedZone : "";
         const zone = $("#where").value.trim();
-        const extraFilters = (zone && zone.toLowerCase() !== "provincia de arauco" ? 1 : 0) + (onlyFree ? 1 : 0) + (onlyFavs ? 1 : 0) + (onlyLocated ? 1 : 0);
+        const extraFilters = (zone && zone.toLowerCase() !== "provincia de arauco" ? 1 : 0) + (activeFilter ? 1 : 0) + (onlyFree ? 1 : 0) + (onlyFavs ? 1 : 0) + (onlyLocated ? 1 : 0);
         $("#filterCount").hidden = extraFilters === 0;
         $("#filterCount").textContent = extraFilters;
         $("#allFilters").classList.toggle("has-filters", extraFilters > 0);
@@ -1542,8 +1627,8 @@
       }
 
       function render() {
-        const term = $("#search").value.trim().toLocaleLowerCase("es");
-        const whereRaw = $("#where").value.trim().toLocaleLowerCase("es");
+        const term = searchFold($("#search").value);
+        const whereRaw = searchFold($("#where").value);
         const where = whereRaw === "provincia de arauco" ? "" : whereRaw;
         const favs = getFavs();
 
@@ -1556,12 +1641,13 @@
           if (activeFilter && !matchesChip(p, activeFilter)) return false;
           const svcItems = normalizeServices(p);
           const hay = [
-            p.name, p.description, subcat(p), inferSector(p),
+            p.name, p.description, p.address, p.contact, p.openingHours, subcat(p), inferSector(p),
             ...svcItems.map(x => x.name + " " + x.billing),
-            ...(p.products || []).map(x => [x.category, x.name].join(" "))
-          ].join(" ").toLocaleLowerCase("es");
-          if (where && !hay.includes(where)) return false;
-          if (term && !hay.includes(term)) return false;
+            ...(p.products || []).map(x => [x.category, x.name, x.description].join(" "))
+          ].join(" ");
+          const foldedHay = searchFold(hay);
+          if (where && !foldedHay.includes(where)) return false;
+          if (term && !foldedHay.includes(term)) return false;
           return true;
         });
 
@@ -2560,9 +2646,17 @@
 
       $("#freeToggle").onclick = () => { onlyFree = !onlyFree; renderFilters(); render(); };
       $("#favToggle").onclick = () => { onlyFavs = !onlyFavs; renderFilters(); render(); };
-      $("#searchForm").onsubmit = e => { e.preventDefault(); render(); };
-      $("#search").oninput = () => render();
-      $("#where").oninput = () => { renderFilters(); render(); };
+      $("#searchForm").onsubmit = e => { e.preventDefault(); $("#searchSuggestions").hidden = true; $("#whereSuggestions").hidden = true; render(); };
+      $("#search").oninput = () => { updateSearchSuggestions(); render(); };
+      $("#where").oninput = () => { updateSearchSuggestions(); renderFilters(); render(); };
+      $("#search").onfocus = () => updateSearchSuggestions();
+      $("#where").onfocus = () => updateSearchSuggestions();
+      document.addEventListener("click", e => {
+        if (!e.target.closest(".searchpart")) {
+          $("#searchSuggestions").hidden = true;
+          $("#whereSuggestions").hidden = true;
+        }
+      });
 
       $("#modes").querySelectorAll("[data-section]").forEach(b => b.onclick = () => {
         section = b.dataset.section;
@@ -2570,6 +2664,7 @@
         closeDrawer();
         renderModes();
         renderFilters();
+        updateSearchSuggestions();
         render();
         fitVisibleBounds();
       });
@@ -2653,6 +2748,7 @@
           places = loaded.map(p => ({ ...p, section: getSection(p), subcategory: subcat(p) }));
           renderModes();
           renderFilters();
+          updateSearchSuggestions();
           render();
 
           const located = places.filter(hasCoords);
