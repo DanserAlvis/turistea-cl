@@ -1,5 +1,6 @@
 // API de lugares respaldada por KV, con catálogo de demostración versionado.
 import demoPlaces from "../../data/lugares.json";
+import { isAdminRequest } from "../_admin-auth.js";
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
     status,
@@ -7,7 +8,7 @@ const json = (data, status = 200, headers = {}) =>
   });
 
 export async function onRequestGet({ request, env }) {
-  const admin = !!env.ADMIN_PASS && request.headers.get("Authorization") === `Bearer ${env.ADMIN_PASS}`;
+  const admin = isAdminRequest(request, env);
   if (request.headers.has("Authorization") && !admin) return json({ error: "Clave de administración incorrecta." }, 401, { "Cache-Control": "no-store" });
   if (!env.MAPA_KV) {
     if (admin) return json(demoPlaces, 200, { "Cache-Control": "no-store", "X-Turistea-ReadOnly": "1" });
@@ -27,9 +28,8 @@ export async function onRequestGet({ request, env }) {
   return new Response(JSON.stringify(publicPlaces), { headers });
 }
 export async function onRequestPost({ request, env }) {
-  if (!env.ADMIN_PASS || request.headers.get("Authorization") !== `Bearer ${env.ADMIN_PASS}`) {
-    return json({ error: "No autorizado." }, 401, { "Cache-Control": "no-store" });
-  }
+  if (!env.ADMIN_PASS) return json({ error: "Falta configurar ADMIN_PASS en el entorno de producción." }, 503, { "Cache-Control": "no-store" });
+  if (!isAdminRequest(request, env)) return json({ error: "La clave de administración no coincide con ADMIN_PASS en producción." }, 401, { "Cache-Control": "no-store" });
   if (!env.MAPA_KV) return json({ error: "El binding MAPA_KV no está configurado." }, 500, { "Cache-Control": "no-store" });
   let body;
   try { body = await request.json(); } catch {

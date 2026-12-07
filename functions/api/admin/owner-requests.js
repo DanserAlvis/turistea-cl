@@ -1,17 +1,17 @@
 import demoPlaces from "../../../data/lugares.json";
+import { isAdminRequest } from "../../_admin-auth.js";
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
-function isAdmin(request,env){return !!env.ADMIN_PASS&&request.headers.get("Authorization")==="Bearer "+env.ADMIN_PASS}
 function food(place){return place.section==="comida"||place.category==="comida"||place.category==="comercio"}
 async function currentPlaces(env){const raw=await env.MAPA_KV.get("LUGARES_JSON");return raw===null?demoPlaces:JSON.parse(raw)}
 export async function onRequestGet({request,env}){
- if(!isAdmin(request,env))return reply({error:"No autorizado."},401);
+ if(!isAdminRequest(request,env))return reply({error:"No autorizado para consultar solicitudes."},401);
  if(!env.MAPA_KV)return reply({error:"La base de datos no está disponible."},503);
  const listed=await env.MAPA_KV.list({prefix:"owner-edit:",limit:100}),items=await Promise.all(listed.keys.map(k=>env.MAPA_KV.get(k.name)));
  const requests=items.filter(Boolean).map(x=>{try{return JSON.parse(x)}catch{return null}}).filter(x=>x&&x.status==="pending").sort((a,b)=>b.requestedAt.localeCompare(a.requestedAt));
  return reply({requests,hasMore:listed.list_complete===false});
 }
 export async function onRequestPost({request,env}){
- if(!isAdmin(request,env))return reply({error:"No autorizado."},401);
+ if(!isAdminRequest(request,env))return reply({error:"No autorizado para revisar solicitudes."},401);
  if(!env.MAPA_KV)return reply({error:"La base de datos no está disponible."},503);
  let body;try{body=await request.json()}catch{return reply({error:"Solicitud inválida."},400)}
  const id=String(body.requestId||"").slice(0,80),decision=body.decision;

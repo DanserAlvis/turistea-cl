@@ -1341,6 +1341,9 @@
       let activeId = null, editId = null, layer = L.layerGroup(), routeLayer = L.layerGroup(), map, satelliteOn = false, draftRoute = [], drawing = false, placingPin = false;
       let adminEnabled = false;
       let adminStorageReady = true;
+      let adminCredential = sessionStorage.getItem("turistea_admin_pass") || "";
+      function rememberAdminCredential(value) { adminCredential = value; sessionStorage.setItem("turistea_admin_pass", value); }
+      function clearAdminCredential() { adminCredential = ""; sessionStorage.removeItem("turistea_admin_pass"); }
       let knownRequestCount = 0;
       const adminRequested = new URLSearchParams(location.search).get("admin") === "1";
       const markersById = new Map();
@@ -2407,9 +2410,9 @@
         };
 
         const next = places.filter(x => x.id !== item.id).concat(item);
-        const pass = sessionStorage.getItem("turistea_admin_pass") || prompt("Contraseña de administración (ADMIN_PASS)");
+        const pass = adminCredential || prompt("Contraseña de administración (ADMIN_PASS)");
         if (!pass) return;
-        sessionStorage.setItem("turistea_admin_pass", pass);
+        rememberAdminCredential(pass);
 
         try {
           const r = await fetch("/api/lugares", {
@@ -2419,7 +2422,7 @@
           });
           const b = await r.json();
           if (!r.ok) {
-            if (r.status === 401) sessionStorage.removeItem("turistea_admin_pass");
+            if (r.status === 401) clearAdminCredential();
             throw Error(b.error || "No se pudo guardar");
           }
           places = next;
@@ -2436,7 +2439,7 @@
         const place = places.find(x => x.id === id);
         if (!isAdmin() || !place) return;
         if (!window.confirm('¿Eliminar la ficha «' + place.name + '»? Esta acción la quitará del catálogo público.')) return;
-        const pass = sessionStorage.getItem("turistea_admin_pass");
+        const pass = adminCredential;
         if (!pass) { msg("Vuelve a entrar al modo administrador para eliminar fichas."); return; }
         const next = places.filter(x => x.id !== id);
         try {
@@ -2447,7 +2450,7 @@
           });
           const body = await r.json().catch(() => ({}));
           if (!r.ok) {
-            if (r.status === 401) sessionStorage.removeItem("turistea_admin_pass");
+            if (r.status === 401) clearAdminCredential();
             throw Error(body.error || "No se pudo eliminar la ficha.");
           }
           places = next;
@@ -2608,9 +2611,9 @@
 
       async function showOwnerRequests(openOnlyWhenPending = false) {
         if (!isAdmin()) { msg("Primero entra al modo administración."); return; }
-        const pass = sessionStorage.getItem("turistea_admin_pass"); if (!pass) return;
+        const pass = adminCredential; if (!pass) return;
         const r = await fetch("/api/admin/owner-requests", { headers: { Authorization: "Bearer " + pass } });
-        const b = await r.json(); if (!r.ok) { sessionStorage.removeItem("turistea_admin_pass"); msg(b.error || "No se pudieron cargar las solicitudes."); return; }
+        const b = await r.json(); if (!r.ok) { msg(b.error || "No se pudieron cargar las solicitudes."); return; }
         const pending = b.requests || [];
         knownRequestCount = pending.length;
         $("#requestCount").textContent = pending.length > 99 ? "99+" : pending.length;
@@ -2642,7 +2645,7 @@
       $("#closeRequests").onclick = () => $("#requestsModal").classList.remove("open");
       window.setInterval(async () => {
         if (!isAdmin()) return;
-        const pass = sessionStorage.getItem("turistea_admin_pass"); if (!pass) return;
+        const pass = adminCredential; if (!pass) return;
         try {
           const r = await fetch("/api/admin/owner-requests", { headers: { Authorization: "Bearer " + pass } });
           if (!r.ok) return;
@@ -2746,23 +2749,23 @@
         try {
           let loaded = null;
           if (adminRequested) {
-            const adminPass = sessionStorage.getItem("turistea_admin_pass") || prompt("Contraseña de administración");
+            const adminPass = adminCredential || prompt("Contraseña de administración");
             if (adminPass) {
-              sessionStorage.setItem("turistea_admin_pass", adminPass);
+              rememberAdminCredential(adminPass);
               try {
                 const r = await fetch("/api/lugares", { headers: { Authorization: "Bearer " + adminPass } });
                 if (!r.ok) {
-                  if (r.status === 401) sessionStorage.removeItem("turistea_admin_pass");
+                  if (r.status === 401) clearAdminCredential();
                   const body = await r.json().catch(() => ({}));
                   msg(body.error || (r.status === 401 ? "Clave de administración incorrecta." : "El servidor no está disponible; la sesión se conservará."));
                 } else {
                   const data = await r.json();
                   const invalid = data.some(p => p.ownerEmailExists && !p.ownerEmail);
-                  if (invalid) { sessionStorage.removeItem("turistea_admin_pass"); msg("Clave incorrecta. El modo administrador sigue cerrado."); }
+                  if (invalid) { clearAdminCredential(); msg("Clave incorrecta. El modo administrador sigue cerrado."); }
                   else {
                     adminEnabled = true;
                     adminStorageReady = r.headers.get("X-Turistea-ReadOnly") !== "1";
-                    sessionStorage.setItem("turistea_admin_pass", adminPass);
+                    rememberAdminCredential(adminPass);
                     const controls = ["adminPill", "adminState", "reviewPlaces", "ownerRequests", "newPlace", "placeOnMap", "drawTrail"];
                     controls.forEach(id => { const el = $("#" + id); if (el) { if (id === "adminPill") el.classList.add("show"); else if (id === "adminState") { el.textContent = adminStorageReady ? "Administración activa" : "Admin · almacenamiento pendiente"; el.classList.add("show"); } else el.hidden = false; } });
                     if (!adminStorageReady) msg("Modo administrador habilitado en solo lectura: falta enlazar MAPA_KV en Cloudflare para guardar o eliminar fichas.");
