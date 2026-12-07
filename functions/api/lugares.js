@@ -7,12 +7,15 @@ const json = (data, status = 200, headers = {}) =>
   });
 
 export async function onRequestGet({ request, env }) {
-  if (!env.MAPA_KV) return json({ error: "El binding MAPA_KV no está configurado." }, 500);
+  const admin = !!env.ADMIN_PASS && request.headers.get("Authorization") === `Bearer ${env.ADMIN_PASS}`;
+  if (request.headers.has("Authorization") && !admin) return json({ error: "Clave de administración incorrecta." }, 401, { "Cache-Control": "no-store" });
+  if (!env.MAPA_KV) {
+    if (admin) return json(demoPlaces, 200, { "Cache-Control": "no-store", "X-Turistea-ReadOnly": "1" });
+    return json({ error: "El binding MAPA_KV no está configurado." }, 500);
+  }
   const value = await env.MAPA_KV.get("LUGARES_JSON");
   let places;
   try { places = value === null ? demoPlaces : JSON.parse(value); } catch { return json({ error: "El catálogo no se pudo leer." }, 500); }
-  const admin = !!env.ADMIN_PASS && request.headers.get("Authorization") === `Bearer ${env.ADMIN_PASS}`;
-  if (request.headers.has("Authorization") && !admin) return json({ error: "Clave de administración incorrecta." }, 401, { "Cache-Control": "no-store" });
   const publicPlaces = admin ? places : places.map(({ ownerEmail, ...place }) => ({ ...place, ownerEmailExists: Boolean(ownerEmail) }));
   if (admin) return json(publicPlaces, 200, { "Cache-Control": "no-store" });
   if (value === null) return json(publicPlaces, 200, { "Cache-Control": "public, max-age=60, s-maxage=300", "X-Turistea-Demo": "1" });

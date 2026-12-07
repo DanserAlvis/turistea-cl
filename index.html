@@ -403,6 +403,8 @@
     .card-save.saved { color: var(--red); }
     .card-admin-edit { position:absolute;right:45px;top:8px;z-index:2;border:0;border-radius:999px;height:32px;padding:0 10px;background:#fff;color:#24211e;font-size:11px;font-weight:700;box-shadow:0 1px 6px rgba(0,0,0,.16); }
     .card-admin-edit:hover { background:#f5f3f0; }
+    .card-admin-delete { position:absolute;left:8px;top:8px;z-index:2;border:0;border-radius:999px;height:32px;padding:0 10px;background:#fff;color:#a32632;font-size:11px;font-weight:700;box-shadow:0 1px 6px rgba(0,0,0,.16); }
+    .card-admin-delete:hover { background:#fff0f1; }
 
     .card-line { display: flex; align-items: center; gap: 6px; margin: 10px 2px 0; }
     .card-title {
@@ -1338,6 +1340,7 @@
       let places = [], visible = [], section = "alojamiento", activeFilter = "", onlyFree = false, onlyFavs = false, onlyLocated = false;
       let activeId = null, editId = null, layer = L.layerGroup(), routeLayer = L.layerGroup(), map, satelliteOn = false, draftRoute = [], drawing = false, placingPin = false;
       let adminEnabled = false;
+      let adminStorageReady = true;
       let knownRequestCount = 0;
       const adminRequested = new URLSearchParams(location.search).get("admin") === "1";
       const markersById = new Map();
@@ -1724,6 +1727,7 @@
               + topPill
               + '<span class="photo-note"' + (photo(p) ? "" : " hidden") + '>' + (p.imageKind === "logo" ? "Logo del local" : "Foto del lugar") + "</span>"
               + (isAdmin() ? '<button class="card-admin-edit" type="button" data-card-edit="' + esc(p.id) + '" aria-label="Editar ' + esc(p.name) + '">Editar</button>' : "")
+              + (isAdmin() ? '<button class="card-admin-delete" type="button" data-card-delete="' + esc(p.id) + '" aria-label="Eliminar ' + esc(p.name) + '">Eliminar</button>' : "")
               + '<button class="card-save ' + (favs.includes(p.id) ? "saved" : "") + '" data-save="' + esc(p.id) + '" aria-label="Guardar lugar">'
               + (favs.includes(p.id) ? "♥" : "♡")
               + "</button></div>"
@@ -1734,13 +1738,17 @@
           }).join("");
 
           $("#cards").querySelectorAll("[data-card]").forEach(e => e.onclick = ev => {
-            if (ev.target.closest("[data-save],[data-card-edit]")) return;
+            if (ev.target.closest("[data-save],[data-card-edit],[data-card-delete]")) return;
             open(e.dataset.card);
           });
           $("#cards").querySelectorAll("[data-card-edit]").forEach(b => b.onclick = e => {
             e.stopPropagation();
             const place = places.find(x => x.id === b.dataset.cardEdit);
             if (place) formOpen(place);
+          });
+          $("#cards").querySelectorAll("[data-card-delete]").forEach(b => b.onclick = e => {
+            e.stopPropagation();
+            deletePlace(b.dataset.cardDelete);
           });
           $("#cards").querySelectorAll("[data-save]").forEach(b => b.onclick = e => {
             e.stopPropagation();
@@ -1976,6 +1984,7 @@
         html += '<div class="actions">'
           + '<a class="btn primary" href="' + esc(hasCoords(p) ? "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(p.lat + "," + p.lng) : gsUrl(p)) + '" target="_blank" rel="noopener">Cómo llegar</a>'
           + (isAdmin() ? '<button class="btn" id="editCurrent" type="button">' + (isFood ? "Editar ficha / carta" : "Editar ficha") + "</button>" : "")
+          + (isAdmin() ? '<button class="btn admin-delete-action" id="deleteCurrent" type="button">Eliminar ficha</button>' : "")
           + '<button class="btn" id="ownerEditButton" type="button">¿Eres el dueño? Proponer cambios</button>'
           + "</div>";
 
@@ -1989,6 +1998,7 @@
           $$("[data-menu-group]").forEach(group => group.hidden = group.dataset.menuGroup !== selected);
         });
         if (isAdmin() && $("#editCurrent")) $("#editCurrent").onclick = () => formOpen(p);
+        if (isAdmin() && $("#deleteCurrent")) $("#deleteCurrent").onclick = () => deletePlace(p.id);
         if ($("#ownerEditButton")) $("#ownerEditButton").onclick = () => openOwnerForm(p);
       }
 
@@ -2422,6 +2432,33 @@
         } catch (err) { msg(err.message); }
       };
 
+      async function deletePlace(id) {
+        const place = places.find(x => x.id === id);
+        if (!isAdmin() || !place) return;
+        if (!window.confirm('¿Eliminar la ficha «' + place.name + '»? Esta acción la quitará del catálogo público.')) return;
+        const pass = sessionStorage.getItem("turistea_admin_pass");
+        if (!pass) { msg("Vuelve a entrar al modo administrador para eliminar fichas."); return; }
+        const next = places.filter(x => x.id !== id);
+        try {
+          const r = await fetch("/api/lugares", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + pass },
+            body: JSON.stringify(next)
+          });
+          const body = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            if (r.status === 401) sessionStorage.removeItem("turistea_admin_pass");
+            throw Error(body.error || "No se pudo eliminar la ficha.");
+          }
+          places = next;
+          if (activeId === id) closeDrawer();
+          renderFilters();
+          updateSearchSuggestions();
+          render();
+          msg("Ficha eliminada.");
+        } catch (err) { msg(err.message); }
+      }
+
       function addDraftPoint(e) {
         if (!drawing) return;
         draftRoute.push([e.latlng.lat, e.latlng.lng]);
@@ -2711,25 +2748,28 @@
           if (adminRequested) {
             const adminPass = sessionStorage.getItem("turistea_admin_pass") || prompt("Contraseña de administración");
             if (adminPass) {
+              sessionStorage.setItem("turistea_admin_pass", adminPass);
               try {
                 const r = await fetch("/api/lugares", { headers: { Authorization: "Bearer " + adminPass } });
                 if (!r.ok) {
-                  sessionStorage.removeItem("turistea_admin_pass");
+                  if (r.status === 401) sessionStorage.removeItem("turistea_admin_pass");
                   const body = await r.json().catch(() => ({}));
-                  msg(body.error || "No se pudo entrar al modo administrador. Revisa ADMIN_PASS y la conexión de datos.");
+                  msg(body.error || (r.status === 401 ? "Clave de administración incorrecta." : "El servidor no está disponible; la sesión se conservará."));
                 } else {
                   const data = await r.json();
                   const invalid = data.some(p => p.ownerEmailExists && !p.ownerEmail);
                   if (invalid) { sessionStorage.removeItem("turistea_admin_pass"); msg("Clave incorrecta. El modo administrador sigue cerrado."); }
                   else {
                     adminEnabled = true;
+                    adminStorageReady = r.headers.get("X-Turistea-ReadOnly") !== "1";
                     sessionStorage.setItem("turistea_admin_pass", adminPass);
                     const controls = ["adminPill", "adminState", "reviewPlaces", "ownerRequests", "newPlace", "placeOnMap", "drawTrail"];
-                    controls.forEach(id => { const el = $("#" + id); if (el) { if (id === "adminPill") el.classList.add("show"); else if (id === "adminState") el.classList.add("show"); else el.hidden = false; } });
+                    controls.forEach(id => { const el = $("#" + id); if (el) { if (id === "adminPill") el.classList.add("show"); else if (id === "adminState") { el.textContent = adminStorageReady ? "Administración activa" : "Admin · almacenamiento pendiente"; el.classList.add("show"); } else el.hidden = false; } });
+                    if (!adminStorageReady) msg("Modo administrador habilitado en solo lectura: falta enlazar MAPA_KV en Cloudflare para guardar o eliminar fichas.");
                     loaded = r.headers.get("X-Turistea-Demo") === "1" ? null : data;
                   }
                 }
-              } catch { sessionStorage.removeItem("turistea_admin_pass"); msg("No se pudo conectar para validar el acceso de administración."); }
+              } catch { msg("No se pudo conectar para validar el acceso. La clave se conservará para que no tengas que ingresarla otra vez."); }
             }
           }
           if (!loaded) {
