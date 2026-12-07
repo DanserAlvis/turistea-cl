@@ -2678,10 +2678,10 @@
   {
     "id": "lanalhue-camping-municipal-licahue",
     "name": "Camping Municipal Puerto Licahue",
-    "lat": null,
-    "lng": null,
+    "lat": -37.9779946,
+    "lng": -73.2497318,
     "address": "Sector Licahue s/n, Contulmo, ribera del lago Lanalhue",
-    "description": "Camping municipal ubicado en Puerto Licahue, separado de Bordelago y de Puerto El Manzano. La Municipalidad de Contulmo documenta el camping y obras para una zona de picnic municipal en Licahue; las tarifas, servicios vigentes y el pin exacto deben confirmarse con el municipio antes de ir.",
+    "description": "Camping municipal ubicado en Puerto Licahue, separado de Bordelago y de Puerto El Manzano. La Municipalidad de Contulmo documenta el camping y obras para una zona de picnic municipal en Licahue; confirma tarifas y servicios vigentes con el municipio.",
     "category": "camping",
     "access": "por confirmar",
     "perPerson": null,
@@ -2692,7 +2692,7 @@
     "extraServices": [],
     "products": [],
     "contact": "",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Camping+Municipal+Puerto+Licahue%2C+Contulmo",
+    "mapUrl": "https://www.google.com/maps/place/Puerto+Licahue/@-37.9779946,-73.2497318,17z/",
     "sources": [
       {
         "name": "Municipalidad de Contulmo · camping municipal y acceso libre en Licahue",
@@ -2707,11 +2707,11 @@
         "url": "https://chileestuyo.cl/eventos/dia-del-patrimonio-recorrido-en-el-lago-lanalhue/"
       },
       {
-        "name": "Google Maps · búsqueda del recinto, pin por verificar",
-        "url": "https://www.google.com/maps/search/?api=1&query=Camping+Municipal+Puerto+Licahue%2C+Contulmo"
+        "name": "Google Maps · Puerto Licahue, ubicación proporcionada por el usuario",
+        "url": "https://www.google.com/maps/place/Puerto+Licahue/@-37.9779946,-73.2497318,17z/"
       }
     ],
-    "locationStatus": "pending",
+    "locationStatus": "verified_google_maps",
     "section": "alojamiento",
     "subcategory": "Camping",
     "rates": {
