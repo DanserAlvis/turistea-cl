@@ -273,6 +273,9 @@
       margin: 0;
     }
     .results-top p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .accuracy-notice { margin: 10px 0 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); background: #faf9f7; font-size: 12px; line-height: 1.5; }
+    .accuracy-notice strong { color: var(--ink); }
+    .accuracy-notice a { color: var(--green); font-weight: 700; }
     .count { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 
     /* Cards Grid */
@@ -952,6 +955,7 @@
         <div class="top-actions">
           <button class="quiet" id="adminLogin" type="button">Administración</button>
           <span class="admin-state" id="adminState">Administración activa</span>
+          <button class="quiet host" id="reviewPlaces" hidden>Revisar fichas</button>
           <button class="quiet host" id="ownerRequests" hidden>Solicitudes <span class="request-count" id="requestCount" hidden>0</span></button>
           <button class="quiet host" id="newPlace" aria-label="Agregar lugar" title="Agregar lugar" hidden>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
@@ -1017,6 +1021,7 @@
         </div>
         <span class="count" id="count"></span>
       </div>
+      <aside class="accuracy-notice" role="note"><strong>Información orientativa:</strong> fuentes públicas y aportes de los propios lugares; precios, horarios, servicios y ubicaciones pueden cambiar. Confirma directamente antes de ir. <a href="/aviso-legal.html">Aviso legal y privacidad</a></aside>
       <div class="cards" id="cards"></div>
     </section>
 
@@ -1035,8 +1040,9 @@
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer" aria-live="polite"></aside>
-  <div class="modal" id="ownerModal"><section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="ownerTitle"><div class="modal-head"><h2 id="ownerTitle">Solicitar edición de ficha</h2><button id="closeOwner" type="button" aria-label="Cerrar">×</button></div><form id="ownerForm"><div class="formgrid"><div class="field wide"><label id="ownerPlaceName"></label><input id="ownerPlaceId" type="hidden"></div><div class="field wide"><label for="ownerEmailInput">Correo de contacto</label><div class="inline-pair"><input id="ownerEmailInput" type="email" required placeholder="tu correo"><button class="btn" id="sendOwnerCode" type="button">Verificar por correo</button></div><p class="hint">Si el correo figura en la ficha, enviaremos un código. También puedes enviar la propuesta a revisión manual.</p></div><div class="field wide" id="ownerCodeField" hidden><label for="ownerCode">Código de verificación</label><input id="ownerCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 dígitos"></div><div class="field wide owner-edit-field" hidden><label for="ownerDescription">Descripción propuesta</label><textarea id="ownerDescription" maxlength="2000"></textarea></div><div class="field owner-edit-field" hidden><label for="ownerContact">Teléfonos de contacto</label><textarea id="ownerContact" placeholder="+56 9…, +56 41…"></textarea></div><div class="field wide owner-edit-field" id="ownerServicesField" hidden><label for="ownerServices">Servicios que presta (separados por coma)</label><textarea id="ownerServices"></textarea></div><div class="field owner-edit-field" id="ownerDaysField" hidden><label for="ownerOpeningDays">Días de atención</label><input id="ownerOpeningDays" placeholder="Lunes a viernes, sábado"></div><div class="field owner-edit-field" id="ownerHoursField" hidden><label for="ownerOpeningHours">Horario</label><input id="ownerOpeningHours" placeholder="09:00–18:00; urgencias 24 horas"></div><div class="field wide owner-edit-field" hidden><label for="ownerAddress">Dirección o referencia</label><input id="ownerAddress"></div><div class="field owner-edit-field" hidden><label for="ownerImage">Foto · URL</label><input id="ownerImage" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerWebsite">Web oficial</label><input id="ownerWebsite" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerInstagram">Instagram</label><input id="ownerInstagram" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerFacebook">Facebook</label><input id="ownerFacebook" type="url"></div><div class="field wide owner-edit-field" hidden><label for="ownerRateNote">Tarifas y notas</label><input id="ownerRateNote"></div><div class="field owner-edit-field" hidden><label for="ownerPerPerson">Por persona</label><input id="ownerPerPerson" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerPicnic">Picnic / entrada</label><input id="ownerPicnic" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerVehicle">Vehículo</label><input id="ownerVehicle" type="number" min="0"></div><div class="field wide owner-edit-field" id="ownerMenuField" hidden><label for="ownerMenuCsv">Carta propuesta CSV: categoría,producto,precio,descripción</label><textarea id="ownerMenuCsv" placeholder="Categoría,Producto,Precio,Descripción&#10;Sushi,Roll salmón,6500,Palta y queso crema"></textarea></div></div><footer class="formfoot"><button type="button" class="btn" id="cancelOwner">Cancelar</button><button type="button" class="btn" id="manualOwnerReview">Enviar a revisión manual</button><button class="btn primary owner-edit-field" hidden>Enviar propuesta</button></footer></form></section></div>
+  <div class="modal" id="ownerModal"><section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="ownerTitle"><div class="modal-head"><h2 id="ownerTitle">Solicitar edición de ficha</h2><button id="closeOwner" type="button" aria-label="Cerrar">×</button></div><form id="ownerForm"><div class="formgrid"><div class="field wide"><label id="ownerPlaceName"></label><input id="ownerPlaceId" type="hidden"></div><div class="field wide"><label for="ownerEmailInput">Correo de contacto</label><div class="inline-pair"><input id="ownerEmailInput" type="email" required placeholder="tu correo"><button class="btn" id="sendOwnerCode" type="button">Verificar por correo</button></div><p class="hint">Si el correo figura en la ficha, enviaremos un código. También puedes enviar la propuesta a revisión manual.</p></div><div class="field wide"><label for="ownerEmailCorrection">Correo corregido (solo revisión manual)</label><input id="ownerEmailCorrection" type="email" placeholder="correo@local.cl"><p class="hint">Este correo es una propuesta; solo el administrador puede cambiar el correo asociado a la ficha.</p></div><div class="field wide" id="ownerCodeField" hidden><label for="ownerCode">Código de verificación</label><input id="ownerCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 dígitos"></div><div class="field wide owner-edit-field" hidden><label for="ownerDescription">Descripción propuesta</label><textarea id="ownerDescription" maxlength="2000"></textarea></div><div class="field owner-edit-field" hidden><label for="ownerContact">Teléfonos de contacto</label><textarea id="ownerContact" placeholder="+56 9…, +56 41…"></textarea></div><div class="field wide owner-edit-field" id="ownerServicesField" hidden><label for="ownerServices">Servicios que presta (separados por coma)</label><textarea id="ownerServices"></textarea></div><div class="field owner-edit-field" id="ownerDaysField" hidden><label for="ownerOpeningDays">Días de atención</label><input id="ownerOpeningDays" placeholder="Lunes a viernes, sábado"></div><div class="field owner-edit-field" id="ownerHoursField" hidden><label for="ownerOpeningHours">Horario</label><input id="ownerOpeningHours" placeholder="09:00–18:00; urgencias 24 horas"></div><div class="field wide owner-edit-field" hidden><label for="ownerAddress">Dirección o referencia</label><input id="ownerAddress"></div><div class="field owner-edit-field" hidden><label for="ownerImage">Foto · URL</label><input id="ownerImage" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerWebsite">Web oficial</label><input id="ownerWebsite" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerInstagram">Instagram</label><input id="ownerInstagram" type="url"></div><div class="field owner-edit-field" hidden><label for="ownerFacebook">Facebook</label><input id="ownerFacebook" type="url"></div><div class="field wide owner-edit-field" hidden><label for="ownerRateNote">Tarifas y notas</label><input id="ownerRateNote"></div><div class="field owner-edit-field" hidden><label for="ownerPerPerson">Por persona</label><input id="ownerPerPerson" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerPicnic">Picnic / entrada</label><input id="ownerPicnic" type="number" min="0"></div><div class="field owner-edit-field" hidden><label for="ownerVehicle">Vehículo</label><input id="ownerVehicle" type="number" min="0"></div><div class="field wide owner-edit-field" id="ownerMenuField" hidden><label for="ownerMenuCsv">Carta propuesta CSV: categoría,producto,precio,descripción</label><textarea id="ownerMenuCsv" placeholder="Categoría,Producto,Precio,Descripción&#10;Sushi,Roll salmón,6500,Palta y queso crema"></textarea></div></div><footer class="formfoot"><button type="button" class="btn" id="cancelOwner">Cancelar</button><button type="button" class="btn" id="manualOwnerReview">Enviar a revisión manual</button><button class="btn primary owner-edit-field" hidden>Enviar propuesta</button></footer></form></section></div>
   <div class="modal" id="requestsModal"><section class="modal-box narrow" role="dialog" aria-modal="true" aria-labelledby="requestsTitle"><div class="modal-head"><h2 id="requestsTitle">Solicitudes pendientes</h2><button id="closeRequests" type="button" aria-label="Cerrar">×</button></div><div id="requestsList" class="formgrid"></div></section></div>
+  <div class="modal" id="auditModal"><section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="auditTitle"><div class="modal-head"><h2 id="auditTitle">Revisión de fichas</h2><button id="closeAudit" type="button" aria-label="Cerrar">×</button></div><p class="hint" style="padding:0 20px">Indicadores para revisar datos y completar correos desde el formulario. “Correo cargado” no significa que el correo esté verificado.</p><div style="padding:0 20px 12px"><input id="auditSearch" type="search" placeholder="Buscar ficha o comuna" aria-label="Buscar en las fichas"></div><div id="auditList" class="formgrid"></div></section></div>
 
   <!-- Modal Filtros -->
   <div class="modal" id="filterModal">
@@ -1226,7 +1232,7 @@
           <div class="field" id="perPersonField"><label for="perPerson">Precio por persona / entrada (CLP)</label><input id="perPerson" type="number" min="0"></div>
           <div class="field" id="picnicField"><label for="picnic">Picnic / uso diurno (CLP)</label><input id="picnic" type="number" min="0"></div>
           <div class="field" id="vehicleField"><label for="vehicle">Auto / sitio por vehículo (CLP)</label><input id="vehicle" type="number" min="0"></div>
-          <div class="field wide" id="ownerEmailField" hidden><label for="ownerEmail">Correo del dueño para solicitar edición</label><input id="ownerEmail" type="email" placeholder="dueño@local.cl"><p class="hint">El correo se guarda en privado y solo sirve para verificar futuras propuestas de cambios.</p></div>
+          <div class="field wide" id="ownerEmailField" hidden><label for="ownerEmail">Correo asociado a la ficha (solo administrador)</label><input id="ownerEmail" type="email" placeholder="dueño@local.cl"><p class="hint">Privado. Solo el administrador puede agregarlo, corregirlo o quitarlo. El dueño puede proponer un correo nuevo para revisión manual.</p></div>
           <div class="field wide">
             <label for="rateNote" id="rateNoteLabel">Detalle de tarifas u horarios</label>
             <input id="rateNote" placeholder="Temporada, horarios, reserva…">
@@ -2292,7 +2298,7 @@
           officialUrl: $("#officialUrl").value.trim() || null,
           instagram: $("#instagramUrl").value.trim() || null,
           facebook: $("#facebookUrl").value.trim() || null,
-          ownerEmail: isAdmin() && $("#ownerEmail").value.trim() ? $("#ownerEmail").value.trim() : (old?.ownerEmail || null),
+          ownerEmail: isAdmin() ? ($("#ownerEmail").value.trim() || null) : (old?.ownerEmail || null),
           fulfillment: sec === "comida" ? $$("#fulfillmentChecks input:checked").map(x => x.value) : [],
           image: imageValue,
           imageSource: imageValue && imageValue === old?.image ? old?.imageSource || null : null,
@@ -2395,6 +2401,7 @@
         $("#ownerPlaceId").value = place.id;
         $("#ownerPlaceName").textContent = place.name;
         $("#ownerEmailInput").value = ""; $("#ownerCode").value = "";
+        $("#ownerEmailCorrection").value = "";
         $("#ownerCodeField").hidden = true;
         $$(".owner-edit-field").forEach(el => el.hidden = true);
         $("#ownerMenuField").hidden = true;
@@ -2403,6 +2410,7 @@
         $("#manualOwnerReview").hidden = false;
         $("#ownerModal").classList.add("open");
         $("#sendOwnerCode").onclick = async () => {
+          if ($("#ownerEmailCorrection").value.trim()) { msg("Para proponer un correo nuevo, envía la ficha a revisión manual."); return; }
           try {
             const r = await fetch("/api/owner/request-code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ placeId: place.id, email: $("#ownerEmailInput").value.trim() }) });
             const b = await r.json(); if (!r.ok) throw Error(b.error || "No se pudo enviar el código.");
@@ -2438,6 +2446,9 @@
         try {
           const patch = { description: $("#ownerDescription").value, contact: $("#ownerContact").value, address: $("#ownerAddress").value, image: $("#ownerImage").value || null, officialUrl: $("#ownerWebsite").value, instagram: $("#ownerInstagram").value, facebook: $("#ownerFacebook").value, rateNote: $("#ownerRateNote").value,
             perPerson: $("#ownerPerPerson").value === "" ? null : Number($("#ownerPerPerson").value), picnic: $("#ownerPicnic").value === "" ? null : Number($("#ownerPicnic").value), vehicle: $("#ownerVehicle").value === "" ? null : Number($("#ownerVehicle").value) };
+          const emailProposal = $("#ownerEmailCorrection").value.trim();
+          if (emailProposal && !manual) { msg("El correo asociado solo lo cambia el administrador. Envía esta corrección a revisión manual."); return; }
+          if (emailProposal) patch.ownerEmailProposal = emailProposal;
           if (getSection(places.find(x => x.id === $("#ownerPlaceId").value) || {}) === "servicios") {
             patch.services = $("#ownerServices").value.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
             patch.openingDays = $("#ownerOpeningDays").value.split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
@@ -2450,6 +2461,28 @@
           $("#ownerModal").classList.remove("open"); msg(b.message || "Cambios enviados para aprobación del administrador.");
         } catch (err) { msg(err.message); }
       };
+      function renderPlacesAudit() {
+        const query = $("#auditSearch").value.trim().toLocaleLowerCase("es");
+        const rows = places.filter(p => !query || (p.name + " " + inferSector(p)).toLocaleLowerCase("es").includes(query))
+          .slice().sort((a, b) => a.name.localeCompare(b.name, "es"));
+        const list = $("#auditList"); list.innerHTML = "";
+        if (!rows.length) { list.innerHTML = '<p class="hint">No hay fichas que coincidan.</p>'; return; }
+        for (const place of rows) {
+          const sources = (place.sources || []).filter(s => s && validUrl(s.url)).length;
+          const row = document.createElement("article"); row.className = "field wide";
+          row.innerHTML = '<strong>' + esc(place.name) + '</strong><p>' + esc(inferSector(place)) + '</p><div class="tags">'
+            + '<span class="tag">' + (place.ownerEmail ? 'Correo cargado' : 'Sin correo asociado') + '</span>'
+            + '<span class="tag">' + (hasCoords(place) ? 'Tiene pin' : 'Sin pin') + '</span>'
+            + '<span class="tag">' + (sources ? sources + ' fuente(s)' : 'Sin fuente registrada') + '</span>'
+            + '</div><button class="btn" type="button">Revisar / editar ficha</button>';
+          row.querySelector("button").onclick = () => { $("#auditModal").classList.remove("open"); section = getSection(place); renderModes(); formOpen(place); };
+          list.append(row);
+        }
+      }
+      $("#reviewPlaces").onclick = () => { if (!isAdmin()) return; $("#auditSearch").value = ""; renderPlacesAudit(); $("#auditModal").classList.add("open"); };
+      $("#auditSearch").oninput = renderPlacesAudit;
+      $("#closeAudit").onclick = () => $("#auditModal").classList.remove("open");
+
       async function showOwnerRequests(openOnlyWhenPending = false) {
         if (!isAdmin()) { msg("Primero entra al modo administración."); return; }
         const pass = sessionStorage.getItem("turistea_admin_pass"); if (!pass) return;
@@ -2465,7 +2498,10 @@
         if (!pending.length) list.innerHTML = '<p class="hint">No hay solicitudes pendientes.</p>';
         for (const req of pending) {
           const card = document.createElement("article"); card.className = "field wide";
-          card.innerHTML = '<strong>' + esc(req.placeName) + '</strong><p>' + esc(req.email) + ' · ' + (req.verification === "manual" ? 'revisión manual · ' : 'correo verificado · ') + new Date(req.requestedAt).toLocaleString("es-CL") + '</p><pre></pre><div class="inline-pair"><button class="btn" data-decision="reject">Rechazar</button><button class="btn primary" data-decision="approve">Aprobar</button></div>';
+          const proposedEmail = req.patch?.ownerEmailProposal;
+          card.innerHTML = '<strong>' + esc(req.placeName) + '</strong><p>' + esc(req.email) + ' · ' + (req.verification === "manual" ? 'revisión manual · ' : 'correo verificado · ') + new Date(req.requestedAt).toLocaleString("es-CL") + '</p>'
+            + (proposedEmail ? '<p><strong>Correo corregido propuesto:</strong> ' + esc(proposedEmail) + '<br>La aprobación no cambia el correo asociado. Si confirmas la propiedad, edita la ficha y actualízalo manualmente.</p>' : '')
+            + '<pre></pre><div class="inline-pair"><button class="btn" data-decision="reject">Rechazar</button><button class="btn primary" data-decision="approve">Aprobar cambios de ficha</button></div>';
           card.querySelector("pre").textContent = JSON.stringify(req.patch, null, 2);
           card.querySelectorAll("button").forEach(btn => btn.onclick = async () => {
             const result = await fetch("/api/admin/owner-requests", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + pass }, body: JSON.stringify({ requestId: req.id, decision: btn.dataset.decision }) });
@@ -2594,7 +2630,7 @@
                   else {
                     adminEnabled = true;
                     sessionStorage.setItem("turistea_admin_pass", adminPass);
-                    const controls = ["adminPill", "adminState", "ownerRequests", "newPlace", "placeOnMap", "drawTrail"];
+                    const controls = ["adminPill", "adminState", "reviewPlaces", "ownerRequests", "newPlace", "placeOnMap", "drawTrail"];
                     controls.forEach(id => { const el = $("#" + id); if (el) { if (id === "adminPill") el.classList.add("show"); else if (id === "adminState") el.classList.add("show"); else el.hidden = false; } });
                     $("#adminLogin").hidden = true;
                     loaded = r.headers.get("X-Turistea-Demo") === "1" ? null : data;

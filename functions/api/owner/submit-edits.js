@@ -24,6 +24,7 @@ export async function onRequestPost({request,env}){
  const clean={};
  if(typeof patch.description==="string")clean.description=patch.description.trim().slice(0,2000);
  if(typeof patch.contact==="string")clean.contact=patch.contact.trim().slice(0,250);
+ if(Object.prototype.hasOwnProperty.call(patch,"ownerEmailProposal")){if(!manual)return reply({error:"Una corrección de correo requiere revisión manual."},400);const proposed=normEmail(patch.ownerEmailProposal);if(!/^\S+@\S+\.\S+$/.test(proposed))return reply({error:"El correo propuesto no es válido."},400);clean.ownerEmailProposal=proposed.slice(0,254)}
  if(typeof patch.address==="string")clean.address=patch.address.trim().slice(0,250);
  if(patch.image===null||typeof patch.image==="string"){const image=patch.image===null?"":patch.image.trim();if(image){try{if(new URL(image).protocol!=="https:")throw Error()}catch{return reply({error:"La imagen debe usar un enlace HTTPS válido."},400)}}clean.image=image||null;clean.imageSource=null;clean.imageCredit=null;clean.imageKind=null}
  for(const key of ["officialUrl","instagram","facebook"]){if(typeof patch[key]==="string"){const value=patch[key].trim().slice(0,500);if(value){try{if(new URL(value).protocol!=="https:")throw Error()}catch{return reply({error:"Los enlaces oficiales deben usar HTTPS."},400)}}clean[key]=value||null}}
